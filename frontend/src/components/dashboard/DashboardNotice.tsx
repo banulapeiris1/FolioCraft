@@ -22,12 +22,12 @@ export default function DashboardNotice({
           className="mb-5 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-medium flex items-start gap-2.5"
         >
           <CheckCircleIcon className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
-          <span className="flex-1 break-words">{message}</span>
+          <span className="flex-1 min-w-0 break-words">{message}</span>
           <button
             type="button"
             onClick={onDismiss}
             aria-label="Dismiss message"
-            className="p-0.5 rounded-md text-emerald-700 hover:text-emerald-950 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="-my-2.5 -mr-2 shrink-0 inline-flex items-center justify-center min-w-10 min-h-10 pointer-coarse:min-w-11 pointer-coarse:min-h-11 rounded-lg text-emerald-700 hover:text-emerald-950 hover:bg-emerald-100/60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
           >
             <XIcon className="w-4 h-4" />
           </button>

@@ -99,7 +99,7 @@ export default function DashboardErrorState({
         onClick={onRetry}
         disabled={isRetrying}
         data-testid="dashboard-retry-button"
-        className="mt-6 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-xs transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-2"
+        className="mt-6 inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-xs transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-2"
       >
         {isRetrying ? (
           <>

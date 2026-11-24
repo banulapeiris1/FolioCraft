@@ -150,7 +150,7 @@ export default function PortfolioCard({
         <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-[#64748b]">
           <Link
             href={`/portfolio/templates?id=${encodeURIComponent(portfolio.id)}`}
-            className="inline-flex items-center min-h-6 text-[#64748b] hover:text-[#6e56cf] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
+            className="inline-flex items-center min-h-6 pointer-coarse:min-h-11 text-[#64748b] hover:text-[#6e56cf] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
             title="Change presentation template in Template Gallery"
           >
             {templateName}
@@ -182,7 +182,7 @@ export default function PortfolioCard({
               href={`/u/${portfolio.username}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-emerald-800 hover:text-emerald-950 hover:underline truncate flex items-center gap-1.5 flex-1 min-w-0 min-h-7 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+              className="font-mono text-emerald-800 hover:text-emerald-950 hover:underline truncate flex items-center gap-1.5 flex-1 min-w-0 min-h-7 pointer-coarse:min-h-11 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
               title="Open public portfolio in a new tab"
             >
               <span className="truncate">/u/{portfolio.username}</span>
@@ -193,7 +193,7 @@ export default function PortfolioCard({
               type="button"
               onClick={handleCopyUrl}
               data-testid={`card-copy-url-${portfolio.id}`}
-              className="inline-flex items-center justify-center min-w-7 min-h-7 text-emerald-700 hover:text-emerald-950 p-1.5 rounded-md transition-colors cursor-pointer flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+              className="inline-flex items-center justify-center min-w-7 min-h-7 pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-emerald-700 hover:text-emerald-950 p-1.5 rounded-md transition-colors cursor-pointer flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
               title="Copy public URL"
               aria-label={`Copy public URL for ${portfolio.title}`}
             >
@@ -219,7 +219,7 @@ export default function PortfolioCard({
         <div className="grid grid-cols-2 gap-2">
           <Link
             href={`/portfolio/edit/${portfolio.id}`}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#eae4fc] border border-[#dcd3f8] transition-colors min-h-[38px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#eae4fc] border border-[#dcd3f8] transition-colors min-h-[38px] pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
           >
             <PencilIcon className="w-3.5 h-3.5" />
             <span>Edit</span>
@@ -228,7 +228,7 @@ export default function PortfolioCard({
 
           <Link
             href={`/portfolio/preview?id=${portfolio.id}`}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#475569] bg-[#f8f7fd] hover:bg-[#ede9f8] hover:text-[#0f172a] border border-[#eae6f5] transition-colors min-h-[38px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#475569] bg-[#f8f7fd] hover:bg-[#ede9f8] hover:text-[#0f172a] border border-[#eae6f5] transition-colors min-h-[38px] pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
           >
             <EyeIcon className="w-3.5 h-3.5" />
             <span>Preview</span>
@@ -242,7 +242,7 @@ export default function PortfolioCard({
             type="button"
             onClick={() => onPublishClick?.(portfolio)}
             data-testid={`card-publish-btn-${portfolio.id}`}
-            className={`w-full min-w-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors min-h-[38px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
+            className={`w-full min-w-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors min-h-[38px] pointer-coarse:min-h-11 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
               isLive
                 ? "text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 focus-visible:ring-emerald-500"
                 : "text-white bg-[#6e56cf] hover:bg-[#5d46be] border border-[#6e56cf] shadow-xs shadow-[#6e56cf]/25 focus-visible:ring-[#6e56cf]"
@@ -261,7 +261,7 @@ export default function PortfolioCard({
               data-testid={`card-delete-btn-${portfolio.id}`}
               aria-label={`Delete portfolio ${portfolio.title}`}
               title="Delete portfolio"
-              className="flex-shrink-0 inline-flex items-center justify-center w-[38px] min-h-[38px] rounded-xl text-[#64748b] bg-white border border-[#eae6f5] hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+              className="flex-shrink-0 inline-flex items-center justify-center w-[38px] min-h-[38px] pointer-coarse:w-11 pointer-coarse:min-h-11 rounded-xl text-[#64748b] bg-white border border-[#eae6f5] hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
             >
               <Trash2Icon className="w-4 h-4" />
             </button>

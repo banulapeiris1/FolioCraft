@@ -71,8 +71,20 @@ export interface AppHeaderProps {
   width?: AppHeaderWidth;
   /** Stick to the top while scrolling (default true). */
   sticky?: boolean;
+  /**
+   * "FolioCraft" wordmark next to the logo: "from-sm" (default) hides it on
+   * phones to leave room for a breadcrumb; "always" keeps it (pages without a
+   * breadcrumb, e.g. the dashboard, have the room).
+   */
+  wordmark?: "from-sm" | "always";
   className?: string;
 }
+
+/** Static wordmark visibility classes. */
+export const WORDMARK_CLASSES: Record<NonNullable<AppHeaderProps["wordmark"]>, string> = {
+  "from-sm": "hidden sm:inline",
+  always: "inline",
+};
 
 /** Up to two initials for the account button. */
 export function getUserInitials(name: string | null | undefined): string {
@@ -134,6 +146,7 @@ export default function AppHeader({
   accountInlineFrom = "lg",
   width = "7xl",
   sticky = true,
+  wordmark = "from-sm",
   className,
 }: AppHeaderProps): React.JSX.Element {
   const {
@@ -167,16 +180,16 @@ export default function AppHeader({
           <Link
             href={homeHref}
             aria-label={homeLabel}
-            className={cx("group flex shrink-0 items-center gap-2.5 rounded-lg", FOCUS_RING)}
+            className={cx("group flex shrink-0 items-center justify-center gap-2.5 min-w-11 rounded-lg", TOUCH_TARGET, FOCUS_RING)}
           >
             <FolioCraftLogo className="w-8 h-8 rounded-lg shadow-sm transition-transform group-hover:scale-105 motion-reduce:group-hover:scale-100" />
-            <span className="hidden sm:inline text-xl font-bold tracking-tight text-[#0f172a] font-sans" aria-hidden="true">
+            <span className={cx(WORDMARK_CLASSES[wordmark], "text-xl font-bold tracking-tight text-[#0f172a] font-sans")} aria-hidden="true">
               Folio<span className="text-[#6e56cf]">Craft</span>
             </span>
           </Link>
 
           {!current && badge && (
-            <span className="hidden min-[380px]:inline-flex shrink-0 text-[11px] font-semibold uppercase tracking-wider text-[#6e56cf] bg-[#f3f0ff] border border-[#dcd3f8] px-2 py-0.5 rounded-full">
+            <span className="inline-flex shrink-0 whitespace-nowrap text-[11px] font-semibold uppercase tracking-wider text-[#6e56cf] bg-[#f3f0ff] border border-[#dcd3f8] px-2 py-0.5 rounded-full">
               {badge}
             </span>
           )}
@@ -190,7 +203,10 @@ export default function AppHeader({
                     {crumb.href ? (
                       <Link
                         href={crumb.href}
-                        className={cx("rounded-sm text-[#64748b] hover:text-[#0f172a] transition-colors", FOCUS_RING)}
+                        className={cx(
+                          "inline-flex items-center min-h-6 pointer-coarse:min-h-11 rounded-sm text-[#64748b] hover:text-[#0f172a] transition-colors",
+                          FOCUS_RING
+                        )}
                       >
                         {crumb.label}
                       </Link>
@@ -236,7 +252,7 @@ export default function AppHeader({
                     type="button"
                     onClick={onLogout}
                     className={cx(
-                      "text-xs font-semibold text-[#64748b] hover:text-[#dc2626] px-3.5 py-2 rounded-xl border border-[#eae6f5] hover:border-[#fecaca] hover:bg-[#fef2f2] transition-colors cursor-pointer",
+                      "text-xs font-semibold text-[#64748b] hover:text-[#dc2626] px-3.5 py-2 pointer-coarse:min-h-11 rounded-xl border border-[#eae6f5] hover:border-[#fecaca] hover:bg-[#fef2f2] transition-colors cursor-pointer",
                       FOCUS_RING
                     )}
                   >
