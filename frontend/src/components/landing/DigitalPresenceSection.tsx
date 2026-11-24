@@ -43,7 +43,7 @@ export default function DigitalPresenceSection() {
                   foliocraft.dev/alexchen
                 </span>
               </div>
-              <span className="text-[10px] text-[#6e56cf] font-sans font-medium hover:underline shrink-0">
+              <span className="text-xs sm:text-[10px] text-[#6e56cf] font-sans font-medium hover:underline shrink-0">
                 Copy Link
               </span>
             </div>
@@ -135,7 +135,7 @@ export default function DigitalPresenceSection() {
                     {["React", "TypeScript", "WebSocket", "PostgreSQL"].map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-0.5 rounded bg-[#f8f7fd] border border-[#eae6f5] text-[10px] font-mono text-[#334155]"
+                        className="px-2 py-0.5 rounded bg-[#f8f7fd] border border-[#eae6f5] text-xs sm:text-[10px] font-mono text-[#334155]"
                       >
                         {tech}
                       </span>
@@ -173,7 +173,7 @@ export default function DigitalPresenceSection() {
                     {["Node.js", "Docker", "GraphQL", "Prisma"].map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-0.5 rounded bg-[#f8f7fd] border border-[#eae6f5] text-[10px] font-mono text-[#334155]"
+                        className="px-2 py-0.5 rounded bg-[#f8f7fd] border border-[#eae6f5] text-xs sm:text-[10px] font-mono text-[#334155]"
                       >
                         {tech}
                       </span>
@@ -212,7 +212,7 @@ export default function DigitalPresenceSection() {
                 <span className="text-xs text-[#64748b]">
                   Hosted on FolioCraft CDN
                 </span>
-                <p className="text-[11px] text-emerald-600 font-medium">
+                <p className="text-xs sm:text-[11px] text-emerald-600 font-medium">
                   ⚡ 99.9% Lighthouse Performance
                 </p>
               </div>

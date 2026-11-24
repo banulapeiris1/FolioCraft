@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AuthLayout from "@/components/auth/AuthLayout";
+import { AUTH_SUBMIT_CLASS, AUTH_INLINE_LINK_CLASS, AUTH_CHECKBOX_LABEL_CLASS, AUTH_CHECKBOX_CLASS, AUTH_ERROR_CLASS, AUTH_BANNER_TEXT_CLASS } from "@/components/auth/authStyles";
+import { cx } from "@/components/ui/formControls";
 import AuthCard from "@/components/auth/AuthCard";
 import AuthInput from "@/components/auth/AuthInput";
 import PasswordInput from "@/components/auth/PasswordInput";
@@ -128,7 +130,7 @@ export default function RegisterPage() {
             role="alert"
           >
             <AlertCircleIcon className="w-4 h-4 shrink-0 mt-0.5" />
-            <div className="flex-1">
+            <div className={AUTH_BANNER_TEXT_CLASS}>
               <span>{serverError}</span>
               {serverError.includes("already exists") && (
                 <div className="mt-1">
@@ -204,7 +206,7 @@ export default function RegisterPage() {
           <div className="pt-1">
             <label
               htmlFor="agree-terms"
-              className="flex items-start gap-2.5 cursor-pointer select-none"
+              className={cx(AUTH_CHECKBOX_LABEL_CLASS, "items-start py-1.5")}
             >
               <input
                 id="agree-terms"
@@ -216,7 +218,7 @@ export default function RegisterPage() {
                   setAgreeTerms(e.target.checked);
                   if (errors.terms) setErrors((prev) => ({ ...prev, terms: undefined }));
                 }}
-                className="w-4 h-4 mt-0.5 rounded border-[#dcd3f8] text-[#6e56cf] focus:ring-[#6e56cf]/30 accent-[#6e56cf] cursor-pointer"
+                className={cx(AUTH_CHECKBOX_CLASS, "mt-px")}
                 required
               />
               <span className="text-xs text-[#475569] leading-tight">
@@ -232,7 +234,7 @@ export default function RegisterPage() {
               </span>
             </label>
             {errors.terms && (
-              <p className="text-xs text-[#dc2626] font-medium mt-1.5" role="alert">
+              <p className={cx(AUTH_ERROR_CLASS, "mt-1.5")} role="alert">
                 {errors.terms}
               </p>
             )}
@@ -242,9 +244,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className={`w-full mt-2 py-2.5 px-4 rounded-xl bg-[#6e56cf] hover:bg-[#5d46be] text-white text-sm font-semibold shadow-md shadow-[#6e56cf]/20 hover:shadow-lg hover:shadow-[#6e56cf]/30 active:scale-[0.99] transition-all focus:outline-none focus:ring-2 focus:ring-[#6e56cf]/50 cursor-pointer ${
-              isSubmitting ? "opacity-75 cursor-not-allowed" : ""
-            }`}
+            className={AUTH_SUBMIT_CLASS}
           >
             {isSubmitting ? "Creating account..." : "Create free account"}
           </button>
@@ -255,7 +255,7 @@ export default function RegisterPage() {
           Already have an account?{" "}
           <Link
             href="/login"
-            className="font-semibold text-[#6e56cf] hover:text-[#5d46be] transition-colors underline-offset-4 hover:underline"
+            className={AUTH_INLINE_LINK_CLASS}
           >
             Sign in
           </Link>

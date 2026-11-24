@@ -4,6 +4,8 @@ import React, { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AuthLayout from "@/components/auth/AuthLayout";
+import { AUTH_SUBMIT_CLASS, AUTH_TEXT_LINK_CLASS, AUTH_INLINE_LINK_CLASS, AUTH_CHECKBOX_LABEL_CLASS, AUTH_CHECKBOX_CLASS, AUTH_BANNER_TEXT_CLASS } from "@/components/auth/authStyles";
+import { cx } from "@/components/ui/formControls";
 import AuthCard from "@/components/auth/AuthCard";
 import AuthInput from "@/components/auth/AuthInput";
 import PasswordInput from "@/components/auth/PasswordInput";
@@ -112,7 +114,7 @@ export default function LoginPage() {
             role="alert"
           >
             <AlertCircleIcon className="w-4 h-4 shrink-0 mt-0.5" />
-            <div className="flex-1">
+            <div className={AUTH_BANNER_TEXT_CLASS}>
               <span>{serverError}</span>
             </div>
           </div>
@@ -160,7 +162,7 @@ export default function LoginPage() {
           <div className="flex items-center justify-between pt-1">
             <label
               htmlFor="remember-me"
-              className="flex items-center gap-2 cursor-pointer select-none"
+              className={AUTH_CHECKBOX_LABEL_CLASS}
             >
               <input
                 id="remember-me"
@@ -169,7 +171,7 @@ export default function LoginPage() {
                 checked={rememberMe}
                 disabled={isSubmitting}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded border-[#dcd3f8] text-[#6e56cf] focus:ring-[#6e56cf]/30 accent-[#6e56cf] cursor-pointer"
+                className={AUTH_CHECKBOX_CLASS}
               />
               <span className="text-xs text-[#475569] font-medium">
                 Remember me
@@ -178,7 +180,7 @@ export default function LoginPage() {
 
             <Link
               href="/forgot-password"
-              className="text-xs font-semibold text-[#6e56cf] hover:text-[#5d46be] transition-colors"
+              className={cx(AUTH_TEXT_LINK_CLASS, "text-[#6e56cf] hover:text-[#5d46be]")}
             >
               Forgot password?
             </Link>
@@ -188,9 +190,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className={`w-full mt-2 py-2.5 px-4 rounded-xl bg-[#6e56cf] hover:bg-[#5d46be] text-white text-sm font-semibold shadow-md shadow-[#6e56cf]/20 hover:shadow-lg hover:shadow-[#6e56cf]/30 active:scale-[0.99] transition-all focus:outline-none focus:ring-2 focus:ring-[#6e56cf]/50 cursor-pointer ${
-              isSubmitting ? "opacity-75 cursor-not-allowed" : ""
-            }`}
+            className={AUTH_SUBMIT_CLASS}
           >
             {isSubmitting ? "Signing in..." : "Sign in to FolioCraft"}
           </button>
@@ -201,7 +201,7 @@ export default function LoginPage() {
           Don&apos;t have an account?{" "}
           <Link
             href="/register"
-            className="font-semibold text-[#6e56cf] hover:text-[#5d46be] transition-colors underline-offset-4 hover:underline"
+            className={AUTH_INLINE_LINK_CLASS}
           >
             Create one
           </Link>

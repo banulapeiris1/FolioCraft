@@ -75,19 +75,19 @@ export default function Hero() {
 
         {/* Product Transformation Visual Mockup */}
         <div className="mt-14 max-w-5xl mx-auto">
-          <div className="relative rounded-2xl bg-white/90 border border-[#eae6f5] p-5 sm:p-7 shadow-xl shadow-[#6e56cf]/5 backdrop-blur-xs">
+          <div className="relative rounded-2xl bg-white/90 border border-[#eae6f5] p-4 sm:p-7 shadow-xl shadow-[#6e56cf]/5 backdrop-blur-xs">
             {/* Header toolbar simulation */}
-            <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#f1edf9]">
-              <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#f1edf9]">
+              <div className="flex min-w-0 items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-red-400/80" />
                 <div className="w-3 h-3 rounded-full bg-amber-400/80" />
                 <div className="w-3 h-3 rounded-full bg-emerald-400/80" />
-                <span className="ml-2 text-xs font-mono text-[#64748b]">
+                <span className="hidden sm:inline ml-2 truncate text-xs font-mono text-[#64748b]">
                   foliocraft.dev / transformation-preview
                 </span>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f3f0ff] text-[#6e56cf] border border-[#e3dcf7]">
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f3f0ff] text-[#6e56cf] border border-[#e3dcf7] whitespace-nowrap">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#6e56cf] animate-pulse" />
                   Live Preview Mode
                 </span>
@@ -107,12 +107,12 @@ export default function Hero() {
                       <p className="text-xs font-bold text-[#0f172a]">
                         CV / Resume Source
                       </p>
-                      <p className="text-[11px] font-mono text-[#64748b]">
+                      <p className="text-xs sm:text-[11px] font-mono text-[#64748b]">
                         Alex_Chen_CV.pdf
                       </p>
                     </div>
                   </div>
-                  <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+                  <span className="shrink-0 whitespace-nowrap text-xs sm:text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
                     Detected
                   </span>
                 </div>
@@ -120,7 +120,7 @@ export default function Hero() {
                 {/* Simulated Parsed CV Content */}
                 <div className="space-y-3 text-xs">
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94a3b8]">
+                    <span className="text-xs sm:text-[10px] uppercase tracking-wider font-semibold text-[#94a3b8]">
                       Candidate Info
                     </span>
                     <p className="font-semibold text-[#0f172a] text-sm mt-0.5">
@@ -132,7 +132,7 @@ export default function Hero() {
                   </div>
 
                   <div className="pt-2 border-t border-[#f1edf9]">
-                    <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94a3b8]">
+                    <span className="text-xs sm:text-[10px] uppercase tracking-wider font-semibold text-[#94a3b8]">
                       Detected Skills (18)
                     </span>
                     <div className="flex flex-wrap gap-1.5 mt-1">
@@ -140,7 +140,7 @@ export default function Hero() {
                         (skill) => (
                           <span
                             key={skill}
-                            className="px-2 py-0.5 rounded bg-white text-[#334155] border border-[#e2ddf3] text-[11px] font-mono"
+                            className="px-2 py-0.5 rounded bg-white text-[#334155] border border-[#e2ddf3] text-xs sm:text-[11px] font-mono"
                           >
                             {skill}
                           </span>
@@ -150,30 +150,30 @@ export default function Hero() {
                   </div>
 
                   <div className="pt-2 border-t border-[#f1edf9]">
-                    <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94a3b8]">
+                    <span className="text-xs sm:text-[10px] uppercase tracking-wider font-semibold text-[#94a3b8]">
                       Extracted Experience
                     </span>
                     <div className="mt-1 space-y-1">
                       <div className="flex justify-between text-[#334155] font-medium">
                         <span>Senior Frontend Engineer</span>
-                        <span className="text-[11px] text-[#94a3b8]">
+                        <span className="text-xs sm:text-[11px] text-[#94a3b8]">
                           2022 — Present
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#64748b] line-clamp-1">
+                      <p className="text-xs sm:text-[11px] text-[#64748b] line-clamp-1">
                         TechFlow Solutions • Lead web applications & component library.
                       </p>
                     </div>
                   </div>
 
                   <div className="pt-2 border-t border-[#f1edf9]">
-                    <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94a3b8]">
+                    <span className="text-xs sm:text-[10px] uppercase tracking-wider font-semibold text-[#94a3b8]">
                       Education
                     </span>
                     <p className="text-[#334155] font-medium mt-0.5">
                       B.S. in Computer Science
                     </p>
-                    <p className="text-[11px] text-[#64748b]">
+                    <p className="text-xs sm:text-[11px] text-[#64748b]">
                       University of California • 2018 — 2022
                     </p>
                   </div>
@@ -186,7 +186,7 @@ export default function Hero() {
                   <FolioCraftLogo className="w-6 h-6" />
                 </div>
                 <div className="hidden lg:flex flex-col items-center mt-2">
-                  <span className="text-[10px] font-bold text-[#6e56cf] uppercase tracking-wider">
+                  <span className="text-xs sm:text-[10px] font-bold text-[#6e56cf] uppercase tracking-wider">
                     Transform
                   </span>
                   <div className="w-px h-6 bg-gradient-to-b from-[#6e56cf] to-transparent mt-1" />
@@ -195,14 +195,14 @@ export default function Hero() {
 
               {/* RIGHT CARD: Professional Portfolio Preview */}
               <div className="lg:col-span-5 rounded-xl bg-white border border-[#eae6f5] p-4 sm:p-5 shadow-md shadow-[#6e56cf]/5 hover:border-[#6e56cf]/40 transition-all">
-                <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#f1edf9]">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-emerald-100" />
+                <div className="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-[#f1edf9]">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-emerald-500 ring-2 ring-emerald-100" />
                     <span className="text-xs font-bold text-[#0f172a]">
                       Generated Portfolio Preview
                     </span>
                   </div>
-                  <span className="text-[11px] font-medium text-[#6e56cf] bg-[#f3f0ff] border border-[#e3dcf7] px-2 py-0.5 rounded">
+                  <span className="shrink-0 whitespace-nowrap text-xs sm:text-[11px] font-medium text-[#6e56cf] bg-[#f3f0ff] border border-[#e3dcf7] px-2 py-0.5 rounded">
                     Modern Style
                   </span>
                 </div>
@@ -217,7 +217,7 @@ export default function Hero() {
                       <h4 className="font-bold text-[#0f172a] text-sm">
                         Alex Chen
                       </h4>
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs sm:text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                         Available
                       </span>
                     </div>
@@ -233,7 +233,7 @@ export default function Hero() {
 
                 {/* Featured Projects preview cards */}
                 <div className="mt-3.5 space-y-2">
-                  <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94a3b8]">
+                  <span className="text-xs sm:text-[10px] uppercase tracking-wider font-semibold text-[#94a3b8]">
                     Featured Projects
                   </span>
 
@@ -242,36 +242,36 @@ export default function Hero() {
                       <p className="text-xs font-bold text-[#0f172a]">
                         CareFirst — Health Portal
                       </p>
-                      <span className="text-[10px] font-mono text-[#6e56cf]">
+                      <span className="text-xs sm:text-[10px] font-mono text-[#6e56cf]">
                         Live Demo ↗
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#64748b] mt-0.5">
+                    <p className="text-xs sm:text-[11px] text-[#64748b] mt-0.5">
                       Full-stack patient telemetry dashboard with real-time sync.
                     </p>
-                    <div className="flex gap-1.5 mt-1.5">
-                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white text-[#475569] border border-[#eae6f5]">
+                    <div className="hidden sm:flex gap-1.5 mt-1.5">
+                      <span className="text-xs sm:text-[9px] font-mono px-1.5 py-0.5 rounded bg-white text-[#475569] border border-[#eae6f5]">
                         Next.js
                       </span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white text-[#475569] border border-[#eae6f5]">
+                      <span className="text-xs sm:text-[9px] font-mono px-1.5 py-0.5 rounded bg-white text-[#475569] border border-[#eae6f5]">
                         TypeScript
                       </span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white text-[#475569] border border-[#eae6f5]">
+                      <span className="text-xs sm:text-[9px] font-mono px-1.5 py-0.5 rounded bg-white text-[#475569] border border-[#eae6f5]">
                         PostgreSQL
                       </span>
                     </div>
                   </div>
 
-                  <div className="p-2.5 rounded-lg bg-[#faf9fd] border border-[#e9e5f5] hover:bg-white transition-colors">
+                  <div className="hidden sm:block p-2.5 rounded-lg bg-[#faf9fd] border border-[#e9e5f5] hover:bg-white transition-colors">
                     <div className="flex items-center justify-between">
                       <p className="text-xs font-bold text-[#0f172a]">
                         Developer Dashboard
                       </p>
-                      <span className="text-[10px] font-mono text-[#6e56cf]">
+                      <span className="text-xs sm:text-[10px] font-mono text-[#6e56cf]">
                         GitHub ↗
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#64748b] mt-0.5">
+                    <p className="text-xs sm:text-[11px] text-[#64748b] mt-0.5">
                       Lightweight metrics monitoring tool for distributed microservices.
                     </p>
                   </div>

@@ -102,7 +102,7 @@ export default function WorkflowSection() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-3 border-t border-[#f1edf9] flex items-center text-[11px] font-semibold text-[#6e56cf]">
+                <div className="mt-6 pt-3 border-t border-[#f1edf9] flex items-center text-xs sm:text-[11px] font-semibold text-[#6e56cf]">
                   <span>Step {step.number}</span>
                 </div>
               </div>

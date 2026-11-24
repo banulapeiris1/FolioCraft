@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import AuthLayout from "@/components/auth/AuthLayout";
+import { AUTH_SUBMIT_CLASS, AUTH_TEXT_LINK_CLASS } from "@/components/auth/authStyles";
+import { cx } from "@/components/ui/formControls";
 import AuthCard from "@/components/auth/AuthCard";
 import PasswordInput from "@/components/auth/PasswordInput";
 import PasswordStrengthMeter from "@/components/auth/PasswordStrengthMeter";
@@ -70,7 +72,7 @@ export default function ResetPasswordPage() {
 
             <Link
               href="/login"
-              className="w-full inline-block py-2.5 px-4 rounded-xl bg-[#6e56cf] hover:bg-[#5d46be] text-white text-sm font-semibold shadow-md shadow-[#6e56cf]/20 hover:shadow-lg hover:shadow-[#6e56cf]/30 active:scale-[0.99] transition-all focus:outline-none focus:ring-2 focus:ring-[#6e56cf]/50 text-center cursor-pointer"
+              className={AUTH_SUBMIT_CLASS}
             >
               Sign in with new password
             </Link>
@@ -118,7 +120,7 @@ export default function ResetPasswordPage() {
             {/* Primary CTA */}
             <button
               type="submit"
-              className="w-full mt-2 py-2.5 px-4 rounded-xl bg-[#6e56cf] hover:bg-[#5d46be] text-white text-sm font-semibold shadow-md shadow-[#6e56cf]/20 hover:shadow-lg hover:shadow-[#6e56cf]/30 active:scale-[0.99] transition-all focus:outline-none focus:ring-2 focus:ring-[#6e56cf]/50 cursor-pointer"
+              className={AUTH_SUBMIT_CLASS}
             >
               Update password
             </button>
@@ -127,7 +129,7 @@ export default function ResetPasswordPage() {
             <div className="mt-6 text-center">
               <Link
                 href="/login"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748b] hover:text-[#6e56cf] transition-colors"
+                className={cx(AUTH_TEXT_LINK_CLASS, "text-[#64748b] hover:text-[#6e56cf]")}
               >
                 <ArrowLeftIcon className="w-3.5 h-3.5" />
                 <span>Back to login</span>
