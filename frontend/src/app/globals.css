@@ -29,6 +29,48 @@
   --font-text-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
   --font-grotesk: var(--font-space-grotesk), var(--font-geist-sans), system-ui, sans-serif;
   --animate-marquee: marquee 40s linear infinite;
+  /* Phase 15: ModalShell entrance (sheet on phones, fade/scale from sm). */
+  --animate-modal-backdrop-in: modal-backdrop-in 180ms ease-out both;
+  --animate-modal-sheet-in: modal-sheet-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-modal-dialog-in: modal-dialog-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/*
+ * Phase 15: template container-query variants.
+ *
+ * Templates are rendered full width on public pages but inside narrower frames
+ * in the editor preview, the gallery thumbnails and the full-page preview, so
+ * their layout must follow the width of the template itself, not the browser
+ * viewport. A template root opts in with the `@container/template` utility
+ * (container-type: inline-size; container-name: template) and then uses
+ * `tpl-sm:` / `tpl-md:` / `tpl-lg:` / `tpl-xl:` in place of `sm:` / `md:` /
+ * `lg:` / `xl:`. The thresholds equal Tailwind's default viewport breakpoints,
+ * so on a full-width public page the layout is unchanged.
+ * Declared smallest first: Tailwind orders variants by registration, so a
+ * larger breakpoint wins over a smaller one, exactly like sm/md/lg/xl.
+ */
+@custom-variant tpl-sm (@container template (width >= 40rem));
+@custom-variant tpl-md (@container template (width >= 48rem));
+@custom-variant tpl-lg (@container template (width >= 64rem));
+@custom-variant tpl-xl (@container template (width >= 80rem));
+
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes modal-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
 }
 
 /* Creative Studio skills strip. Disabled for users who prefer reduced motion. */
