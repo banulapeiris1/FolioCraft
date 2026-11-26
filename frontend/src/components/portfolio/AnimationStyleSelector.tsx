@@ -106,7 +106,7 @@ export function AnimationStyleSelector({
         role="radiogroup"
         aria-labelledby={ariaLabelledBy}
         aria-label={ariaLabelledBy ? undefined : "Animation style"}
-        className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+        className="grid grid-cols-1 @xl:grid-cols-3 gap-3"
       >
         {ANIMATION_STYLE_OPTIONS.map((option, index) => {
           const isSelected = option.id === active;
@@ -133,7 +133,7 @@ export function AnimationStyleSelector({
               }`}
             >
               {option.recommended && (
-                <span className="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#6e56cf] text-white shadow-xs pointer-events-none">
+                <span className="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full text-xs sm:text-[9px] font-bold uppercase tracking-wider bg-[#6e56cf] text-white shadow-xs pointer-events-none">
                   Recommended
                 </span>
               )}

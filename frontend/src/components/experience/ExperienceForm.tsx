@@ -202,7 +202,7 @@ export default function ExperienceForm({
             }}
             onBlur={() => handleBlur("position", position)}
             placeholder="e.g. Senior Full-Stack Engineer"
-            className={`block w-full rounded-xl border text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 ${
+            className={`block w-full rounded-xl border text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 ${
               errors.position
                 ? "border-[#f87171] focus:border-[#ef4444] focus:ring-[#ef4444]/20"
                 : "border-[#eae6f5] hover:border-[#dcd3f8] focus:border-[#6e56cf] focus:ring-[#6e56cf]/20"
@@ -238,7 +238,7 @@ export default function ExperienceForm({
             }}
             onBlur={() => handleBlur("company", company)}
             placeholder="e.g. Acme Technologies"
-            className={`block w-full rounded-xl border text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 ${
+            className={`block w-full rounded-xl border text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 ${
               errors.company
                 ? "border-[#f87171] focus:border-[#ef4444] focus:ring-[#ef4444]/20"
                 : "border-[#eae6f5] hover:border-[#dcd3f8] focus:border-[#6e56cf] focus:ring-[#6e56cf]/20"
@@ -296,7 +296,7 @@ export default function ExperienceForm({
               }
             }}
             onBlur={() => handleBlur("startDate", startDate)}
-            className={`block w-full rounded-xl border text-sm text-[#0f172a] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 ${
+            className={`block w-full rounded-xl border text-base sm:text-sm text-[#0f172a] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 ${
               errors.startDate
                 ? "border-[#f87171] focus:border-[#ef4444] focus:ring-[#ef4444]/20"
                 : "border-[#eae6f5] hover:border-[#dcd3f8] focus:border-[#6e56cf] focus:ring-[#6e56cf]/20"
@@ -331,7 +331,7 @@ export default function ExperienceForm({
               }
             }}
             onBlur={() => handleBlur("endDate", endDate)}
-            className={`block w-full rounded-xl border text-sm text-[#0f172a] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 ${
+            className={`block w-full rounded-xl border text-base sm:text-sm text-[#0f172a] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 ${
               isCurrent
                 ? "bg-[#f1edf9]/50 border-[#eae6f5] text-[#94a3b8] cursor-not-allowed"
                 : errors.endDate
@@ -357,7 +357,7 @@ export default function ExperienceForm({
           >
             Key Responsibilities & Achievements
           </label>
-          <span className="text-[11px] text-[#94a3b8]">
+          <span className="text-xs sm:text-[11px] text-[#94a3b8]">
             {description.length}/2000
           </span>
         </div>
@@ -375,7 +375,7 @@ export default function ExperienceForm({
           }}
           onBlur={() => handleBlur("description", description)}
           placeholder="Describe your core accomplishments, technologies utilized, systems scaled, or team leadership..."
-          className={`block w-full rounded-xl border text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 resize-y ${
+          className={`block w-full rounded-xl border text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 resize-y ${
             errors.description
               ? "border-[#f87171] focus:border-[#ef4444] focus:ring-[#ef4444]/20"
               : "border-[#eae6f5] hover:border-[#dcd3f8] focus:border-[#6e56cf] focus:ring-[#6e56cf]/20"

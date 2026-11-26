@@ -169,9 +169,9 @@ export default function ProjectManager({
   };
 
   return (
-    <section className="space-y-6">
+    <section className="@container space-y-6">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col @md:flex-row @md:items-center @md:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold tracking-tight text-[#0f172a]">
@@ -189,7 +189,7 @@ export default function ProjectManager({
         <button
           type="button"
           onClick={handleOpenAdd}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm shadow-[#6e56cf]/25 hover:shadow-md transition-all active:scale-[0.98] cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm shadow-[#6e56cf]/25 hover:shadow-md transition-all active:scale-[0.98] cursor-pointer self-start @md:self-auto shrink-0 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-2"
         >
           <PlusIcon className="w-4 h-4" />
           <span>Add Project</span>
@@ -266,7 +266,7 @@ export default function ProjectManager({
         </div>
       ) : (
         /* Projects Grid */
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 @2xl:grid-cols-2 gap-5">
           {projects.map((project) => (
             <ProjectCard
               key={project.id}

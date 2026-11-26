@@ -308,22 +308,22 @@ export default function PortfolioForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-8">
+    <form onSubmit={handleSubmit} noValidate className="@container space-y-8">
       {/* Server Error Alert Banner */}
       {serverError && (
-        <div className="rounded-2xl bg-rose-50 border border-rose-200 p-4 animate-fadeIn flex items-start gap-3">
+        <div role="alert" className="rounded-2xl bg-rose-50 border border-rose-200 p-4 flex items-start gap-3">
           <AlertCircleIcon className="w-5 h-5 text-rose-600 flex-shrink-0 mt-0.5" />
           <div className="flex-1">
             <h4 className="text-sm font-bold text-rose-900">
               {mode === "create" ? "Unable to create portfolio" : "Unable to save portfolio changes"}
             </h4>
-            <p className="text-xs text-rose-700 mt-0.5 leading-relaxed">{serverError}</p>
+            <p className="text-xs text-rose-700 mt-0.5 leading-relaxed break-words">{serverError}</p>
           </div>
         </div>
       )}
 
       {/* 1. Basic Information Card */}
-      <section className="bg-white rounded-2xl border border-[#eae6f5] p-6 sm:p-8 shadow-xs">
+      <section className="bg-white rounded-2xl border border-[#eae6f5] p-5 @2xl:p-8 shadow-xs">
         <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-[#f1edf9]">
           <div className="w-8 h-8 rounded-lg bg-[#f3f0ff] border border-[#dcd3f8] flex items-center justify-center text-[#6e56cf]">
             <UserIcon className="w-4 h-4" />
@@ -338,7 +338,7 @@ export default function PortfolioForm({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 @lg:grid-cols-2 gap-5">
           {/* Full Name */}
           <div className="space-y-1.5">
             <label
@@ -357,14 +357,14 @@ export default function PortfolioForm({
               placeholder="e.g. Siyumi Gamage"
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? "name-error" : undefined}
-              className={`block w-full rounded-xl border text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 ${
+              className={`block w-full rounded-xl border text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 ${
                 errors.name
                   ? "border-[#f87171] focus:border-[#ef4444] focus:ring-[#ef4444]/20"
                   : "border-[#eae6f5] hover:border-[#dcd3f8] focus:border-[#6e56cf] focus:ring-[#6e56cf]/20"
               }`}
             />
             {errors.name && (
-              <p id="name-error" className="flex items-center gap-1.5 text-xs text-[#dc2626] font-medium mt-1">
+              <p id="name-error" className="flex items-start gap-1.5 text-xs text-[#dc2626] font-medium mt-1 break-words">
                 <AlertCircleIcon className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>{errors.name}</span>
               </p>
@@ -389,14 +389,14 @@ export default function PortfolioForm({
               placeholder="e.g. Full Stack Developer"
               aria-invalid={Boolean(errors.title)}
               aria-describedby={errors.title ? "title-error" : undefined}
-              className={`block w-full rounded-xl border text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 ${
+              className={`block w-full rounded-xl border text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 ${
                 errors.title
                   ? "border-[#f87171] focus:border-[#ef4444] focus:ring-[#ef4444]/20"
                   : "border-[#eae6f5] hover:border-[#dcd3f8] focus:border-[#6e56cf] focus:ring-[#6e56cf]/20"
               }`}
             />
             {errors.title && (
-              <p id="title-error" className="flex items-center gap-1.5 text-xs text-[#dc2626] font-medium mt-1">
+              <p id="title-error" className="flex items-start gap-1.5 text-xs text-[#dc2626] font-medium mt-1 break-words">
                 <AlertCircleIcon className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>{errors.title}</span>
               </p>
@@ -404,7 +404,7 @@ export default function PortfolioForm({
           </div>
 
           {/* About Me */}
-          <div className="sm:col-span-2 space-y-1.5">
+          <div className="@lg:col-span-2 space-y-1.5">
             <div className="flex items-center justify-between">
               <label
                 htmlFor="portfolio-about"
@@ -412,7 +412,7 @@ export default function PortfolioForm({
               >
                 About Me
               </label>
-              <span className="text-[11px] text-[#94a3b8]">Optional bio</span>
+              <span className="text-xs sm:text-[11px] text-[#94a3b8]">Optional bio</span>
             </div>
             <textarea
               id="portfolio-about"
@@ -420,14 +420,14 @@ export default function PortfolioForm({
               value={formData.about || ""}
               onChange={(e) => handleChange("about", e.target.value)}
               placeholder="Share a concise introduction about your background, expertise, and what drives your work..."
-              className="block w-full rounded-xl border border-[#eae6f5] text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20 resize-y"
+              className="block w-full rounded-xl border border-[#eae6f5] text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20 resize-y"
             />
           </div>
         </div>
       </section>
 
       {/* 2. Contact Information Card */}
-      <section className="bg-white rounded-2xl border border-[#eae6f5] p-6 sm:p-8 shadow-xs">
+      <section className="bg-white rounded-2xl border border-[#eae6f5] p-5 @2xl:p-8 shadow-xs">
         <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-[#f1edf9]">
           <div className="w-8 h-8 rounded-lg bg-[#f3f0ff] border border-[#dcd3f8] flex items-center justify-center text-[#6e56cf]">
             <MailIcon className="w-4 h-4" />
@@ -442,7 +442,7 @@ export default function PortfolioForm({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 @lg:grid-cols-2 @3xl:grid-cols-3 gap-5">
           {/* Email */}
           <div className="space-y-1.5">
             <label
@@ -460,14 +460,14 @@ export default function PortfolioForm({
               placeholder="you@domain.com"
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? "email-error" : undefined}
-              className={`block w-full rounded-xl border text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 ${
+              className={`block w-full rounded-xl border text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 ${
                 errors.email
                   ? "border-[#f87171] focus:border-[#ef4444] focus:ring-[#ef4444]/20"
                   : "border-[#eae6f5] hover:border-[#dcd3f8] focus:border-[#6e56cf] focus:ring-[#6e56cf]/20"
               }`}
             />
             {errors.email && (
-              <p id="email-error" className="flex items-center gap-1.5 text-xs text-[#dc2626] font-medium mt-1">
+              <p id="email-error" className="flex items-start gap-1.5 text-xs text-[#dc2626] font-medium mt-1 break-words">
                 <AlertCircleIcon className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>{errors.email}</span>
               </p>
@@ -488,7 +488,7 @@ export default function PortfolioForm({
               value={formData.phone || ""}
               onChange={(e) => handleChange("phone", e.target.value)}
               placeholder="+1 (555) 012-3456"
-              className="block w-full rounded-xl border border-[#eae6f5] text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20"
+              className="block w-full rounded-xl border border-[#eae6f5] text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20 min-h-11 sm:min-h-10 pointer-coarse:min-h-11"
             />
           </div>
 
@@ -506,14 +506,14 @@ export default function PortfolioForm({
               value={formData.location || ""}
               onChange={(e) => handleChange("location", e.target.value)}
               placeholder="e.g. San Francisco, CA"
-              className="block w-full rounded-xl border border-[#eae6f5] text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20"
+              className="block w-full rounded-xl border border-[#eae6f5] text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20 min-h-11 sm:min-h-10 pointer-coarse:min-h-11"
             />
           </div>
         </div>
       </section>
 
       {/* 3. Profile Image Card */}
-      <section className="bg-white rounded-2xl border border-[#eae6f5] p-6 sm:p-8 shadow-xs">
+      <section className="bg-white rounded-2xl border border-[#eae6f5] p-5 @2xl:p-8 shadow-xs">
         <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-[#f1edf9]">
           <div className="w-8 h-8 rounded-lg bg-[#f3f0ff] border border-[#dcd3f8] flex items-center justify-center text-[#6e56cf]">
             <ImageIcon className="w-4 h-4" />
@@ -553,7 +553,7 @@ export default function PortfolioForm({
                 </div>
               )}
             </div>
-            <span className="text-[10px] uppercase font-mono tracking-wider text-[#94a3b8]">
+            <span className="text-xs sm:text-[10px] uppercase font-mono tracking-wider text-[#94a3b8]">
               {formData.profileImageUrl && !imageLoadError ? "Live Preview" : "Avatar Fallback"}
             </span>
           </div>
@@ -572,9 +572,9 @@ export default function PortfolioForm({
               value={formData.profileImageUrl || ""}
               onChange={(e) => handleChange("profileImageUrl", e.target.value)}
               placeholder="https://images.unsplash.com/... or https://github.com/username.png"
-              className="block w-full rounded-xl border border-[#eae6f5] text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20"
+              className="block w-full rounded-xl border border-[#eae6f5] text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20 min-h-11 sm:min-h-10 pointer-coarse:min-h-11"
             />
-            <p className="text-[11px] text-[#64748b]">
+            <p className="text-xs sm:text-[11px] text-[#64748b]">
               Paste a public image URL from GitHub, LinkedIn, Unsplash, or your CDN.
             </p>
           </div>
@@ -582,7 +582,7 @@ export default function PortfolioForm({
       </section>
 
       {/* 4. Social Links Card */}
-      <section className="bg-white rounded-2xl border border-[#eae6f5] p-6 sm:p-8 shadow-xs">
+      <section className="bg-white rounded-2xl border border-[#eae6f5] p-5 @2xl:p-8 shadow-xs">
         <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-[#f1edf9]">
           <div className="w-8 h-8 rounded-lg bg-[#f3f0ff] border border-[#dcd3f8] flex items-center justify-center text-[#6e56cf]">
             <GlobeIcon className="w-4 h-4" />
@@ -597,7 +597,7 @@ export default function PortfolioForm({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 @lg:grid-cols-2 gap-5">
           {/* GitHub */}
           <div className="space-y-1.5">
             <label
@@ -612,7 +612,7 @@ export default function PortfolioForm({
               value={formData.socialLinks?.github || ""}
               onChange={(e) => handleSocialChange("github", e.target.value)}
               placeholder="https://github.com/username"
-              className="block w-full rounded-xl border border-[#eae6f5] text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20"
+              className="block w-full rounded-xl border border-[#eae6f5] text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20 min-h-11 sm:min-h-10 pointer-coarse:min-h-11"
             />
           </div>
 
@@ -630,7 +630,7 @@ export default function PortfolioForm({
               value={formData.socialLinks?.linkedin || ""}
               onChange={(e) => handleSocialChange("linkedin", e.target.value)}
               placeholder="https://linkedin.com/in/username"
-              className="block w-full rounded-xl border border-[#eae6f5] text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20"
+              className="block w-full rounded-xl border border-[#eae6f5] text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20 min-h-11 sm:min-h-10 pointer-coarse:min-h-11"
             />
           </div>
 
@@ -648,7 +648,7 @@ export default function PortfolioForm({
               value={formData.socialLinks?.twitter || ""}
               onChange={(e) => handleSocialChange("twitter", e.target.value)}
               placeholder="https://x.com/username"
-              className="block w-full rounded-xl border border-[#eae6f5] text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20"
+              className="block w-full rounded-xl border border-[#eae6f5] text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20 min-h-11 sm:min-h-10 pointer-coarse:min-h-11"
             />
           </div>
 
@@ -666,14 +666,14 @@ export default function PortfolioForm({
               value={formData.socialLinks?.website || ""}
               onChange={(e) => handleSocialChange("website", e.target.value)}
               placeholder="https://yourdomain.com"
-              className="block w-full rounded-xl border border-[#eae6f5] text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20"
+              className="block w-full rounded-xl border border-[#eae6f5] text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 hover:border-[#dcd3f8] focus:bg-white focus:outline-none focus:border-[#6e56cf] focus:ring-2 focus:ring-[#6e56cf]/20 min-h-11 sm:min-h-10 pointer-coarse:min-h-11"
             />
           </div>
         </div>
       </section>
 
       {/* 5. Handle & Template Settings Card */}
-      <section className="bg-white rounded-2xl border border-[#eae6f5] p-6 sm:p-8 shadow-xs">
+      <section className="bg-white rounded-2xl border border-[#eae6f5] p-5 @2xl:p-8 shadow-xs">
         <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-[#f1edf9]">
           <div className="w-8 h-8 rounded-lg bg-[#f3f0ff] border border-[#dcd3f8] flex items-center justify-center text-[#6e56cf]">
             <SparklesIcon className="w-4 h-4" />
@@ -706,8 +706,8 @@ export default function PortfolioForm({
                     : "border-[#eae6f5] focus-within:border-[#6e56cf] focus-within:ring-2 focus-within:ring-[#6e56cf]/20"
                 }`}
               >
-                <span className="px-3.5 py-2.5 text-xs font-mono text-[#64748b] bg-[#f4f2fa] border-r border-[#eae6f5] select-none">
-                  foliocraft.dev/u/
+                <span className="shrink-0 self-stretch flex items-center px-3 @md:px-3.5 text-xs font-mono text-[#64748b] bg-[#f4f2fa] border-r border-[#eae6f5] select-none">
+                  <span className="hidden @md:inline">foliocraft.dev</span>/u/
                 </span>
                 <input
                   id="portfolio-username"
@@ -720,18 +720,18 @@ export default function PortfolioForm({
                   placeholder="yourusername"
                   aria-invalid={Boolean(usernameErrMsg)}
                   aria-describedby={usernameErrMsg ? "username-error" : "username-hint"}
-                  className="flex-1 px-3.5 py-2.5 text-sm text-[#0f172a] placeholder-[#94a3b8] bg-transparent focus:outline-none disabled:opacity-50"
+                  className="flex-1 min-w-0 px-3.5 py-2.5 text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-transparent focus:outline-none disabled:opacity-50 min-h-11 sm:min-h-10 pointer-coarse:min-h-11"
                 />
               </div>
 
-              <div className="flex items-center justify-between text-xs">
-                <span id="username-hint" className="text-[#64748b]">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
+                <span id="username-hint" className="min-w-0 break-all text-[#64748b]">
                   Your public URL:{" "}
                   <strong className="text-[#6e56cf] font-mono">
                     /u/{formData.username || "yourname"}
                   </strong>
                 </span>
-                <span className="text-[11px] text-[#94a3b8]">1-50 chars (a-z, 0-9, -, _)</span>
+                <span className="text-xs sm:text-[11px] text-[#64748b]">1-50 chars (a-z, 0-9, -, _)</span>
               </div>
 
               {/* Real-time Availability Feedback */}
@@ -748,14 +748,14 @@ export default function PortfolioForm({
                 </div>
               )}
               {availabilityStatus === "unavailable" && !usernameErrMsg && (
-                <div className="flex items-center gap-1.5 text-xs text-rose-600 mt-1 font-medium" data-testid="username-unavailable">
+                <div className="flex items-start gap-1.5 text-xs text-rose-600 mt-1 font-medium break-words" data-testid="username-unavailable">
                   <AlertCircleIcon className="w-3.5 h-3.5" />
                   <span>{availabilityMessage || "Username is already taken or reserved"}</span>
                 </div>
               )}
 
               {usernameErrMsg && (
-                <p id="username-error" className="flex items-center gap-1.5 text-xs text-[#dc2626] font-medium mt-1">
+                <p id="username-error" className="flex items-start gap-1.5 text-xs text-[#dc2626] font-medium mt-1 break-words">
                   <AlertCircleIcon className="w-3.5 h-3.5 flex-shrink-0" />
                   <span>{usernameErrMsg}</span>
                 </p>
@@ -776,7 +776,7 @@ export default function PortfolioForm({
             {portfolioId && (
               <Link
                 href={`/portfolio/templates?id=${encodeURIComponent(portfolioId)}`}
-                className="text-xs font-semibold text-[#6e56cf] hover:text-[#5d46be] inline-flex items-center gap-1 hover:underline"
+                className="text-xs font-semibold text-[#6e56cf] hover:text-[#5d46be] inline-flex items-center gap-1 min-h-6 pointer-coarse:min-h-11 rounded-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
               >
                 <span>Browse Gallery &amp; Previews</span>
                 <span aria-hidden="true">&rarr;</span>
@@ -796,7 +796,7 @@ export default function PortfolioForm({
       <section
         data-testid="animation-settings-section"
         aria-labelledby="animation-settings-heading"
-        className="bg-white rounded-2xl border border-[#eae6f5] p-6 sm:p-8 shadow-xs"
+        className="bg-white rounded-2xl border border-[#eae6f5] p-5 @2xl:p-8 shadow-xs"
       >
         <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-[#f1edf9]">
           <div className="w-8 h-8 rounded-lg bg-[#f3f0ff] border border-[#dcd3f8] flex items-center justify-center text-[#6e56cf]">
@@ -826,14 +826,14 @@ export default function PortfolioForm({
           <button
             type="button"
             onClick={onCancel}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold text-[#475569] bg-white hover:bg-[#f8f7fd] border border-[#eae6f5] transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold text-[#475569] bg-white hover:bg-[#f8f7fd] border border-[#eae6f5] transition-colors cursor-pointer min-h-11 sm:min-h-10 pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-2"
           >
             Cancel
           </button>
         ) : (
           <Link
             href="/dashboard"
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold text-center text-[#475569] bg-white hover:bg-[#f8f7fd] border border-[#eae6f5] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold text-center text-[#475569] bg-white hover:bg-[#f8f7fd] border border-[#eae6f5] transition-colors min-h-11 sm:min-h-10 pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-2"
           >
             Back to Dashboard
           </Link>
@@ -842,7 +842,7 @@ export default function PortfolioForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-md shadow-[#6e56cf]/25 hover:shadow-lg hover:shadow-[#6e56cf]/35 transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-md shadow-[#6e56cf]/25 hover:shadow-lg hover:shadow-[#6e56cf]/35 transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-2"
         >
           {isSubmitting ? (
             <span>{mode === "create" ? "Creating Portfolio..." : "Saving Changes..."}</span>

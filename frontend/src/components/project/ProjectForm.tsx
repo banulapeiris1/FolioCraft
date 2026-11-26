@@ -192,7 +192,7 @@ export default function ProjectForm({
           onBlur={() => handleBlur("title", title)}
           placeholder="e.g. AI Portfolio Generator"
           maxLength={255}
-          className={`block w-full rounded-xl border text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 ${
+          className={`block w-full rounded-xl border text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 ${
             errors.title
               ? "border-[#f87171] focus:border-[#ef4444] focus:ring-[#ef4444]/20"
               : "border-[#eae6f5] hover:border-[#dcd3f8] focus:border-[#6e56cf] focus:ring-[#6e56cf]/20"
@@ -220,7 +220,7 @@ export default function ProjectForm({
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Describe the problem solved, architecture choices, or key highlights..."
-          className="block w-full rounded-xl border text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 border-[#eae6f5] hover:border-[#dcd3f8] focus:border-[#6e56cf] focus:ring-[#6e56cf]/20 resize-y"
+          className="block w-full rounded-xl border text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 border-[#eae6f5] hover:border-[#dcd3f8] focus:border-[#6e56cf] focus:ring-[#6e56cf]/20 resize-y"
         />
       </div>
 
@@ -264,7 +264,7 @@ export default function ProjectForm({
             onChange={(e) => setTechInput(e.target.value)}
             onKeyDown={handleTechKeyDown}
             placeholder="Type technology (e.g. React) and press Enter"
-            className="flex-1 rounded-xl border border-[#eae6f5] hover:border-[#dcd3f8] text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:border-[#6e56cf] focus:ring-[#6e56cf]/20 transition-all"
+            className="flex-1 rounded-xl border border-[#eae6f5] hover:border-[#dcd3f8] text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:border-[#6e56cf] focus:ring-[#6e56cf]/20 transition-all min-h-11 sm:min-h-10 pointer-coarse:min-h-11"
           />
           <button
             type="button"
@@ -301,7 +301,7 @@ export default function ProjectForm({
             }}
             onBlur={() => handleBlur("githubUrl", githubUrl)}
             placeholder="https://github.com/username/project"
-            className={`block w-full rounded-xl border text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 ${
+            className={`block w-full rounded-xl border text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 ${
               errors.githubUrl
                 ? "border-[#f87171] focus:border-[#ef4444] focus:ring-[#ef4444]/20"
                 : "border-[#eae6f5] hover:border-[#dcd3f8] focus:border-[#6e56cf] focus:ring-[#6e56cf]/20"
@@ -336,7 +336,7 @@ export default function ProjectForm({
             }}
             onBlur={() => handleBlur("projectUrl", projectUrl)}
             placeholder="https://myproject.demo"
-            className={`block w-full rounded-xl border text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 ${
+            className={`block w-full rounded-xl border text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 ${
               errors.projectUrl
                 ? "border-[#f87171] focus:border-[#ef4444] focus:ring-[#ef4444]/20"
                 : "border-[#eae6f5] hover:border-[#dcd3f8] focus:border-[#6e56cf] focus:ring-[#6e56cf]/20"
@@ -373,7 +373,7 @@ export default function ProjectForm({
           }}
           onBlur={() => handleBlur("imageUrl", imageUrl)}
           placeholder="https://images.unsplash.com/... or public image link"
-          className={`block w-full rounded-xl border text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 ${
+          className={`block w-full rounded-xl border text-base sm:text-sm text-[#0f172a] placeholder-[#94a3b8] bg-[#fbfaff] transition-all px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 ${
             errors.imageUrl
               ? "border-[#f87171] focus:border-[#ef4444] focus:ring-[#ef4444]/20"
               : "border-[#eae6f5] hover:border-[#dcd3f8] focus:border-[#6e56cf] focus:ring-[#6e56cf]/20"
@@ -389,7 +389,7 @@ export default function ProjectForm({
         {/* Image Preview */}
         {imageUrl.trim() && !errors.imageUrl && (
           <div className="mt-2 p-3 rounded-xl border border-[#eae6f5] bg-[#faf9fd]">
-            <span className="text-[11px] font-semibold text-[#64748b] uppercase tracking-wider block mb-2">
+            <span className="text-xs sm:text-[11px] font-semibold text-[#64748b] uppercase tracking-wider block mb-2">
               Preview
             </span>
             {!imagePreviewError ? (

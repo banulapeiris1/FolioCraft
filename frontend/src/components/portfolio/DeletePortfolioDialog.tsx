@@ -82,13 +82,13 @@ export default function DeletePortfolioDialog({
         // Click on the backdrop area (the dialog element itself)
         if (e.target === e.currentTarget) requestCancel();
       }}
-      className="fixed inset-0 m-0 p-4 sm:p-6 w-full h-full max-w-none max-h-none bg-transparent backdrop:bg-slate-900/60 open:flex items-center justify-center overflow-y-auto"
+      className="fixed inset-0 m-0 p-0 sm:p-6 w-full h-full max-w-none max-h-none bg-transparent backdrop:bg-slate-900/60 open:flex items-end sm:items-center justify-center overflow-hidden"
     >
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md bg-white rounded-3xl border border-[#eae6f5] shadow-2xl overflow-hidden"
+        className="w-full sm:max-w-md flex flex-col max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-3rem)] bg-white rounded-t-3xl sm:rounded-3xl border border-[#eae6f5] shadow-2xl overflow-hidden motion-safe:animate-modal-sheet-in sm:motion-safe:animate-modal-dialog-in"
       >
-        <div className="px-6 sm:px-7 pt-6 pb-5 space-y-4">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 sm:px-7 pt-5 sm:pt-6 pb-5 space-y-4">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 flex-shrink-0">
               <Trash2Icon className="w-5 h-5" />
@@ -137,13 +137,13 @@ export default function DeletePortfolioDialog({
                   disabled={isDeleting}
                   onChange={(e) => setConfirmText(e.target.value)}
                   data-testid="delete-confirm-input"
-                  className="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white font-mono text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-60"
+                  className="w-full px-3 py-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 rounded-xl border border-amber-300 bg-white font-mono text-base sm:text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-60"
                 />
               </div>
             </div>
           )}
 
-          <p className="text-[11px] text-[#64748b]">
+          <p className="text-xs sm:text-[11px] text-[#64748b]">
             CV files you uploaded are kept in your account.
           </p>
 
@@ -154,19 +154,19 @@ export default function DeletePortfolioDialog({
               className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2"
             >
               <AlertCircleIcon className="w-4 h-4 flex-shrink-0 mt-0.5" />
-              <span>{error}</span>
+              <span className="min-w-0 break-words">{error}</span>
             </div>
           )}
         </div>
 
-        <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 px-6 sm:px-7 py-4 bg-[#fbfaff] border-t border-[#f1edf9]">
+        <div className="shrink-0 flex flex-col-reverse sm:flex-row sm:justify-end gap-2 px-5 sm:px-7 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-4 bg-[#fbfaff] border-t border-[#f1edf9]">
           <button
             ref={cancelRef}
             type="button"
             onClick={requestCancel}
             disabled={isDeleting}
             data-testid="delete-cancel-button"
-            className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold text-[#475569] bg-white border border-[#eae6f5] hover:bg-[#faf9fd] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
+            className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold text-[#475569] bg-white border border-[#eae6f5] hover:bg-[#faf9fd] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-h-11 sm:min-h-10 pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
           >
             Cancel
           </button>
@@ -174,7 +174,7 @@ export default function DeletePortfolioDialog({
             type="submit"
             disabled={!canConfirm}
             data-testid="delete-confirm-button"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-h-11 sm:min-h-10 pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2"
           >
             {isDeleting ? (
               <>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, useRef, type RefObject } from "react";
+import React, { useCallback, useId, useRef, type RefObject } from "react";
 import { useModalFocus } from "@/lib/useModalFocus";
 import { isDismissKey } from "@/lib/useDisclosure";
 import { cx, FOCUS_RING, TOUCH_TARGET_SQUARE } from "./formControls";
@@ -69,7 +69,28 @@ export interface ModalShellProps {
   className?: string;
   /** Extra classes for the scrolling body. */
   bodyClassName?: string;
+  /** Extra classes for the footer (e.g. justify-between for split action rows). */
+  footerClassName?: string;
+  /**
+   * "alertdialog" for destructive confirmations (delete), so screen readers
+   * announce it as an alert; "dialog" otherwise.
+   */
+  role?: "dialog" | "alertdialog";
+  /**
+   * Focus trap / initial focus / scroll lock / focus restore (default true).
+   * Pass false only when the consumer already runs useModalFocus on the panel
+   * (via `ref`), so there is never a second focus manager.
+   */
+  manageFocus?: boolean;
+  /** Ref to the dialog panel (React 19 ref-as-prop). */
+  ref?: React.Ref<HTMLDivElement>;
   "data-testid"?: string;
+}
+
+/** Assigns a node to a React ref of either kind. */
+function assignRef<T>(ref: React.Ref<T> | undefined, node: T | null): void {
+  if (typeof ref === "function") ref(node);
+  else if (ref) (ref as React.RefObject<T | null>).current = node;
 }
 
 /** Whether a key press should close the modal. Exported for tests. */
@@ -125,6 +146,10 @@ export default function ModalShell({
   fallbackFocusId,
   className,
   bodyClassName,
+  footerClassName,
+  role = "dialog",
+  manageFocus = true,
+  ref,
   "data-testid": testId,
 }: ModalShellProps): React.JSX.Element | null {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -132,7 +157,15 @@ export default function ModalShell({
   const titleId = `${baseId}-title`;
   const descriptionId = `${baseId}-description`;
 
-  useModalFocus(panelRef, isOpen, { initialFocusRef, fallbackFocusId });
+  useModalFocus(panelRef, isOpen && manageFocus, { initialFocusRef, fallbackFocusId });
+
+  const setPanelRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      panelRef.current = node;
+      assignRef(ref, node);
+    },
+    [ref]
+  );
 
   if (!isOpen) return null;
 
@@ -153,8 +186,8 @@ export default function ModalShell({
       }}
     >
       <div
-        ref={panelRef}
-        role="dialog"
+        ref={setPanelRef}
+        role={role}
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
@@ -204,7 +237,7 @@ export default function ModalShell({
         </div>
 
         {footer && (
-          <div className={MODAL_CLASSES.footer} data-modal-footer="">
+          <div className={cx(MODAL_CLASSES.footer, footerClassName)} data-modal-footer="">
             {footer}
           </div>
         )}

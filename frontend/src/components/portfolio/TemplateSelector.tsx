@@ -59,7 +59,7 @@ export function TemplateSelector({
       role="radiogroup"
       aria-labelledby={ariaLabelledBy}
       aria-label={ariaLabelledBy ? undefined : "Curated Presentation Theme"}
-      className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ${className}`}
+      className={`grid grid-cols-1 @lg:grid-cols-2 @3xl:grid-cols-3 gap-4 ${className}`}
     >
       {TEMPLATE_LIST.map(({ meta }, index) => {
         const isSelected = activeValue === meta.id;
@@ -88,7 +88,7 @@ export function TemplateSelector({
             }`}
           >
             {meta.badge && (
-              <span className="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#6e56cf] text-white shadow-xs pointer-events-none">
+              <span className="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full text-xs sm:text-[9px] font-bold uppercase tracking-wider bg-[#6e56cf] text-white shadow-xs pointer-events-none">
                 {meta.badge}
               </span>
             )}
@@ -109,7 +109,7 @@ export function TemplateSelector({
             {meta.category && (
               <span
                 data-testid={`template-category-${meta.id}`}
-                className="mt-2.5 inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#f3f0ff] text-[#6e56cf]"
+                className="mt-2.5 inline-block px-2 py-0.5 rounded-full text-xs sm:text-[10px] font-semibold uppercase tracking-wider bg-[#f3f0ff] text-[#6e56cf]"
               >
                 {getTemplateCategoryLabel(meta.category)}
               </span>

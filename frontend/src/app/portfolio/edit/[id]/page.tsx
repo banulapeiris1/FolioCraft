@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, use, useMemo, useCallback } from "react";
+import React, { useEffect, useState, use, useMemo, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -41,6 +41,26 @@ import {
 import { PreviewShell } from "@/components/portfolio/PreviewShell";
 import { normalizeAnimationStyle } from "@/templates/motion/motionConfig";
 import PublishModal from "@/components/portfolio/PublishModal";
+import {
+  EDITOR_TABS,
+  EDITOR_TABPANEL_ID,
+  editorTabId,
+  getEditorPanelClasses,
+  getNextTabIndex,
+  type EditorTabKey,
+} from "@/lib/editorLayout";
+
+/** Icon per editor section tab. */
+const TAB_ICONS: Record<EditorTabKey, React.ComponentType<{ className?: string }>> = {
+  profile: BriefcaseIcon,
+  projects: FolderGit2Icon,
+  skills: SparklesIcon,
+  experience: BriefcaseIcon,
+  cv: FileTextIcon,
+};
+
+/** 44px touch targets + visible keyboard focus for compact header controls. */
+const HEADER_CONTROL = "pointer-coarse:min-h-11 pointer-coarse:min-w-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-2";
 
 export default function EditPortfolioPage({
   params,
@@ -53,7 +73,8 @@ export default function EditPortfolioPage({
   const router = useRouter();
   const { user, token, isLoading, isAuthenticated, logout } = useAuth();
 
-  const [activeTab, setActiveTab] = useState<"profile" | "projects" | "skills" | "experience" | "cv">("profile");
+  const [activeTab, setActiveTab] = useState<EditorTabKey>("profile");
+  const tabRefs = useRef<Partial<Record<EditorTabKey, HTMLButtonElement | null>>>({});
   const [layoutMode, setLayoutMode] = useState<"split" | "editor" | "preview">("split");
   const [mobileActiveView, setMobileActiveView] = useState<"editor" | "preview">("editor");
   const [portfolio, setPortfolio] = useState<Portfolio | null>(null);
@@ -290,11 +311,21 @@ export default function EditPortfolioPage({
     }
   };
 
+  // Section tabs: WAI-ARIA tabs with automatic activation (arrow keys / Home / End).
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const next = getNextTabIndex(index, event.key, EDITOR_TABS.length);
+    if (next === null) return;
+    event.preventDefault();
+    const key = EDITOR_TABS[next]!.key;
+    setActiveTab(key);
+    tabRefs.current[key]?.focus();
+  };
+
   const renderEditorContent = () => (
-    <>
-      {/* Page Header */}
-      <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
+    <div className="@container">
+      {/* Page Header (follows the editor panel width, not the viewport) */}
+      <div className="mb-6 flex flex-col @xl:flex-row @xl:items-center @xl:justify-between gap-4">
+        <div className="min-w-0">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f3f0ff] border border-[#dcd3f8] text-xs font-semibold text-[#6e56cf] uppercase tracking-wider mb-3">
             {activeTab === "profile" ? (
               <>
@@ -323,7 +354,7 @@ export default function EditPortfolioPage({
               </>
             )}
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a]">
+          <h1 className="text-2xl @2xl:text-3xl font-extrabold tracking-tight text-[#0f172a] break-words">
             {activeTab === "profile"
               ? "Edit Portfolio Information"
               : activeTab === "projects"
@@ -346,88 +377,60 @@ export default function EditPortfolioPage({
               : "Upload your CV in PDF format to parse and extract your profile info, experience, education, skills, and projects."}
           </p>
         </div>
-        <div className="flex items-center gap-2 self-start sm:self-auto">
+        <div className="flex shrink-0 items-center gap-2 self-start @xl:self-auto">
           <Link
             href={`/portfolio/templates?id=${encodeURIComponent(portfolioId)}`}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#eae4fc] border border-[#dcd3f8] transition-all hover:shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-9 whitespace-nowrap rounded-xl text-xs font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#eae4fc] border border-[#dcd3f8] transition-all hover:shadow-xs pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-2"
           >
             <SparklesIcon className="w-3.5 h-3.5" />
             <span>Browse Templates</span>
           </Link>
-          <div className="text-xs font-mono text-[#64748b] bg-white border border-[#eae6f5] px-3 py-1.5 rounded-xl">
+          <div className="hidden @2xl:block whitespace-nowrap text-xs font-mono text-[#64748b] bg-white border border-[#eae6f5] px-3 py-1.5 rounded-xl">
             ID: {portfolioId}
           </div>
         </div>
       </div>
 
-      {/* Section Switcher Tabs */}
-      <div className="flex items-center gap-2 border-b border-[#eae6f5] pb-3 mb-6 overflow-x-auto">
-        <button
-          type="button"
-          onClick={() => setActiveTab("profile")}
-          className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
-            activeTab === "profile"
-              ? "bg-[#6e56cf] text-white shadow-sm shadow-[#6e56cf]/25"
-              : "bg-white text-[#64748b] hover:text-[#0f172a] border border-[#eae6f5] hover:bg-[#faf9fd]"
-          }`}
-        >
-          <BriefcaseIcon className="w-3.5 h-3.5" />
-          <span>Portfolio Profile</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("projects")}
-          className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
-            activeTab === "projects"
-              ? "bg-[#6e56cf] text-white shadow-sm shadow-[#6e56cf]/25"
-              : "bg-white text-[#64748b] hover:text-[#0f172a] border border-[#eae6f5] hover:bg-[#faf9fd]"
-          }`}
-        >
-          <FolderGit2Icon className="w-3.5 h-3.5" />
-          <span>Projects</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("skills")}
-          className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
-            activeTab === "skills"
-              ? "bg-[#6e56cf] text-white shadow-sm shadow-[#6e56cf]/25"
-              : "bg-white text-[#64748b] hover:text-[#0f172a] border border-[#eae6f5] hover:bg-[#faf9fd]"
-          }`}
-        >
-          <SparklesIcon className="w-3.5 h-3.5" />
-          <span>Skills</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("experience")}
-          className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
-            activeTab === "experience"
-              ? "bg-[#6e56cf] text-white shadow-sm shadow-[#6e56cf]/25"
-              : "bg-white text-[#64748b] hover:text-[#0f172a] border border-[#eae6f5] hover:bg-[#faf9fd]"
-          }`}
-        >
-          <BriefcaseIcon className="w-3.5 h-3.5" />
-          <span>Experience</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("cv")}
-          className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
-            activeTab === "cv"
-              ? "bg-[#6e56cf] text-white shadow-sm shadow-[#6e56cf]/25"
-              : "bg-white text-[#64748b] hover:text-[#0f172a] border border-[#eae6f5] hover:bg-[#faf9fd]"
-          }`}
-        >
-          <FileTextIcon className="w-3.5 h-3.5" />
-          <span>CV Import</span>
-        </button>
+      {/* Section Switcher Tabs (WAI-ARIA tablist; scrolls sideways when narrow) */}
+      <div
+        role="tablist"
+        aria-label="Portfolio sections"
+        className="flex items-center gap-2 border-b border-[#eae6f5] pb-3 mb-6 overflow-x-auto -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {EDITOR_TABS.map(({ key, label }, index) => {
+          const Icon = TAB_ICONS[key];
+          const selected = activeTab === key;
+          return (
+            <button
+              key={key}
+              ref={(node) => {
+                tabRefs.current[key] = node;
+              }}
+              type="button"
+              role="tab"
+              id={editorTabId(key)}
+              aria-selected={selected}
+              aria-controls={EDITOR_TABPANEL_ID}
+              tabIndex={selected ? 0 : -1}
+              onClick={() => setActiveTab(key)}
+              onKeyDown={(event) => handleTabKeyDown(event, index)}
+              className={`px-4 py-2 min-h-11 sm:min-h-9 pointer-coarse:min-h-11 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-2 ${
+                selected
+                  ? "bg-[#6e56cf] text-white shadow-sm shadow-[#6e56cf]/25"
+                  : "bg-white text-[#64748b] hover:text-[#0f172a] border border-[#eae6f5] hover:bg-[#faf9fd]"
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              <span>{label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Success Feedback Alert */}
       {successFeedback && (
-        <div className="mb-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-4 animate-fadeIn flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
+        <div role="status" className="mb-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex items-start justify-between gap-3">
+          <div className="flex min-w-0 items-start gap-2.5">
             <CheckCircleIcon className="w-5 h-5 text-emerald-600 flex-shrink-0" />
             <p className="text-sm font-semibold text-emerald-900">
               {successFeedback}
@@ -436,7 +439,7 @@ export default function EditPortfolioPage({
           <button
             type="button"
             onClick={() => setSuccessFeedback(null)}
-            className="text-xs font-semibold text-emerald-700 hover:text-emerald-900 cursor-pointer"
+            className="shrink-0 -my-2 px-2 min-h-10 pointer-coarse:min-h-11 rounded-lg text-xs font-semibold text-emerald-700 hover:text-emerald-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
           >
             Dismiss
           </button>
@@ -444,6 +447,7 @@ export default function EditPortfolioPage({
       )}
 
       {/* Active Section Content */}
+      <div role="tabpanel" id={EDITOR_TABPANEL_ID} aria-labelledby={editorTabId(activeTab)}>
       {activeTab === "profile" ? (
         <PortfolioForm
           mode="edit"
@@ -500,7 +504,8 @@ export default function EditPortfolioPage({
           onCollectionsImported={() => void refreshCollections()}
         />
       )}
-    </>
+      </div>
+    </div>
   );
 
   const renderPreviewContent = (className?: string, shellClassName?: string) => (
@@ -529,32 +534,36 @@ export default function EditPortfolioPage({
     </section>
   );
 
+  const panels = getEditorPanelClasses(layoutMode, mobileActiveView);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#faf9fd] selection:bg-[#f3f0ff] selection:text-[#6e56cf]">
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-[#eae6f5]">
-        <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Breadcrumb: below lg only the logo (links to the dashboard) and the current page show, so the header never overflows. */}
-          <div className="flex min-w-0 items-center gap-3">
+        <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+          {/* Breadcrumb: the only flexible part of the row (truncates). Below xl only
+              the logo (links to the dashboard) and the current page show, so the
+              header never collides with the layout and publish controls (Phase 15.5). */}
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <Link
               href="/dashboard"
-              className="flex shrink-0 items-center gap-2.5 group"
+              className="flex shrink-0 items-center justify-center gap-2.5 group min-h-11 min-w-11 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
               aria-label="FolioCraft Dashboard"
             >
               <FolioCraftLogo className="w-8 h-8 rounded-lg shadow-sm transition-transform group-hover:scale-105" />
-              <span className="hidden lg:inline text-xl font-bold tracking-tight text-[#0f172a] font-sans">
+              <span className="hidden xl:inline text-xl font-bold tracking-tight text-[#0f172a] font-sans">
                 Folio<span className="text-[#6e56cf]">Craft</span>
               </span>
             </Link>
-            <span className="hidden lg:inline text-[#cbd5e1] font-light">/</span>
+            <span className="hidden xl:inline text-[#cbd5e1] font-light">/</span>
             <Link
               href="/dashboard"
-              className="hidden lg:inline text-xs font-semibold text-[#64748b] hover:text-[#0f172a] transition-colors"
+              className="hidden xl:inline-flex items-center min-h-6 rounded-sm text-xs font-semibold text-[#64748b] hover:text-[#0f172a] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
             >
               Dashboard
             </Link>
             <span className="text-[#cbd5e1] font-light">/</span>
-            <span className="truncate text-xs font-semibold text-[#6e56cf]">
+            <span aria-current="page" className="truncate text-xs font-semibold text-[#6e56cf]">
               Edit Portfolio
             </span>
           </div>
@@ -563,14 +572,14 @@ export default function EditPortfolioPage({
           <div
             role="group"
             aria-label="Editor and preview layout"
-            className="hidden md:flex shrink-0 items-center bg-[#f8f7fd] p-1 rounded-xl border border-[#eae6f5]"
+            className="hidden lg:flex shrink-0 items-center bg-[#f8f7fd] p-1 rounded-xl border border-[#eae6f5]"
           >
             <button
               type="button"
               aria-label="Split view layout"
               aria-pressed={layoutMode === "split"}
               onClick={() => setLayoutMode("split")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1 pointer-coarse:min-h-10 rounded-lg text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] ${
                 layoutMode === "split"
                   ? "bg-white text-[#6e56cf] shadow-xs"
                   : "text-[#64748b] hover:text-[#0f172a]"
@@ -584,7 +593,7 @@ export default function EditPortfolioPage({
               aria-label="Editor only layout"
               aria-pressed={layoutMode === "editor"}
               onClick={() => setLayoutMode("editor")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1 pointer-coarse:min-h-10 rounded-lg text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] ${
                 layoutMode === "editor"
                   ? "bg-white text-[#6e56cf] shadow-xs"
                   : "text-[#64748b] hover:text-[#0f172a]"
@@ -598,7 +607,7 @@ export default function EditPortfolioPage({
               aria-label="Preview only layout"
               aria-pressed={layoutMode === "preview"}
               onClick={() => setLayoutMode("preview")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1 pointer-coarse:min-h-10 rounded-lg text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] ${
                 layoutMode === "preview"
                   ? "bg-white text-[#6e56cf] shadow-xs"
                   : "text-[#64748b] hover:text-[#0f172a]"
@@ -622,28 +631,28 @@ export default function EditPortfolioPage({
                     href={getPublicPortfolioUrl(portfolio.username)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#0f172a] bg-white hover:bg-[#f8f7fd] border border-[#eae6f5] transition-all"
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#0f172a] bg-white hover:bg-[#f8f7fd] border border-[#eae6f5] transition-all ${HEADER_CONTROL}`}
                     title="Open live published portfolio in new tab"
                     aria-label="View Live (opens in new tab)"
                   >
                     <ExternalLinkIcon className="w-3.5 h-3.5 text-[#6e56cf]" />
-                    <span className="hidden sm:inline">View Live</span>
+                    <span className="hidden sm:inline lg:hidden xl:inline">View Live</span>
                   </a>
                   <button
                     type="button"
                     onClick={() => setIsPublishModalOpen(true)}
                     aria-label="Live Settings"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#eae4fc] border border-[#dcd3f8] transition-all cursor-pointer"
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#eae4fc] border border-[#dcd3f8] transition-all cursor-pointer ${HEADER_CONTROL}`}
                   >
                     <SparklesIcon className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">Live Settings</span>
+                    <span className="hidden sm:inline lg:hidden xl:inline">Live Settings</span>
                   </button>
                 </>
               ) : (
                 <button
                   type="button"
                   onClick={() => setIsPublishModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm shadow-[#6e56cf]/25 transition-all cursor-pointer"
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm shadow-[#6e56cf]/25 transition-all cursor-pointer ${HEADER_CONTROL}`}
                 >
                   <SparklesIcon className="w-3.5 h-3.5" />
                   <span>Publish</span>
@@ -654,16 +663,16 @@ export default function EditPortfolioPage({
 
           <div className="flex shrink-0 items-center gap-3">
             {/* The name chip shows from lg; below that the signed-in user is announced to assistive tech and shown on hover of Log out. */}
-            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#f8f7fd] border border-[#eae6f5] text-xs">
+            <div className="hidden xl:flex max-w-[12rem] items-center gap-2 px-3 py-1.5 rounded-xl bg-[#f8f7fd] border border-[#eae6f5] text-xs">
               <span className="w-2 h-2 rounded-full bg-[#10b981]" />
-              <span className="font-semibold text-[#0f172a]">{user.name}</span>
+              <span className="truncate font-semibold text-[#0f172a]">{user.name}</span>
             </div>
-            <span className="sr-only lg:hidden">Signed in as {user.name}</span>
+            <span className="sr-only xl:hidden">Signed in as {user.name}</span>
             <button
               type="button"
               onClick={handleLogout}
               title={`Signed in as ${user.name}`}
-              className="text-xs font-semibold text-[#64748b] hover:text-[#dc2626] px-3.5 py-2 rounded-xl border border-[#eae6f5] hover:border-[#fecaca] hover:bg-[#fef2f2] transition-colors cursor-pointer"
+              className={`whitespace-nowrap text-xs font-semibold text-[#64748b] hover:text-[#dc2626] px-3.5 py-2 rounded-xl border border-[#eae6f5] hover:border-[#fecaca] hover:bg-[#fef2f2] transition-colors cursor-pointer ${HEADER_CONTROL}`}
             >
               Log out
             </button>
@@ -672,15 +681,7 @@ export default function EditPortfolioPage({
       </header>
 
       {/* Main Container */}
-      <main
-        className={`flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 ${
-          layoutMode === "split"
-            ? "max-w-[1720px]"
-            : layoutMode === "preview"
-            ? "max-w-6xl"
-            : "max-w-4xl"
-        }`}
-      >
+      <main className={`flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 ${panels.main}`}>
         {/* Loading State */}
         {isLoadingPortfolio ? (
           <div className="flex flex-col items-center justify-center py-20 bg-white rounded-3xl border border-[#eae6f5] shadow-xs">
@@ -723,62 +724,38 @@ export default function EditPortfolioPage({
         ) : (
           /* Loaded Form Content */
           <>
-            {/* Mobile View Switcher (Visible on < lg screens) */}
-            <div className="flex lg:hidden items-center justify-center p-1 bg-[#f3f0ff] rounded-xl border border-[#dcd3f8] mb-6">
-              <button
-                type="button"
-                onClick={() => { setLayoutMode("split"); setMobileActiveView("editor"); }}
-                className={`flex-1 py-2 rounded-lg text-xs font-semibold text-center transition-all cursor-pointer ${
-                  mobileActiveView === "editor"
-                    ? "bg-white text-[#6e56cf] shadow-xs"
-                    : "text-[#64748b]"
-                }`}
-              >
-                Editor Form
-              </button>
-              <button
-                type="button"
-                onClick={() => { setLayoutMode("split"); setMobileActiveView("preview"); }}
-                className={`flex-1 py-2 rounded-lg text-xs font-semibold text-center transition-all cursor-pointer ${
-                  mobileActiveView === "preview"
-                    ? "bg-white text-[#6e56cf] shadow-xs"
-                    : "text-[#64748b]"
-                }`}
-              >
-                Live Preview
-              </button>
+            {/* Phone/tablet view switcher (< lg). From lg the header's Split /
+                Editor / Preview group takes over; see lib/editorLayout.ts. */}
+            <div
+              role="group"
+              aria-label="Show editor or preview"
+              className="flex lg:hidden items-center justify-center p-1 bg-[#f3f0ff] rounded-xl border border-[#dcd3f8] mb-6"
+            >
+              {(["editor", "preview"] as const).map((view) => (
+                <button
+                  key={view}
+                  type="button"
+                  aria-pressed={mobileActiveView === view}
+                  onClick={() => setMobileActiveView(view)}
+                  className={`flex-1 py-2 min-h-11 sm:min-h-10 pointer-coarse:min-h-11 rounded-lg text-xs font-semibold text-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] ${
+                    mobileActiveView === view
+                      ? "bg-white text-[#6e56cf] shadow-xs"
+                      : "text-[#64748b]"
+                  }`}
+                >
+                  {view === "editor" ? "Editor Form" : "Live Preview"}
+                </button>
+              ))}
             </div>
 
-            {layoutMode === "split" ? (
-              <div className="flex flex-col lg:flex-row items-start gap-8">
-                {/* Left Panel: Editor */}
-                <div
-                  className={`w-full lg:w-[48%] xl:w-[45%] shrink-0 ${
-                    mobileActiveView === "preview" ? "hidden lg:block" : "block"
-                  }`}
-                >
-                  {renderEditorContent()}
-                </div>
-
-                {/* Right Panel: Live Preview Shell */}
-                <div
-                  className={`w-full lg:w-[52%] xl:w-[55%] lg:sticky lg:top-20 ${
-                    mobileActiveView === "editor" ? "hidden lg:block" : "block"
-                  }`}
-                >
-                  {/* Cap height on desktop so the preview scrolls inside its sticky panel */}
-                  {renderPreviewContent(undefined, "lg:h-[calc(100vh-7rem)]")}
-                </div>
+            {/* Both panels stay mounted; visibility follows the single layout model,
+                so switching never remounts the preview. */}
+            <div className={panels.container}>
+              <div className={panels.editor}>{renderEditorContent()}</div>
+              <div className={panels.preview}>
+                {renderPreviewContent(undefined, panels.previewShell)}
               </div>
-            ) : layoutMode === "editor" ? (
-              <div className="w-full">
-                {renderEditorContent()}
-              </div>
-            ) : (
-              <div className="w-full">
-                {renderPreviewContent("min-h-[750px]")}
-              </div>
-            )}
+            </div>
           </>
         )}
       </main>
