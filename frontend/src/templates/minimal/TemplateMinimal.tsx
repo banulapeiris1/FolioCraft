@@ -159,21 +159,21 @@ export function TemplateMinimal({
   const page = (
     <div
       data-testid="template-minimal"
-      className={`template-minimal min-h-screen bg-white text-slate-900 font-sans selection:bg-slate-200 selection:text-slate-900 ${className}`}
+      className={`template-minimal @container/template min-h-screen bg-white text-slate-900 font-sans selection:bg-slate-200 selection:text-slate-900 ${className}`}
     >
-      <main className="max-w-3xl mx-auto px-6 py-12 sm:py-20 lg:py-24">
+      <main className="max-w-3xl mx-auto px-6 py-12 tpl-sm:py-20 tpl-lg:py-24">
         {/* ========================================================= */}
         {/* 1. Header / Hero Section */}
         {/* ========================================================= */}
-        <header className="border-b border-slate-100 pb-10 sm:pb-14 mb-12 sm:mb-16">
-          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-6 sm:gap-8">
+        <header className="border-b border-slate-100 pb-10 tpl-sm:pb-14 mb-12 tpl-sm:mb-16">
+          <div className="flex flex-col-reverse tpl-sm:flex-row tpl-sm:items-center tpl-sm:justify-between gap-6 tpl-sm:gap-8">
             <div className="space-y-3 flex-1 min-w-0">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 break-words" {...heroItemProps(0)}>
+              <h1 className="text-3xl tpl-sm:text-4xl tpl-md:text-5xl font-bold tracking-tight text-slate-900 break-words" {...heroItemProps(0)}>
                 {data.name || "Portfolio"}
               </h1>
 
               {data.title && (
-                <p className="text-lg sm:text-xl font-medium text-slate-600 leading-snug break-words" {...heroItemProps(1)}>
+                <p className="text-lg tpl-sm:text-xl font-medium text-slate-600 leading-snug break-words" {...heroItemProps(1)}>
                   {data.title}
                 </p>
               )}
@@ -192,7 +192,7 @@ export function TemplateMinimal({
                 <img
                   src={data.profileImageUrl}
                   alt={data.name ? `${data.name}'s profile photo` : "Profile photo"}
-                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border border-slate-200 shadow-xs"
+                  className="w-20 h-20 tpl-sm:w-24 tpl-sm:h-24 rounded-full object-cover border border-slate-200 shadow-xs"
                 />
               </div>
             )}
@@ -200,7 +200,7 @@ export function TemplateMinimal({
 
           {/* About / Summary */}
           {data.about && (
-            <p className="mt-6 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl whitespace-pre-line" {...heroItemProps(3)}>
+            <p className="mt-6 text-sm tpl-sm:text-base text-slate-600 leading-relaxed max-w-2xl whitespace-pre-line" {...heroItemProps(3)}>
               {data.about}
             </p>
           )}
@@ -247,7 +247,7 @@ export function TemplateMinimal({
         {/* 2. Experience Section */}
         {/* ========================================================= */}
         {sortedExperiences.length > 0 && (
-          <section aria-labelledby="section-experience-heading" className="mb-12 sm:mb-16" {...motion.section()}>
+          <section aria-labelledby="section-experience-heading" className="mb-12 tpl-sm:mb-16" {...motion.section()}>
             <h2
               id="section-experience-heading"
               className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-6 pb-2 border-b border-slate-100"
@@ -256,10 +256,10 @@ export function TemplateMinimal({
               Experience
             </h2>
 
-            <div className="space-y-8 sm:space-y-10">
+            <div className="space-y-8 tpl-sm:space-y-10">
               {sortedExperiences.map((exp) => (
                 <article key={exp.id} className="relative group" {...motion.item()}>
-                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                  <div className="flex flex-col tpl-sm:flex-row tpl-sm:items-baseline tpl-sm:justify-between gap-1">
                     <h3 className="text-base font-semibold text-slate-900">{exp.position}</h3>
                     <span className="text-xs text-slate-500 font-mono">
                       {formatDateRange(exp.startDate, exp.endDate, exp.isCurrent)}
@@ -283,7 +283,7 @@ export function TemplateMinimal({
         {/* 3. Projects Section */}
         {/* ========================================================= */}
         {sortedProjects.length > 0 && (
-          <section aria-labelledby="section-projects-heading" className="mb-12 sm:mb-16" {...motion.section()}>
+          <section aria-labelledby="section-projects-heading" className="mb-12 tpl-sm:mb-16" {...motion.section()}>
             <h2
               id="section-projects-heading"
               className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-6 pb-2 border-b border-slate-100"
@@ -296,7 +296,7 @@ export function TemplateMinimal({
               {sortedProjects.map((project) => (
                 <article
                   key={project.id}
-                  className="p-5 sm:p-6 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition-all flex flex-col justify-between"
+                  className="p-5 tpl-sm:p-6 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition-all flex flex-col justify-between"
                   {...motion.item()}
                   {...motion.card()}
                 >
@@ -377,7 +377,7 @@ export function TemplateMinimal({
         {/* 4. Skills Section */}
         {/* ========================================================= */}
         {groupedSkills.length > 0 && (
-          <section aria-labelledby="section-skills-heading" className="mb-12 sm:mb-16" {...motion.section()}>
+          <section aria-labelledby="section-skills-heading" className="mb-12 tpl-sm:mb-16" {...motion.section()}>
             <h2
               id="section-skills-heading"
               className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-6 pb-2 border-b border-slate-100"
@@ -413,7 +413,7 @@ export function TemplateMinimal({
         {/* ========================================================= */}
         {/* 5. Minimal Footer */}
         {/* ========================================================= */}
-        <footer className="pt-8 border-t border-slate-100 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <footer className="pt-8 border-t border-slate-100 text-xs text-slate-400 flex flex-col tpl-sm:flex-row items-center justify-between gap-2">
           <span>
             © {currentYear} {data.name || "Portfolio"}. All rights reserved.
           </span>
