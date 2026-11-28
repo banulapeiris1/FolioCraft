@@ -172,7 +172,7 @@ export function TemplateModern({
   return (
     <div
       data-testid="template-modern"
-      className={`template-modern min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500/20 selection:text-emerald-300 ${className}`}
+      className={`template-modern @container/template min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500/20 selection:text-emerald-300 ${className}`}
     >
       {/* ========================================================= */}
       {/* 1. Technical Top Navigation Bar */}
@@ -189,11 +189,11 @@ export function TemplateModern({
               className="flex items-center gap-2 font-mono text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 rounded-sm"
             >
               <CodeIcon className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-              <span className="truncate max-w-[150px] sm:max-w-none">{brandIdentifier}</span>
+              <span className="truncate max-w-[150px] tpl-sm:max-w-none">{brandIdentifier}</span>
             </a>
 
             {navSections.length > 0 && (
-              <div className="hidden sm:flex items-center gap-6 text-xs font-mono text-slate-400">
+              <div className="hidden tpl-sm:flex items-center gap-6 text-xs font-mono text-slate-400">
                 {navSections.map((sec) => (
                   <a
                     key={sec.href}
@@ -218,24 +218,24 @@ export function TemplateModern({
         </nav>
       )}
 
-      <main className="max-w-5xl mx-auto px-6 py-12 sm:py-20 lg:py-24 space-y-20 sm:space-y-24">
+      <main className="max-w-5xl mx-auto px-6 py-12 tpl-sm:py-20 tpl-lg:py-24 space-y-20 tpl-sm:space-y-24">
         {/* ========================================================= */}
         {/* 2. Hero Section */}
         {/* ========================================================= */}
         <header id="about" className="scroll-mt-24">
-          <div className="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-8 md:gap-12">
+          <div className="flex flex-col-reverse tpl-md:flex-row tpl-md:items-center tpl-md:justify-between gap-8 tpl-md:gap-12">
             <div className="space-y-4 flex-1">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-emerald-950/50 border border-emerald-500/30 text-emerald-400" {...heroItemProps(0)}>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse motion-reduce:animate-none" />
                 <span>Available for new opportunities</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white break-words" {...heroItemProps(1)}>
+              <h1 className="text-4xl tpl-sm:text-5xl tpl-md:text-6xl font-extrabold tracking-tight text-white break-words" {...heroItemProps(1)}>
                 {data.name || "Developer Portfolio"}
               </h1>
 
               {data.title && (
-                <p className="text-xl sm:text-2xl font-semibold text-emerald-400 font-mono tracking-tight break-words" {...heroItemProps(2)}>
+                <p className="text-xl tpl-sm:text-2xl font-semibold text-emerald-400 font-mono tracking-tight break-words" {...heroItemProps(2)}>
                   {data.title}
                 </p>
               )}
@@ -248,7 +248,7 @@ export function TemplateModern({
               )}
 
               {data.about && (
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl whitespace-pre-line pt-2 break-words" {...heroItemProps(4)}>
+                <p className="text-slate-300 text-sm tpl-sm:text-base leading-relaxed max-w-2xl whitespace-pre-line pt-2 break-words" {...heroItemProps(4)}>
                   {data.about}
                 </p>
               )}
@@ -258,7 +258,7 @@ export function TemplateModern({
                 {data.email && (
                   <a
                     href={`mailto:${data.email}`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs tpl-sm:text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                   >
                     <MailIcon className="w-4 h-4 flex-shrink-0" />
                     <span>Send Message</span>
@@ -268,7 +268,7 @@ export function TemplateModern({
                 {data.phone && (
                   <a
                     href={`tel:${data.phone}`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs tpl-sm:text-sm font-medium text-slate-300 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                   >
                     <PhoneIcon className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                     <span>{data.phone}</span>
@@ -298,7 +298,7 @@ export function TemplateModern({
                   <img
                     src={data.profileImageUrl}
                     alt={data.name ? `${data.name}'s avatar` : "Developer avatar"}
-                    className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl object-cover border-2 border-slate-800 shadow-xl"
+                    className="relative w-28 h-28 tpl-sm:w-36 tpl-sm:h-36 rounded-2xl object-cover border-2 border-slate-800 shadow-xl"
                   />
                 </div>
               </div>
@@ -314,7 +314,7 @@ export function TemplateModern({
             <div className="flex items-center gap-3 mb-8" {...motion.heading()}>
               <h2
                 id="section-projects-heading"
-                className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2"
+                className="text-xl tpl-sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2"
               >
                 <span className="text-emerald-400 font-mono text-lg">01.</span>
                 <span>Featured Projects</span>
@@ -322,11 +322,11 @@ export function TemplateModern({
               <div className="h-px flex-1 bg-slate-800" />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 tpl-md:grid-cols-2 gap-6">
               {sortedProjects.map((project, index) => (
                 <article
                   key={project.id}
-                  className="p-5 sm:p-6 rounded-xl bg-slate-900/60 border border-slate-850 hover:border-slate-700 transition-all flex flex-col justify-between group shadow-xs"
+                  className="p-5 tpl-sm:p-6 rounded-xl bg-slate-900/60 border border-slate-850 hover:border-slate-700 transition-all flex flex-col justify-between group shadow-xs"
                   {...motion.item(index, 2)}
                   {...motion.card()}
                 >
@@ -343,7 +343,7 @@ export function TemplateModern({
                     )}
 
                     <div className="flex items-start justify-between gap-3 mb-2">
-                      <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors break-words">
+                      <h3 className="text-base tpl-sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors break-words">
                         <ProjectTitleLink
                           project={project}
                           getProjectHref={getProjectHref}
@@ -378,7 +378,7 @@ export function TemplateModern({
                     </div>
 
                     {project.description && (
-                      <p className="text-xs sm:text-sm text-slate-400 leading-relaxed whitespace-pre-line mb-4">
+                      <p className="text-xs tpl-sm:text-sm text-slate-400 leading-relaxed whitespace-pre-line mb-4">
                         {project.description}
                       </p>
                     )}
@@ -410,7 +410,7 @@ export function TemplateModern({
             <div className="flex items-center gap-3 mb-8" {...motion.heading()}>
               <h2
                 id="section-experience-heading"
-                className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2"
+                className="text-xl tpl-sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2"
               >
                 <span className="text-emerald-400 font-mono text-lg">02.</span>
                 <span>Work Experience</span>
@@ -418,17 +418,17 @@ export function TemplateModern({
               <div className="h-px flex-1 bg-slate-800" />
             </div>
 
-            <div className="relative border-l border-slate-800 ml-3 sm:ml-4 pl-6 sm:pl-8 space-y-10">
+            <div className="relative border-l border-slate-800 ml-3 tpl-sm:ml-4 pl-6 tpl-sm:pl-8 space-y-10">
               {sortedExperiences.map((exp) => (
                 <article key={exp.id} className="relative group" {...motion.item()}>
                   {/* Timeline dot */}
                   <div
                     aria-hidden="true"
-                    className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-slate-950 border-2 border-emerald-400 ring-4 ring-slate-950"
+                    className="absolute -left-[31px] tpl-sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-slate-950 border-2 border-emerald-400 ring-4 ring-slate-950"
                   />
 
-                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
-                    <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  <div className="flex flex-col tpl-sm:flex-row tpl-sm:items-baseline tpl-sm:justify-between gap-1 mb-1">
+                    <h3 className="text-base tpl-sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
                       {exp.position}
                     </h3>
                     <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
@@ -446,7 +446,7 @@ export function TemplateModern({
                   </div>
 
                   {exp.description && (
-                    <p className="text-xs sm:text-sm text-slate-400 leading-relaxed whitespace-pre-line">
+                    <p className="text-xs tpl-sm:text-sm text-slate-400 leading-relaxed whitespace-pre-line">
                       {exp.description}
                     </p>
                   )}
@@ -464,7 +464,7 @@ export function TemplateModern({
             <div className="flex items-center gap-3 mb-8" {...motion.heading()}>
               <h2
                 id="section-skills-heading"
-                className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2"
+                className="text-xl tpl-sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2"
               >
                 <span className="text-emerald-400 font-mono text-lg">03.</span>
                 <span>Technical Skills</span>
@@ -472,7 +472,7 @@ export function TemplateModern({
               <div className="h-px flex-1 bg-slate-800" />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 tpl-sm:grid-cols-2 tpl-lg:grid-cols-3 gap-6">
               {groupedSkills.map(([category, skills], index) => (
                 <div
                   key={category}
@@ -510,7 +510,7 @@ export function TemplateModern({
           >
             <h2
               id="section-contact-heading"
-              className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3"
+              className="text-2xl tpl-sm:text-3xl font-extrabold text-white tracking-tight mb-3"
             >
               Let&apos;s Build Something Together
             </h2>
@@ -545,7 +545,7 @@ export function TemplateModern({
         {/* ========================================================= */}
         {/* 7. Modern Developer Footer */}
         {/* ========================================================= */}
-        <footer className="pt-8 border-t border-slate-850 text-xs font-mono text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <footer className="pt-8 border-t border-slate-850 text-xs font-mono text-slate-500 flex flex-col tpl-sm:flex-row items-center justify-between gap-3">
           <span>
             © {currentYear} {data.name || "Developer"}. Designed &amp; deployed with FolioCraft.
           </span>

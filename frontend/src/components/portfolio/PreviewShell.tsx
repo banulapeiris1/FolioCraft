@@ -50,6 +50,22 @@ export const DEVICE_FRAME_PX: Record<PreviewDevice, number | null> = {
   mobile: 375,
 };
 
+/**
+ * Phase 15.7: device bezel width in px. It is drawn as a ring outside the
+ * frame, so it never narrows the emulated screen.
+ */
+export const DEVICE_BEZEL_PX = 8;
+
+/**
+ * Space the zoom sizer reserves around a device frame so the scaled bezel is
+ * never clipped by the canvas. The canvas padding (at least 8px) already
+ * holds the bezel up to 100%; above that only the extra is reserved.
+ */
+export function getBezelReservePx(device: PreviewDevice, zoom: number): number {
+  if (!DEVICE_FRAME_PX[device]) return 0;
+  return Math.ceil(DEVICE_BEZEL_PX * Math.max(0, zoom - 1));
+}
+
 export const MIN_ZOOM = 0.5;
 export const MAX_ZOOM = 1.5;
 export const ZOOM_STEP = 0.1;
@@ -171,6 +187,7 @@ export function PreviewShell({
   const autoZoom = autoFit && !isFitToWidth ? getAutoFitZoom(device, canvasWidth) : null;
   const effectiveZoom = autoZoom ?? zoom;
   const isZoomed = effectiveZoom !== 1.0;
+  const bezelReserve = getBezelReservePx(device, effectiveZoom);
   // Desktop fills the canvas; pin that width so zooming scales it instead of re-flowing it.
   const desktopFrameWidth = device === "desktop" && canvasWidth ? canvasWidth : undefined;
 
@@ -473,12 +490,19 @@ export function PreviewShell({
         // below the toolbar popovers instead of competing with them.
         className="relative isolate flex-1 min-h-[320px] overflow-auto overscroll-contain p-2 sm:p-4 xl:p-6 bg-[#f1edf9]/50"
       >
+        {/* Phase 15.7: for device frames the sizer wraps the frame (w-fit), so a
+            frame wider than the canvas still gets the canvas padding past its
+            right edge and its ring bezel is not clipped. */}
         <div
           data-testid="preview-zoom-sizer"
-          className="mx-auto shrink-0"
+          className={`mx-auto shrink-0 ${DEVICE_FRAME_PX[device] ? "w-fit" : ""}`}
           style={
             isZoomed && frameSize
-              ? { width: frameSize.w * effectiveZoom, height: frameSize.h * effectiveZoom }
+              ? {
+                  width: frameSize.w * effectiveZoom + 2 * bezelReserve,
+                  height: frameSize.h * effectiveZoom + 2 * bezelReserve,
+                  padding: bezelReserve || undefined,
+                }
               : undefined
           }
         >
@@ -492,9 +516,12 @@ export function PreviewShell({
             device === "desktop"
               ? "w-full max-w-full bg-white rounded-xl shadow-sm border border-[#eae6f5]"
               : device === "tablet"
-              ? "w-[768px] min-h-[1024px] bg-white rounded-3xl border-8 border-slate-800 shadow-2xl overflow-clip"
-              : "w-[375px] min-h-[720px] bg-white rounded-[36px] border-8 border-slate-900 shadow-2xl overflow-clip relative"
+              ? "w-[768px] min-h-[1024px] bg-white rounded-3xl ring-8 ring-slate-800 shadow-2xl overflow-clip"
+              : "w-[375px] min-h-[720px] bg-white rounded-[36px] ring-8 ring-slate-900 shadow-2xl overflow-clip relative"
           }`}
+          // Phase 15.7: the bezel is a ring (box-shadow), not a border, so the
+          // emulated screen is the full 768px/375px wide and container-query
+          // templates get the real tablet/phone layout.
           style={{
             width: desktopFrameWidth,
             maxWidth: desktopFrameWidth ? "none" : undefined,
