@@ -9,6 +9,7 @@ import { replayMotion } from "@/templates/motion/revealRuntime";
 import { usePrefersReducedMotion } from "@/templates/motion/usePrefersReducedMotion";
 import { MOTION_PRESETS, resolveMotionMode } from "@/templates/motion/motionConfig";
 import { TEMPLATE_LIST, getTemplateCategoryLabel, getTemplateDefinition } from "@/templates/registry";
+import { useDisclosure } from "@/lib/useDisclosure";
 import {
   ColumnsIcon,
   MonitorIcon,
@@ -42,9 +43,32 @@ export const DEVICE_WIDTHS: Record<PreviewDevice, string> = {
   mobile: "375px",
 };
 
+/** Emulated frame widths in px (desktop fills the canvas, so it has none). */
+export const DEVICE_FRAME_PX: Record<PreviewDevice, number | null> = {
+  desktop: null,
+  tablet: 768,
+  mobile: 375,
+};
+
 export const MIN_ZOOM = 0.5;
 export const MAX_ZOOM = 1.5;
 export const ZOOM_STEP = 0.1;
+/** Lowest scale automatic fitting may use (below the manual MIN_ZOOM so a tablet frame still fits a phone). */
+export const MIN_AUTO_FIT_ZOOM = 0.25;
+
+/**
+ * Phase 15.6: scale that makes an emulated device frame fit the canvas, or
+ * null when it already fits (or the device fills the canvas). Never enlarges.
+ */
+export function getAutoFitZoom(device: PreviewDevice, canvasWidth: number | null): number | null {
+  const frame = DEVICE_FRAME_PX[device];
+  if (!frame || !canvasWidth || canvasWidth <= 0 || canvasWidth >= frame) return null;
+  return Math.max(MIN_AUTO_FIT_ZOOM, Math.floor((canvasWidth / frame) * 100) / 100);
+}
+
+// Phase 15.6: toolbar controls get 44px targets on touch screens; desktop sizes are unchanged.
+const TOUCH = "pointer-coarse:min-h-11 pointer-coarse:min-w-11";
+const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-1";
 
 /**
  * PreviewShell — Responsive preview wrapper with device viewport emulation
@@ -56,6 +80,15 @@ export const ZOOM_STEP = 0.1;
  * - Fits to width dynamically when requested.
  * - Contained scrolling to protect editor scroll positions.
  * - Accessible controls (role="toolbar", aria-pressed, descriptive labels).
+ *
+ * Phase 15.6:
+ * - The toolbar adapts to the shell's own width (container queries), so it
+ *   stays one row in the narrow editor split and on phones; below ~670px the
+ *   zoom controls move into a "View options" popover.
+ * - A Tablet/Mobile frame wider than the canvas is scaled down automatically
+ *   until the user zooms by hand; choosing a device turns auto-fit back on.
+ * - The canvas is the only scroll container, so a template's sticky nav
+ *   sticks inside the preview as it does on the live site.
  */
 export function PreviewShell({
   data,
@@ -71,7 +104,11 @@ export function PreviewShell({
   const [device, setDevice] = useState<PreviewDevice>(initialDevice);
   const [zoom, setZoom] = useState<number>(initialZoom);
   const [isFitToWidth, setIsFitToWidth] = useState<boolean>(false);
+  // Automatic fitting stays on until the user zooms by hand.
+  const [autoFit, setAutoFit] = useState<boolean>(initialZoom === 1.0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const zoomMenu = useDisclosure<HTMLButtonElement, HTMLDivElement>();
+  const { triggerRef: zoomTriggerRef, panelRef: zoomPanelRef } = zoomMenu;
 
   const activeTemplate = (templateId || data.template || "modern") as PortfolioTemplateId;
 
@@ -97,35 +134,11 @@ export function PreviewShell({
     (newDevice: PreviewDevice) => {
       setDevice(newDevice);
       setIsFitToWidth(false);
+      setAutoFit(true);
       onDeviceChange?.(newDevice);
     },
     [onDeviceChange]
   );
-
-  // Zoom helpers
-  const handleZoomIn = useCallback(() => {
-    setIsFitToWidth(false);
-    setZoom((prev) => {
-      const next = Math.min(MAX_ZOOM, Math.round((prev + ZOOM_STEP) * 10) / 10);
-      onZoomChange?.(next);
-      return next;
-    });
-  }, [onZoomChange]);
-
-  const handleZoomOut = useCallback(() => {
-    setIsFitToWidth(false);
-    setZoom((prev) => {
-      const next = Math.max(MIN_ZOOM, Math.round((prev - ZOOM_STEP) * 10) / 10);
-      onZoomChange?.(next);
-      return next;
-    });
-  }, [onZoomChange]);
-
-  const handleResetZoom = useCallback(() => {
-    setIsFitToWidth(false);
-    setZoom(1.0);
-    onZoomChange?.(1.0);
-  }, [onZoomChange]);
 
   // Measure the canvas (inner width, excluding padding) and the unscaled frame.
   // A CSS transform does not change layout size, so the frame is wrapped in a
@@ -155,9 +168,35 @@ export function PreviewShell({
     return () => observer.disconnect();
   }, []);
 
-  const isZoomed = zoom !== 1.0;
+  const autoZoom = autoFit && !isFitToWidth ? getAutoFitZoom(device, canvasWidth) : null;
+  const effectiveZoom = autoZoom ?? zoom;
+  const isZoomed = effectiveZoom !== 1.0;
   // Desktop fills the canvas; pin that width so zooming scales it instead of re-flowing it.
   const desktopFrameWidth = device === "desktop" && canvasWidth ? canvasWidth : undefined;
+
+  // Zoom helpers (manual zoom starts from what is on screen and ends auto-fit)
+  const handleZoomIn = useCallback(() => {
+    setIsFitToWidth(false);
+    setAutoFit(false);
+    const next = Math.min(MAX_ZOOM, Math.round((effectiveZoom + ZOOM_STEP) * 10) / 10);
+    setZoom(next);
+    onZoomChange?.(next);
+  }, [effectiveZoom, onZoomChange]);
+
+  const handleZoomOut = useCallback(() => {
+    setIsFitToWidth(false);
+    setAutoFit(false);
+    const next = Math.max(MIN_ZOOM, Math.round((effectiveZoom - ZOOM_STEP) * 10) / 10);
+    setZoom(next);
+    onZoomChange?.(next);
+  }, [effectiveZoom, onZoomChange]);
+
+  const handleResetZoom = useCallback(() => {
+    setIsFitToWidth(false);
+    setAutoFit(false);
+    setZoom(1.0);
+    onZoomChange?.(1.0);
+  }, [onZoomChange]);
 
   // Fit to container width calculation
   const handleFitToWidth = useCallback(() => {
@@ -189,26 +228,41 @@ export function PreviewShell({
     return () => window.removeEventListener("resize", handleResize);
   }, [isFitToWidth, handleFitToWidth]);
 
+  const zoomPercent = `${Math.round(effectiveZoom * 100)}%`;
+  const deviceButtonClass = (active: boolean) =>
+    `inline-flex items-center justify-center gap-1.5 px-2.5 py-1 min-h-7 rounded-lg font-medium transition-all cursor-pointer ${TOUCH} ${FOCUS} ${
+      active
+        ? "bg-white text-[#6e56cf] shadow-xs font-semibold"
+        : "text-[#64748b] hover:text-[#0f172a]"
+    }`;
+  const iconButtonClass = `inline-flex items-center justify-center p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] hover:bg-white disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer transition-all ${TOUCH} ${FOCUS}`;
+  const toggleClass = (active: boolean) =>
+    `inline-flex items-center justify-center p-1.5 rounded-xl border transition-all cursor-pointer ${TOUCH} ${FOCUS} ${
+      active
+        ? "border-[#dcd3f8] bg-[#f3f0ff] text-[#6e56cf]"
+        : "border-[#eae6f5] bg-white text-[#64748b] hover:text-[#0f172a]"
+    }`;
+
   return (
     <div
       data-testid="preview-shell"
       className={`flex flex-col bg-slate-900/5 rounded-2xl border border-[#eae6f5] overflow-hidden ${className}`}
     >
-      {/* Shell Controls Toolbar */}
+      {/* Shell Controls Toolbar: one row at every width, laid out by its own width. */}
       {showControls && (
         <header
           role="toolbar"
           aria-label="Preview display controls"
-          className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-white border-b border-[#eae6f5] select-none text-xs"
+          className="@container/toolbar relative z-20 flex items-center gap-1.5 @md/toolbar:gap-2 px-2.5 @md/toolbar:px-4 py-2 bg-white border-b border-[#eae6f5] select-none text-xs"
         >
           {/* Left: Status & Active Template */}
-          <div className="flex items-center gap-2.5">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f3f0ff] border border-[#dcd3f8] font-semibold text-[#6e56cf]">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="hidden @lg/toolbar:flex items-center gap-2.5 shrink-0">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f3f0ff] border border-[#dcd3f8] font-semibold text-[#6e56cf] whitespace-nowrap">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none" />
               <span>Live Preview</span>
             </div>
 
-            <div className="hidden sm:flex items-center gap-1.5 text-[#64748b]">
+            <div className="hidden @5xl/toolbar:flex items-center gap-1.5 text-[#64748b]">
               <span className="font-medium">Template:</span>
               <span className="font-semibold text-[#0f172a] capitalize">
                 {activeTemplate}
@@ -216,10 +270,12 @@ export function PreviewShell({
             </div>
           </div>
 
-          {/* Center: Device Viewport Switcher */}
+          {/* Device Viewport Switcher */}
           <div
             data-testid="device-controls"
-            className="flex items-center gap-1 bg-[#f8f7fd] p-1 rounded-xl border border-[#eae6f5]"
+            role="group"
+            aria-label="Preview device"
+            className="flex shrink-0 items-center gap-0.5 @md/toolbar:gap-1 bg-[#f8f7fd] p-1 pointer-coarse:p-0.5 rounded-xl border border-[#eae6f5]"
           >
             <button
               type="button"
@@ -227,14 +283,10 @@ export function PreviewShell({
               aria-label="Desktop viewport"
               aria-pressed={device === "desktop"}
               onClick={() => handleDeviceSelect("desktop")}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
-                device === "desktop"
-                  ? "bg-white text-[#6e56cf] shadow-xs font-semibold"
-                  : "text-[#64748b] hover:text-[#0f172a]"
-              }`}
+              className={deviceButtonClass(device === "desktop")}
             >
               <MonitorIcon className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Desktop</span>
+              <span className="hidden @4xl/toolbar:inline">Desktop</span>
             </button>
 
             <button
@@ -243,14 +295,10 @@ export function PreviewShell({
               aria-label="Tablet viewport (768px)"
               aria-pressed={device === "tablet"}
               onClick={() => handleDeviceSelect("tablet")}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
-                device === "tablet"
-                  ? "bg-white text-[#6e56cf] shadow-xs font-semibold"
-                  : "text-[#64748b] hover:text-[#0f172a]"
-              }`}
+              className={deviceButtonClass(device === "tablet")}
             >
               <TabletIcon className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Tablet</span>
+              <span className="hidden @4xl/toolbar:inline">Tablet</span>
             </button>
 
             <button
@@ -259,83 +307,92 @@ export function PreviewShell({
               aria-label="Mobile viewport (375px)"
               aria-pressed={device === "mobile"}
               onClick={() => handleDeviceSelect("mobile")}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
-                device === "mobile"
-                  ? "bg-white text-[#6e56cf] shadow-xs font-semibold"
-                  : "text-[#64748b] hover:text-[#0f172a]"
-              }`}
+              className={deviceButtonClass(device === "mobile")}
             >
               <SmartphoneIcon className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Mobile</span>
+              <span className="hidden @4xl/toolbar:inline">Mobile</span>
             </button>
           </div>
 
-          {/* Right: Zoom & Fit Controls */}
-          <div
-            data-testid="zoom-controls"
-            className="flex items-center gap-1.5"
-          >
-            <div className="flex items-center bg-[#f8f7fd] rounded-xl border border-[#eae6f5] p-0.5">
+          {/* Right: Zoom & Fit (inline when wide, a popover when narrow), Replay, Template */}
+          <div className="ml-auto flex items-center gap-1.5 @md/toolbar:gap-2 min-w-0">
+            {/* Not positioned: the popover anchors to the toolbar's right edge so it never leaves the screen. */}
+            <div className="flex items-center">
               <button
                 type="button"
-                data-testid="zoom-out-btn"
-                aria-label="Zoom out"
-                disabled={zoom <= MIN_ZOOM}
-                onClick={handleZoomOut}
-                className="p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] hover:bg-white disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer transition-all"
-              >
-                <ZoomOutIcon className="w-3.5 h-3.5" />
-              </button>
-
-              <span
-                data-testid="zoom-value-label"
-                className="px-2 font-mono text-[11px] font-semibold text-[#475569] min-w-[42px] text-center"
-              >
-                {Math.round(zoom * 100)}%
-              </span>
-
-              <button
-                type="button"
-                data-testid="zoom-in-btn"
-                aria-label="Zoom in"
-                disabled={zoom >= MAX_ZOOM}
-                onClick={handleZoomIn}
-                className="p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] hover:bg-white disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer transition-all"
+                ref={zoomTriggerRef}
+                {...zoomMenu.triggerProps}
+                data-testid="zoom-menu-toggle"
+                aria-label={`View options (zoom ${zoomPercent})`}
+                className={`@2xl/toolbar:hidden ${toggleClass(zoomMenu.isOpen)} gap-1 px-2`}
               >
                 <ZoomInIcon className="w-3.5 h-3.5" />
+                <span className="hidden @sm/toolbar:inline font-mono text-[11px] font-semibold">{zoomPercent}</span>
               </button>
+
+              <div
+                ref={zoomPanelRef}
+                id={zoomMenu.panelProps.id}
+                data-testid="zoom-controls"
+                role="group"
+                aria-label="Zoom controls"
+                className={`${zoomMenu.isOpen ? "flex" : "hidden"} absolute right-2 top-full mt-1 z-30 rounded-xl border border-[#eae6f5] bg-white shadow-lg p-1.5 @2xl/toolbar:flex @2xl/toolbar:static @2xl/toolbar:mt-0 @2xl/toolbar:border-0 @2xl/toolbar:bg-transparent @2xl/toolbar:shadow-none @2xl/toolbar:p-0 items-center gap-1.5`}
+              >
+                <div className="flex items-center bg-[#f8f7fd] rounded-xl border border-[#eae6f5] p-0.5">
+                  <button
+                    type="button"
+                    data-testid="zoom-out-btn"
+                    aria-label="Zoom out"
+                    disabled={effectiveZoom <= MIN_ZOOM}
+                    onClick={handleZoomOut}
+                    className={iconButtonClass}
+                  >
+                    <ZoomOutIcon className="w-3.5 h-3.5" />
+                  </button>
+
+                  <span
+                    data-testid="zoom-value-label"
+                    title={autoZoom !== null ? "Scaled automatically to fit the preview" : undefined}
+                    className="px-2 font-mono text-[11px] font-semibold text-[#475569] min-w-[42px] text-center"
+                  >
+                    {zoomPercent}
+                  </span>
+
+                  <button
+                    type="button"
+                    data-testid="zoom-in-btn"
+                    aria-label="Zoom in"
+                    disabled={effectiveZoom >= MAX_ZOOM}
+                    onClick={handleZoomIn}
+                    className={iconButtonClass}
+                  >
+                    <ZoomInIcon className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  data-testid="zoom-reset-btn"
+                  aria-label="Reset zoom"
+                  title="Reset Zoom (100%)"
+                  onClick={handleResetZoom}
+                  className={toggleClass(effectiveZoom === 1.0 && !isFitToWidth)}
+                >
+                  <RotateCcwIcon className="w-3.5 h-3.5" />
+                </button>
+
+                <button
+                  type="button"
+                  data-testid="zoom-fit-btn"
+                  aria-label="Fit to width"
+                  title="Fit to Width"
+                  onClick={handleFitToWidth}
+                  className={toggleClass(isFitToWidth || autoZoom !== null)}
+                >
+                  <Maximize2Icon className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
-
-            <button
-              type="button"
-              data-testid="zoom-reset-btn"
-              aria-label="Reset zoom"
-              title="Reset Zoom (100%)"
-              onClick={handleResetZoom}
-              className={`p-1.5 rounded-xl border transition-all cursor-pointer ${
-                zoom === 1.0 && !isFitToWidth
-                  ? "border-[#dcd3f8] bg-[#f3f0ff] text-[#6e56cf]"
-                  : "border-[#eae6f5] bg-white text-[#64748b] hover:text-[#0f172a]"
-              }`}
-            >
-              <RotateCcwIcon className="w-3.5 h-3.5" />
-            </button>
-
-            <button
-              type="button"
-              data-testid="zoom-fit-btn"
-              aria-label="Fit to width"
-              title="Fit to Width"
-              onClick={handleFitToWidth}
-              className={`p-1.5 rounded-xl border transition-all cursor-pointer ${
-                isFitToWidth
-                  ? "border-[#dcd3f8] bg-[#f3f0ff] text-[#6e56cf]"
-                  : "border-[#eae6f5] bg-white text-[#64748b] hover:text-[#0f172a]"
-              }`}
-            >
-              <Maximize2Icon className="w-3.5 h-3.5" />
-            </button>
-
 
             {/* Phase 14: replay entrance + scroll-reveal animations (never saves anything) */}
             <button
@@ -353,10 +410,10 @@ export function PreviewShell({
               }
               disabled={reducedMotion}
               onClick={handleReplay}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#eae6f5] bg-white text-[11px] font-semibold text-[#475569] hover:text-[#6e56cf] hover:border-[#dcd3f8] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-[#475569] disabled:hover:border-[#eae6f5] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-1"
+              className={`inline-flex shrink-0 items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#eae6f5] bg-white text-[11px] font-semibold text-[#475569] hover:text-[#6e56cf] hover:border-[#dcd3f8] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-[#475569] disabled:hover:border-[#eae6f5] cursor-pointer transition-colors ${TOUCH} ${FOCUS}`}
             >
               <PlayIcon className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Replay</span>
+              <span className="hidden @2xl/toolbar:inline">Replay</span>
             </button>
 
             {onTemplateChange && (              // Phase 13: nine templates no longer fit inline, so the switcher is a
@@ -365,19 +422,19 @@ export function PreviewShell({
               <details
                 key={activeTemplate}
                 data-testid="preview-template-switcher"
-                className="relative border-l border-[#eae6f5] pl-2 ml-1"
+                className="relative min-w-0 border-l border-[#eae6f5] pl-1.5 @md/toolbar:pl-2"
               >
                 <summary
-                  className="list-none [&::-webkit-details-marker]:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#eae6f5] bg-white text-[11px] font-semibold text-[#475569] hover:text-[#0f172a] hover:border-[#dcd3f8] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-1"
+                  className={`list-none [&::-webkit-details-marker]:hidden inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#eae6f5] bg-white text-[11px] font-semibold text-[#475569] hover:text-[#0f172a] hover:border-[#dcd3f8] cursor-pointer ${TOUCH} ${FOCUS}`}
                   aria-label={`Change preview template (current: ${getTemplateDefinition(activeTemplate).meta.name})`}
                 >
-                  <ColumnsIcon className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline max-w-[9rem] truncate">{getTemplateDefinition(activeTemplate).meta.name}</span>
+                  <ColumnsIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span className="hidden @xl/toolbar:inline max-w-[9rem] truncate">{getTemplateDefinition(activeTemplate).meta.name}</span>
                 </summary>
                 <div
                   role="group"
                   aria-label="Preview template"
-                  className="absolute right-0 top-full mt-2 z-30 w-60 max-h-[70vh] overflow-y-auto rounded-xl border border-[#eae6f5] bg-white shadow-lg p-1.5 flex flex-col gap-0.5"
+                  className="absolute right-0 top-full mt-2 z-30 w-60 max-w-[calc(100vw-2rem)] max-h-[70vh] overflow-y-auto overscroll-contain rounded-xl border border-[#eae6f5] bg-white shadow-lg p-1.5 flex flex-col gap-0.5"
                 >
                   {TEMPLATE_LIST.map(({ meta }) => {
                     const isActive = activeTemplate === meta.id;
@@ -388,7 +445,7 @@ export function PreviewShell({
                         aria-label={`Use ${meta.id} template`}
                         aria-pressed={isActive}
                         onClick={() => onTemplateChange(meta.id)}
-                        className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left text-xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] ${
+                        className={`flex items-center justify-between gap-2 px-2.5 py-2 pointer-coarse:min-h-11 rounded-lg text-left text-xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] ${
                           isActive
                             ? "bg-[#6e56cf] text-white font-bold"
                             : "text-[#475569] hover:bg-[#f3f0ff] hover:text-[#0f172a]"
@@ -408,37 +465,40 @@ export function PreviewShell({
         </header>
       )}
 
-      {/* Viewport Canvas Area */}
+      {/* Viewport Canvas Area: the preview's only scroll container */}
       <div
         ref={containerRef}
         data-testid="preview-viewport-canvas"
-        className="relative flex-1 min-h-[500px] overflow-auto p-4 sm:p-6 bg-[#f1edf9]/50"
+        // isolate: the template's own z-indexes (sticky navs, overlays) stay
+        // below the toolbar popovers instead of competing with them.
+        className="relative isolate flex-1 min-h-[320px] overflow-auto overscroll-contain p-2 sm:p-4 xl:p-6 bg-[#f1edf9]/50"
       >
         <div
           data-testid="preview-zoom-sizer"
           className="mx-auto shrink-0"
           style={
             isZoomed && frameSize
-              ? { width: frameSize.w * zoom, height: frameSize.h * zoom }
+              ? { width: frameSize.w * effectiveZoom, height: frameSize.h * effectiveZoom }
               : undefined
           }
         >
         <div
           ref={frameRef}
           data-testid="preview-device-frame"
+          data-device={device}
           className={`flex flex-col shrink-0 ${
             isZoomed ? "" : "mx-auto"
           } ${
             device === "desktop"
               ? "w-full max-w-full bg-white rounded-xl shadow-sm border border-[#eae6f5]"
               : device === "tablet"
-              ? "w-[768px] min-h-[1024px] bg-white rounded-3xl border-8 border-slate-800 shadow-2xl overflow-hidden"
-              : "w-[375px] min-h-[720px] bg-white rounded-[36px] border-8 border-slate-900 shadow-2xl overflow-hidden relative"
+              ? "w-[768px] min-h-[1024px] bg-white rounded-3xl border-8 border-slate-800 shadow-2xl overflow-clip"
+              : "w-[375px] min-h-[720px] bg-white rounded-[36px] border-8 border-slate-900 shadow-2xl overflow-clip relative"
           }`}
           style={{
             width: desktopFrameWidth,
             maxWidth: desktopFrameWidth ? "none" : undefined,
-            transform: isZoomed ? `scale(${zoom})` : undefined,
+            transform: isZoomed ? `scale(${effectiveZoom})` : undefined,
             transformOrigin: "top left",
           }}
         >
@@ -464,11 +524,12 @@ export function PreviewShell({
             </div>
           )}
 
-          {/* Actual Rendered Template Inside Device Frame */}
+          {/* Actual Rendered Template Inside Device Frame. Clips sideways only:
+              a scroll container here would stop the template's sticky nav. */}
           <div
             ref={contentRef}
             data-testid="preview-content-scrollable"
-            className="flex-1 w-full overflow-y-auto bg-white"
+            className="flex-1 w-full overflow-x-clip bg-white"
           >
             <AnimatedTemplateRenderer templateId={activeTemplate} data={data} />
             <MotionRuntime />

@@ -90,7 +90,12 @@ export function getEditorPanelClasses(layoutMode: EditorLayoutMode, mobileView: 
     ]
       .filter(Boolean)
       .join(" "),
-    previewShell: layoutMode === "split" ? "lg:h-[calc(100dvh-7rem)]" : layoutMode === "preview" ? "lg:min-h-[750px]" : "",
+    // Phase 15.6: the shell always has a viewport-bounded height, so the canvas
+    // scrolls inside it and a template's sticky nav sticks within the preview.
+    previewShell: [
+      "h-[calc(100dvh-11rem)] min-h-[420px]",
+      layoutMode === "split" ? "lg:h-[calc(100dvh-7rem)]" : "lg:h-[calc(100dvh-8rem)] lg:min-h-[560px]",
+    ].join(" "),
     main: layoutMode === "split" ? "max-w-[1720px]" : layoutMode === "preview" ? "max-w-6xl" : "max-w-4xl",
   };
 }

@@ -140,7 +140,7 @@ export function AboutView({ data, username }: AboutViewProps): React.JSX.Element
                         href={link.href}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className={`${theme.chip} inline-block hover:opacity-80 ${theme.focusRing}`}
+                        className={`${theme.chip} inline-block pointer-coarse:inline-flex pointer-coarse:items-center pointer-coarse:min-h-11 hover:opacity-80 ${theme.focusRing}`}
                       >
                         {platformLabel(link.platform)}
                         <span className="sr-only"> (opens in new tab)</span>
