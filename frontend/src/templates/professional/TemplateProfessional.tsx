@@ -170,7 +170,7 @@ export function TemplateProfessional({
   return (
     <div
       data-testid="template-professional"
-      className={`template-professional min-h-screen bg-slate-50/60 text-slate-800 font-sans selection:bg-blue-900/10 selection:text-blue-950 ${className}`}
+      className={`template-professional @container/template min-h-screen bg-slate-50/60 text-slate-800 font-sans selection:bg-blue-900/10 selection:text-blue-950 ${className}`}
     >
       {/* ========================================================= */}
       {/* 1. Executive Top Navigation Bar */}
@@ -181,26 +181,30 @@ export function TemplateProfessional({
           aria-label="Executive Portfolio Navigation"
           className="sticky top-0 z-20 bg-white/95 backdrop-blur-sm border-b border-slate-200 px-6 py-3.5 shadow-2xs"
         >
-          <div className="max-w-5xl mx-auto flex items-center justify-between gap-4">
+          {/* Phase 15.7: from 640px to 767px the row is too narrow for the name, all
+              section links and Contact at desktop spacing, so it tightens there
+              (gaps, tracking, button padding) and only the name may shrink,
+              truncating with an ellipsis. From 768px the desktop values return. */}
+          <div className="max-w-5xl mx-auto flex items-center justify-between gap-4 tpl-sm:gap-3 tpl-md:gap-4">
             <a
               href="#summary"
-              className="flex items-center gap-2.5 font-bold text-slate-900 tracking-tight hover:text-blue-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2 rounded-sm"
+              className="min-w-0 flex items-center gap-2.5 font-bold text-slate-900 tracking-tight hover:text-blue-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2 rounded-sm"
             >
               <div className="w-7 h-7 rounded bg-blue-900 text-white flex items-center justify-center text-xs font-semibold flex-shrink-0">
                 <BriefcaseIcon className="w-4 h-4 text-white" />
               </div>
-              <span className="text-sm font-semibold text-slate-900 truncate max-w-[160px] sm:max-w-none">
+              <span className="text-sm font-semibold text-slate-900 truncate max-w-[160px] tpl-sm:max-w-none" title={data.name || "Professional Portfolio"}>
                 {data.name || "Professional Portfolio"}
               </span>
             </a>
 
             {navSections.length > 0 && (
-              <div className="hidden sm:flex items-center gap-6 text-xs font-semibold tracking-wide uppercase text-slate-600">
+              <div className="hidden tpl-sm:flex shrink-0 items-center gap-3 tpl-md:gap-6 text-xs font-semibold tracking-normal tpl-md:tracking-wide uppercase text-slate-600">
                 {navSections.map((sec) => (
                   <a
                     key={sec.href}
                     href={sec.href}
-                    className="hover:text-blue-900 transition-colors py-1 border-b-2 border-transparent hover:border-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2 rounded-sm"
+                    className="whitespace-nowrap hover:text-blue-900 transition-colors py-1 border-b-2 border-transparent hover:border-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2 rounded-sm"
                   >
                     {sec.label}
                   </a>
@@ -211,7 +215,7 @@ export function TemplateProfessional({
             {data.email && (
               <a
                 href={`mailto:${data.email}`}
-                className="px-4 py-1.5 rounded-md text-xs font-semibold text-white bg-blue-900 hover:bg-blue-800 shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2"
+                className="shrink-0 whitespace-nowrap px-4 tpl-sm:px-3 tpl-md:px-4 py-1.5 rounded-md text-xs font-semibold text-white bg-blue-900 hover:bg-blue-800 shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2"
               >
                 Contact
               </a>
@@ -220,27 +224,27 @@ export function TemplateProfessional({
         </nav>
       )}
 
-      <main className="max-w-5xl mx-auto px-6 py-10 sm:py-16 space-y-16 sm:space-y-20">
+      <main className="max-w-5xl mx-auto px-6 py-10 tpl-sm:py-16 space-y-16 tpl-sm:space-y-20">
         {/* ========================================================= */}
         {/* 2. Executive Hero Header */}
         {/* ========================================================= */}
         <header
           id="summary"
-          className="scroll-mt-20 bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-xs"
+          className="scroll-mt-20 bg-white border border-slate-200 rounded-2xl p-6 tpl-sm:p-10 shadow-xs"
         >
-          <div className="flex flex-col-reverse md:flex-row md:items-start md:justify-between gap-8">
+          <div className="flex flex-col-reverse tpl-md:flex-row tpl-md:items-start tpl-md:justify-between gap-8">
             <div className="space-y-4 flex-1">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-semibold tracking-wide uppercase bg-blue-50 text-blue-900 border border-blue-100" {...heroItemProps(0)}>
                 <span>Executive Profile</span>
               </div>
 
               <div {...heroItemProps(1)}>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight break-words">
+                <h1 className="text-3xl tpl-sm:text-4xl tpl-md:text-5xl font-bold text-slate-900 tracking-tight break-words">
                   {data.name || "Professional Portfolio"}
                 </h1>
 
                 {data.title && (
-                  <p className="text-lg sm:text-xl font-semibold text-blue-900 mt-1.5 break-words">
+                  <p className="text-lg tpl-sm:text-xl font-semibold text-blue-900 mt-1.5 break-words">
                     {data.title}
                   </p>
                 )}
@@ -254,7 +258,7 @@ export function TemplateProfessional({
               )}
 
               {data.about && (
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line pt-2 max-w-2xl border-t border-slate-100 break-words" {...heroItemProps(3)}>
+                <p className="text-slate-600 text-sm tpl-sm:text-base leading-relaxed whitespace-pre-line pt-2 max-w-2xl border-t border-slate-100 break-words" {...heroItemProps(3)}>
                   {data.about}
                 </p>
               )}
@@ -303,7 +307,7 @@ export function TemplateProfessional({
                 <img
                   src={data.profileImageUrl}
                   alt={data.name ? `${data.name}'s portrait` : "Executive portrait"}
-                  className="w-28 h-28 sm:w-36 sm:h-36 rounded-xl object-cover border-2 border-slate-200 shadow-sm"
+                  className="w-28 h-28 tpl-sm:w-36 tpl-sm:h-36 rounded-xl object-cover border-2 border-slate-200 shadow-sm"
                 />
               </div>
             )}
@@ -319,7 +323,7 @@ export function TemplateProfessional({
               <div className="w-1.5 h-6 bg-blue-900 rounded-full" />
               <h2
                 id="section-experience-heading"
-                className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight"
+                className="text-lg tpl-sm:text-xl font-bold text-slate-900 tracking-tight"
               >
                 Career History &amp; Experience
               </h2>
@@ -329,12 +333,12 @@ export function TemplateProfessional({
               {sortedExperiences.map((exp) => (
                 <article
                   key={exp.id}
-                  className="bg-white border border-slate-200 border-l-4 border-l-blue-900 rounded-xl p-5 sm:p-6 shadow-2xs hover:shadow-xs transition-shadow"
+                  className="bg-white border border-slate-200 border-l-4 border-l-blue-900 rounded-xl p-5 tpl-sm:p-6 shadow-2xs hover:shadow-xs transition-shadow"
                   {...motion.item()}
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 mb-2">
+                  <div className="flex flex-col tpl-sm:flex-row tpl-sm:items-baseline tpl-sm:justify-between gap-1.5 mb-2">
                     <div>
-                      <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                      <h3 className="text-base tpl-sm:text-lg font-bold text-slate-900">
                         {exp.position}
                       </h3>
                       <div className="text-sm font-semibold text-blue-900 mt-0.5">
@@ -374,17 +378,17 @@ export function TemplateProfessional({
               <div className="w-1.5 h-6 bg-blue-900 rounded-full" />
               <h2
                 id="section-projects-heading"
-                className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight"
+                className="text-lg tpl-sm:text-xl font-bold text-slate-900 tracking-tight"
               >
                 Key Engagements &amp; Projects
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 tpl-md:grid-cols-2 gap-6">
               {sortedProjects.map((project, index) => (
                 <article
                   key={project.id}
-                  className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs hover:shadow-xs transition-shadow flex flex-col justify-between"
+                  className="bg-white border border-slate-200 rounded-xl p-5 tpl-sm:p-6 shadow-2xs hover:shadow-xs transition-shadow flex flex-col justify-between"
                   {...motion.item(index, 2)}
                   {...motion.card()}
                 >
@@ -437,7 +441,7 @@ export function TemplateProfessional({
                     </div>
 
                     {project.description && (
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line mb-4">
+                      <p className="text-xs tpl-sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line mb-4">
                         {project.description}
                       </p>
                     )}
@@ -470,13 +474,13 @@ export function TemplateProfessional({
               <div className="w-1.5 h-6 bg-blue-900 rounded-full" />
               <h2
                 id="section-skills-heading"
-                className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight"
+                className="text-lg tpl-sm:text-xl font-bold text-slate-900 tracking-tight"
               >
                 Core Competencies &amp; Expertise
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 tpl-sm:grid-cols-2 tpl-lg:grid-cols-3 gap-6">
               {groupedSkills.map(([category, skills], index) => (
                 <div
                   key={category}
@@ -509,16 +513,16 @@ export function TemplateProfessional({
           <section
             id="contact"
             aria-labelledby="section-contact-heading"
-            className="scroll-mt-20 bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-xs text-center"
+            className="scroll-mt-20 bg-white border border-slate-200 rounded-2xl p-6 tpl-sm:p-10 shadow-xs text-center"
             {...revealProps()}
           >
             <h2
               id="section-contact-heading"
-              className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-2"
+              className="text-xl tpl-sm:text-2xl font-bold text-slate-900 tracking-tight mb-2"
             >
               Get In Touch
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto mb-6">
+            <p className="text-xs tpl-sm:text-sm text-slate-600 max-w-md mx-auto mb-6">
               Available for leadership advisory, enterprise consulting, and executive opportunities.
             </p>
 
@@ -526,7 +530,7 @@ export function TemplateProfessional({
               {data.email && (
                 <a
                   href={`mailto:${data.email}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-blue-900 hover:bg-blue-800 transition-colors shadow-xs break-all max-w-full text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs tpl-sm:text-sm font-semibold text-white bg-blue-900 hover:bg-blue-800 transition-colors shadow-xs break-all max-w-full text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2"
                 >
                   <MailIcon className="w-4 h-4 text-white flex-shrink-0" />
                   <span>{data.email}</span>
@@ -536,7 +540,7 @@ export function TemplateProfessional({
               {data.phone && (
                 <a
                   href={`tel:${data.phone}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs tpl-sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2"
                 >
                   <PhoneIcon className="w-4 h-4 text-blue-900 flex-shrink-0" />
                   <span>{data.phone}</span>
@@ -549,7 +553,7 @@ export function TemplateProfessional({
         {/* ========================================================= */}
         {/* 7. Classic Executive Footer */}
         {/* ========================================================= */}
-        <footer className="pt-8 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <footer className="pt-8 border-t border-slate-200 text-xs text-slate-500 flex flex-col tpl-sm:flex-row items-center justify-between gap-3">
           <span>
             © {currentYear} {data.name || "Professional Portfolio"}. All rights reserved.
           </span>

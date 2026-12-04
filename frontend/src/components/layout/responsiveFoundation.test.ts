@@ -394,9 +394,10 @@ test("Phase 15.2: template container-query variants", async (t) => {
   await t.test("4. Templates not yet migrated in Phase 15.7 keep their viewport classes", () => {
     // Phase 15.7 migrates one template at a time; migrated templates have their
     // own container-query tests (modern: templates/modern/modernContainerQueries.test.ts,
-    // minimal: templates/minimal/minimalContainerQueries.test.ts).
+    // minimal: templates/minimal/minimalContainerQueries.test.ts,
+    // professional: templates/professional/professionalContainerQueries.test.ts).
     const dir = path.join(process.cwd(), "src", "templates");
-    for (const id of ["professional", "editorial", "bento", "studio", "executive", "showcase", "academic"]) {
+    for (const id of ["editorial", "bento", "studio", "executive", "showcase", "academic"]) {
       const file = path.join(dir, id, `Template${id[0]!.toUpperCase()}${id.slice(1)}.tsx`);
       assert.ok(!/tpl-(sm|md|lg|xl):/.test(readFileSync(file, "utf8")), id);
     }
