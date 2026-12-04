@@ -395,9 +395,10 @@ test("Phase 15.2: template container-query variants", async (t) => {
     // Phase 15.7 migrates one template at a time; migrated templates have their
     // own container-query tests (modern: templates/modern/modernContainerQueries.test.ts,
     // minimal: templates/minimal/minimalContainerQueries.test.ts,
-    // professional: templates/professional/professionalContainerQueries.test.ts).
+    // professional: templates/professional/professionalContainerQueries.test.ts,
+    // academic: templates/academic/academicContainerQueries.test.ts).
     const dir = path.join(process.cwd(), "src", "templates");
-    for (const id of ["editorial", "bento", "studio", "executive", "showcase", "academic"]) {
+    for (const id of ["editorial", "bento", "studio", "executive", "showcase"]) {
       const file = path.join(dir, id, `Template${id[0]!.toUpperCase()}${id.slice(1)}.tsx`);
       assert.ok(!/tpl-(sm|md|lg|xl):/.test(readFileSync(file, "utf8")), id);
     }
