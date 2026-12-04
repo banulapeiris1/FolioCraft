@@ -26,13 +26,28 @@ import { ArrowRightIcon, GithubIcon, MailIcon, MapPinIcon } from "@/components/p
 const FOCUS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#efeee9]";
 
-const TILE = "rounded-3xl p-6 sm:p-7 min-w-0";
+const TILE = "rounded-3xl p-6 tpl-sm:p-7 min-w-0";
 const TILE_LIGHT = `${TILE} bg-white border border-black/5`;
 const motion = getTemplateMotion("bento");
 // Tiles share rows, so neighbouring tiles get a short (max 2-step) stagger.
 const BENTO_STAGGER = 3;
 
 const TILE_LABEL = "font-grotesk text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500";
+
+/**
+ * Phase 15.7: the template root is the `template` query container, and
+ * container-type implies layout containment, so a child's top margin no longer
+ * collapses through the root. The public site nav for Bento has a 12px top
+ * margin (`mt-3` in siteThemes), which used to push the whole root (and its
+ * warm-grey canvas) 12px down, leaving a strip of page background above it.
+ * With a site nav the canvas is therefore painted from 12px down and the root
+ * is 12px taller, which reproduces the original page exactly. Previews use
+ * the built-in nav (no margin) and keep the plain canvas. (Class names are
+ * written out in full so Tailwind can find them; 0.75rem = mt-3.)
+ */
+const CANVAS = "min-h-screen bg-[#efeee9]";
+const CANVAS_BELOW_SITE_NAV =
+  "min-h-[calc(100vh+0.75rem)] bg-[linear-gradient(to_bottom,transparent_0.75rem,#efeee9_0.75rem)]";
 
 const MAX_SIDE_PROJECTS = 4;
 const MAX_TIMELINE = 4;
@@ -72,13 +87,13 @@ export function TemplateBento({
   return (
     <div
       data-testid="template-bento"
-      className={`template-bento min-h-screen bg-[#efeee9] text-zinc-900 font-sans selection:bg-lime-300 selection:text-zinc-900 overflow-x-clip ${className}`}
+      className={`template-bento @container/template ${siteNav ? CANVAS_BELOW_SITE_NAV : CANVAS} text-zinc-900 font-sans selection:bg-lime-300 selection:text-zinc-900 overflow-x-clip ${className}`}
     >
       {siteNav ?? (
         <div className="sticky top-3 z-20 px-4 pt-3">
           <nav
             aria-label="Bento Portfolio Navigation"
-            className="max-w-6xl mx-auto flex items-center justify-between gap-3 rounded-full bg-white/90 backdrop-blur border border-black/5 shadow-sm pl-2 pr-2 sm:pr-3 py-2"
+            className="max-w-6xl mx-auto flex items-center justify-between gap-3 rounded-full bg-white/90 backdrop-blur border border-black/5 shadow-sm pl-2 pr-2 tpl-sm:pr-3 py-2"
           >
             <a href="#top" className={`flex items-center gap-2 min-w-0 rounded-full ${FOCUS}`}>
               <span aria-hidden="true" className="w-8 h-8 rounded-full bg-zinc-900 text-lime-300 font-grotesk text-xs font-bold flex items-center justify-center flex-shrink-0">
@@ -104,15 +119,15 @@ export function TemplateBento({
         </div>
       )}
 
-      <Main id={siteNav ? undefined : "main-content"} className="max-w-6xl mx-auto px-4 py-6 sm:py-10">
-        <div id="top" data-testid="bento-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 auto-rows-auto">
+      <Main id={siteNav ? undefined : "main-content"} className="max-w-6xl mx-auto px-4 py-6 tpl-sm:py-10">
+        <div id="top" data-testid="bento-grid" className="grid grid-cols-1 tpl-sm:grid-cols-2 tpl-lg:grid-cols-4 gap-3 tpl-sm:gap-4 auto-rows-auto">
           {/* Profile tile */}
-          <section aria-label="Profile" data-testid="bento-tile-profile" className={`${TILE_LIGHT} sm:col-span-2 lg:row-span-2 flex flex-col`}>
+          <section aria-label="Profile" data-testid="bento-tile-profile" className={`${TILE_LIGHT} tpl-sm:col-span-2 tpl-lg:row-span-2 flex flex-col`}>
             <div className="flex items-center gap-4" {...heroItemProps(0)}>
               {data.profileImageUrl ? (
-                <img src={data.profileImageUrl} alt={`${name}'s profile photo`} className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover flex-shrink-0" />
+                <img src={data.profileImageUrl} alt={`${name}'s profile photo`} className="w-16 h-16 tpl-sm:w-20 tpl-sm:h-20 rounded-2xl object-cover flex-shrink-0" />
               ) : (
-                <span aria-hidden="true" className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-lime-300 font-grotesk text-2xl font-bold flex items-center justify-center flex-shrink-0">
+                <span aria-hidden="true" className="w-16 h-16 tpl-sm:w-20 tpl-sm:h-20 rounded-2xl bg-lime-300 font-grotesk text-2xl font-bold flex items-center justify-center flex-shrink-0">
                   {getInitials(data.name)}
                 </span>
               )}
@@ -123,10 +138,10 @@ export function TemplateBento({
                 </p>
               )}
             </div>
-            <h1 className="mt-6 font-grotesk text-4xl sm:text-5xl font-bold tracking-tight leading-[1.02] break-words" {...heroItemProps(1)}>{name}</h1>
-            {data.title && <p className="mt-2 font-grotesk text-lg sm:text-xl text-zinc-500 break-words" {...heroItemProps(2)}>{data.title}</p>}
+            <h1 className="mt-6 font-grotesk text-4xl tpl-sm:text-5xl font-bold tracking-tight leading-[1.02] break-words" {...heroItemProps(1)}>{name}</h1>
+            {data.title && <p className="mt-2 font-grotesk text-lg tpl-sm:text-xl text-zinc-500 break-words" {...heroItemProps(2)}>{data.title}</p>}
             {data.about && (
-              <p className="mt-5 text-sm sm:text-base leading-relaxed text-zinc-700 whitespace-pre-line break-words line-clamp-[8]" {...heroItemProps(3)}>{data.about}</p>
+              <p className="mt-5 text-sm tpl-sm:text-base leading-relaxed text-zinc-700 whitespace-pre-line break-words line-clamp-[8]" {...heroItemProps(3)}>{data.about}</p>
             )}
             {data.email && (
               <a
@@ -177,13 +192,13 @@ export function TemplateBento({
 
           {/* Contact */}
           {(data.email || socials.length > 0) && (
-            <section id="contact" aria-labelledby="bento-contact" className={`${TILE_LIGHT} sm:col-span-2 scroll-mt-24`} {...motion.item(1, BENTO_STAGGER)}>
+            <section id="contact" aria-labelledby="bento-contact" className={`${TILE_LIGHT} tpl-sm:col-span-2 scroll-mt-24`} {...motion.item(1, BENTO_STAGGER)}>
               <h2 id="bento-contact" className={TILE_LABEL}>
                 Contact
               </h2>
-              <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <ul className="mt-4 grid grid-cols-1 tpl-sm:grid-cols-2 gap-2">
                 {data.email && (
-                  <li className="sm:col-span-2">
+                  <li className="tpl-sm:col-span-2">
                     <a href={`mailto:${data.email}`} className={`flex items-center gap-3 p-3 rounded-2xl bg-zinc-50 hover:bg-zinc-100 transition-colors ${FOCUS}`}>
                       <MailIcon className="w-4 h-4 text-zinc-500 flex-shrink-0" />
                       <span className="text-sm font-medium break-all">{data.email}</span>
@@ -208,7 +223,7 @@ export function TemplateBento({
               id="projects"
               aria-labelledby="bento-featured"
               data-testid="bento-tile-featured"
-              className="relative rounded-3xl overflow-hidden min-w-0 sm:col-span-2 lg:row-span-2 bg-zinc-900 text-white flex flex-col justify-end min-h-[320px] scroll-mt-24"
+              className="relative rounded-3xl overflow-hidden min-w-0 tpl-sm:col-span-2 tpl-lg:row-span-2 bg-zinc-900 text-white flex flex-col justify-end min-h-[320px] scroll-mt-24"
               {...motion.item()}
               {...motion.card()}
             >
@@ -216,15 +231,15 @@ export function TemplateBento({
                 <img src={featured.imageUrl} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-45" {...motion.media()} />
               )}
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-transparent" />
-              <div className="relative p-6 sm:p-8">
+              <div className="relative p-6 tpl-sm:p-8">
                 <h2 id="bento-featured" className="font-grotesk text-xs font-semibold uppercase tracking-[0.16em] text-lime-300">
                   Featured project
                 </h2>
-                <h3 className="mt-3 font-grotesk text-3xl sm:text-4xl font-bold tracking-tight break-words">
+                <h3 className="mt-3 font-grotesk text-3xl tpl-sm:text-4xl font-bold tracking-tight break-words">
                   <ProjectTitleLink project={featured} getProjectHref={getProjectHref} className={FOCUS} />
                 </h3>
                 {featured.description && (
-                  <p className="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed line-clamp-3 break-words">{featured.description}</p>
+                  <p className="mt-3 text-sm tpl-sm:text-base text-zinc-300 leading-relaxed line-clamp-3 break-words">{featured.description}</p>
                 )}
                 {featured.technologies.length > 0 && (
                   <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`Technologies used in ${featured.title}`}>
@@ -274,11 +289,11 @@ export function TemplateBento({
           ))}
 
           {moreProjects.length > 0 && (
-            <section aria-labelledby="bento-more-projects" className={`${TILE_LIGHT} sm:col-span-2 lg:col-span-4`} {...motion.item()}>
+            <section aria-labelledby="bento-more-projects" className={`${TILE_LIGHT} tpl-sm:col-span-2 tpl-lg:col-span-4`} {...motion.item()}>
               <h2 id="bento-more-projects" className={TILE_LABEL}>
                 More projects
               </h2>
-              <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3">
+              <ul className="mt-4 grid grid-cols-1 tpl-sm:grid-cols-2 tpl-lg:grid-cols-3 gap-x-6 gap-y-3">
                 {moreProjects.map((project) => (
                   <li key={project.id} className="min-w-0 font-grotesk font-semibold break-words">
                     <ProjectTitleLink project={project} getProjectHref={getProjectHref} className={FOCUS} />
@@ -290,7 +305,7 @@ export function TemplateBento({
 
           {/* Skills */}
           {skillGroups.length > 0 && (
-            <section id="skills" aria-labelledby="bento-skills" data-testid="bento-tile-skills" className={`${TILE_LIGHT} sm:col-span-2 scroll-mt-24`} {...motion.item()}>
+            <section id="skills" aria-labelledby="bento-skills" data-testid="bento-tile-skills" className={`${TILE_LIGHT} tpl-sm:col-span-2 scroll-mt-24`} {...motion.item()}>
               <h2 id="bento-skills" className={TILE_LABEL}>
                 Skills
               </h2>
@@ -313,7 +328,7 @@ export function TemplateBento({
 
           {/* Experience */}
           {experiences.length > 0 && (
-            <section id="experience" aria-labelledby="bento-experience" className={`${TILE_LIGHT} sm:col-span-2 scroll-mt-24`} {...motion.item(1, BENTO_STAGGER)}>
+            <section id="experience" aria-labelledby="bento-experience" className={`${TILE_LIGHT} tpl-sm:col-span-2 scroll-mt-24`} {...motion.item(1, BENTO_STAGGER)}>
               <h2 id="bento-experience" className={TILE_LABEL}>
                 Experience
               </h2>
@@ -338,7 +353,7 @@ export function TemplateBento({
           )}
 
           {projects.length === 0 && skillGroups.length === 0 && experiences.length === 0 && (
-            <section aria-label="Getting started" className={`${TILE} sm:col-span-2 border-2 border-dashed border-zinc-300 text-zinc-500 flex items-center justify-center text-center min-h-[200px]`}>
+            <section aria-label="Getting started" className={`${TILE} tpl-sm:col-span-2 border-2 border-dashed border-zinc-300 text-zinc-500 flex items-center justify-center text-center min-h-[200px]`}>
               <p className="font-grotesk text-lg">Projects, skills and experience will appear here.</p>
             </section>
           )}
@@ -346,7 +361,7 @@ export function TemplateBento({
       </Main>
 
       <footer className="max-w-6xl mx-auto px-4 pb-8">
-        <div className="rounded-3xl bg-white border border-black/5 px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 text-center">
+        <div className="rounded-3xl bg-white border border-black/5 px-6 py-5 flex flex-col tpl-sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 text-center">
           <span>
             © {year} {name}. All rights reserved.
           </span>
