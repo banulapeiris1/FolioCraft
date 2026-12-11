@@ -397,9 +397,10 @@ test("Phase 15.2: template container-query variants", async (t) => {
     // minimal: templates/minimal/minimalContainerQueries.test.ts,
     // professional: templates/professional/professionalContainerQueries.test.ts,
     // academic: templates/academic/academicContainerQueries.test.ts,
-    // bento: templates/bento/bentoContainerQueries.test.ts).
+    // bento: templates/bento/bentoContainerQueries.test.ts,
+    // studio: templates/studio/studioContainerQueries.test.ts).
     const dir = path.join(process.cwd(), "src", "templates");
-    for (const id of ["editorial", "studio", "executive", "showcase"]) {
+    for (const id of ["editorial", "executive", "showcase"]) {
       const file = path.join(dir, id, `Template${id[0]!.toUpperCase()}${id.slice(1)}.tsx`);
       assert.ok(!/tpl-(sm|md|lg|xl):/.test(readFileSync(file, "utf8")), id);
     }
