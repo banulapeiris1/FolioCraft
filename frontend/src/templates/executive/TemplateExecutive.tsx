@@ -39,7 +39,7 @@ function SectionTitle({ id, kicker, children }: { id: string; kicker: string; ch
   return (
     <header className="mb-8" {...motion.heading()}>
       <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9a7742]">{kicker}</p>
-      <h2 id={id} className="mt-2 font-text-serif text-2xl sm:text-3xl font-semibold text-[#1f2329] tracking-tight">
+      <h2 id={id} className="mt-2 font-text-serif text-2xl tpl-sm:text-3xl font-semibold text-[#1f2329] tracking-tight">
         {children}
       </h2>
       <div aria-hidden="true" className="mt-4 h-px w-16 bg-[#b08d57]" />
@@ -81,21 +81,21 @@ export function TemplateExecutive({
   return (
     <div
       data-testid="template-executive"
-      className={`template-executive min-h-screen bg-[#fbfaf7] text-[#2b2f36] font-sans selection:bg-[#b08d57]/25 selection:text-[#1f2329] overflow-x-clip ${className}`}
+      className={`template-executive @container/template min-h-screen bg-[#fbfaf7] text-[#2b2f36] font-sans selection:bg-[#b08d57]/25 selection:text-[#1f2329] overflow-x-clip ${className}`}
     >
       {siteNav ?? (
         <nav aria-label="Executive Suite Navigation" className="border-b border-[#e7e2d8] bg-[#fbfaf7]/95">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+          <div className="max-w-6xl mx-auto px-4 tpl-sm:px-6 py-4 flex items-center justify-between gap-4">
             <a href="#top" className={`font-text-serif text-lg font-semibold text-[#1f2329] truncate rounded-sm ${FOCUS}`}>
               {name}
             </a>
             {anchors.length > 0 && (
-              <ul className="flex items-center gap-4 sm:gap-7 overflow-x-auto">
+              <ul className="flex items-center gap-4 tpl-sm:gap-7 overflow-x-auto">
                 {anchors.map((anchor) => (
                   <li key={anchor.href}>
                     <a
                       href={anchor.href}
-                      className={`text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#5b6170] hover:text-[#9a7742] whitespace-nowrap rounded-sm ${FOCUS}`}
+                      className={`text-[11px] tpl-sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#5b6170] hover:text-[#9a7742] whitespace-nowrap rounded-sm ${FOCUS}`}
                     >
                       {anchor.label}
                     </a>
@@ -107,32 +107,32 @@ export function TemplateExecutive({
         </nav>
       )}
 
-      <div id="top" className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
+      <div id="top" className="max-w-6xl mx-auto px-4 tpl-sm:px-6 py-8 tpl-sm:py-12 tpl-lg:py-16 grid grid-cols-1 tpl-lg:grid-cols-[320px_minmax(0,1fr)] gap-8 tpl-lg:gap-12 items-start">
         {/* Profile sidebar */}
         <aside
           aria-label="Profile summary"
           data-testid="executive-sidebar"
-          className={`bg-[#1f2329] text-[#e9e6df] p-6 sm:p-8 lg:sticky ${siteNav ? "lg:top-24" : "lg:top-8"} min-w-0`}
+          className={`bg-[#1f2329] text-[#e9e6df] p-6 tpl-sm:p-8 tpl-lg:sticky ${siteNav ? "tpl-lg:top-24" : "tpl-lg:top-8"} min-w-0`}
         >
-          <div className="flex lg:flex-col items-center lg:items-start gap-5">
+          <div className="flex tpl-lg:flex-col items-center tpl-lg:items-start gap-5">
             {data.profileImageUrl ? (
               <img
                 src={data.profileImageUrl}
                 alt={`${name}'s profile photo`}
-                className="w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 object-cover ring-1 ring-[#b08d57] ring-offset-4 ring-offset-[#1f2329] flex-shrink-0"
+                className="w-20 h-20 tpl-sm:w-24 tpl-sm:h-24 tpl-lg:w-32 tpl-lg:h-32 object-cover ring-1 ring-[#b08d57] ring-offset-4 ring-offset-[#1f2329] flex-shrink-0"
                 {...heroItemProps(0)}
               />
             ) : (
               <span
                 aria-hidden="true"
-                className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center border border-[#b08d57] font-text-serif text-2xl sm:text-3xl text-[#d6b98a] flex-shrink-0"
+                className="w-20 h-20 tpl-sm:w-24 tpl-sm:h-24 flex items-center justify-center border border-[#b08d57] font-text-serif text-2xl tpl-sm:text-3xl text-[#d6b98a] flex-shrink-0"
                 {...heroItemProps(0)}
               >
                 {getInitials(data.name)}
               </span>
             )}
             <div className="min-w-0" {...heroItemProps(1)}>
-              <h1 className="font-text-serif text-2xl sm:text-3xl font-semibold text-white leading-tight break-words">{name}</h1>
+              <h1 className="font-text-serif text-2xl tpl-sm:text-3xl font-semibold text-white leading-tight break-words">{name}</h1>
               {data.title && <p className="mt-2 text-sm text-[#d6b98a] leading-snug break-words">{data.title}</p>}
             </div>
           </div>
@@ -193,13 +193,13 @@ export function TemplateExecutive({
         </aside>
 
         {/* Reading column */}
-        <Main id={siteNav ? undefined : "main-content"} className="min-w-0 space-y-16 sm:space-y-20">
+        <Main id={siteNav ? undefined : "main-content"} className="min-w-0 space-y-16 tpl-sm:space-y-20">
           {data.about && (
             <section id="summary" aria-labelledby="executive-summary" className="scroll-mt-24" {...motion.section()}>
               <SectionTitle id="executive-summary" kicker="Profile">
                 Executive Summary
               </SectionTitle>
-              <p className="font-text-serif text-lg sm:text-xl leading-relaxed text-[#2b2f36] whitespace-pre-line break-words max-w-3xl" {...motion.item()}>
+              <p className="font-text-serif text-lg tpl-sm:text-xl leading-relaxed text-[#2b2f36] whitespace-pre-line break-words max-w-3xl" {...motion.item()}>
                 {data.about}
               </p>
             </section>
@@ -207,11 +207,11 @@ export function TemplateExecutive({
 
           {figures.length > 0 && (
             <section aria-label="Key figures" data-testid="executive-figures" {...revealProps()}>
-              <dl className="grid grid-cols-2 md:grid-cols-4 border-y border-[#e7e2d8] divide-x divide-[#e7e2d8]">
+              <dl className="grid grid-cols-2 tpl-md:grid-cols-4 border-y border-[#e7e2d8] divide-x divide-[#e7e2d8]">
                 {figures.map((figure) => (
                   <div key={figure.label} className="px-4 py-6 min-w-0">
                     <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7a8090]">{figure.label}</dt>
-                    <dd className="mt-2 font-text-serif text-3xl sm:text-4xl font-semibold text-[#1f2329]">{figure.value}</dd>
+                    <dd className="mt-2 font-text-serif text-3xl tpl-sm:text-4xl font-semibold text-[#1f2329]">{figure.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -229,12 +229,12 @@ export function TemplateExecutive({
                   return (
                     <li
                       key={exp.id}
-                      className={`bg-white border border-[#e7e2d8] p-5 sm:p-7 border-l-4 ${exp.isCurrent ? "border-l-[#b08d57]" : "border-l-[#1f2329]"}`}
+                      className={`bg-white border border-[#e7e2d8] p-5 tpl-sm:p-7 border-l-4 ${exp.isCurrent ? "border-l-[#b08d57]" : "border-l-[#1f2329]"}`}
                       {...motion.item()}
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                      <div className="flex flex-col tpl-sm:flex-row tpl-sm:items-start tpl-sm:justify-between gap-3">
                         <div className="min-w-0">
-                          <h3 className="font-text-serif text-xl sm:text-2xl font-semibold text-[#1f2329] break-words">
+                          <h3 className="font-text-serif text-xl tpl-sm:text-2xl font-semibold text-[#1f2329] break-words">
                             {exp.position || exp.company}
                           </h3>
                           {exp.position && exp.company && (
@@ -243,10 +243,10 @@ export function TemplateExecutive({
                             </p>
                           )}
                         </div>
-                        <div className="sm:text-right flex-shrink-0">
+                        <div className="tpl-sm:text-right flex-shrink-0">
                           <p className="text-sm text-[#5b6170]">{formatDateRange(exp.startDate, exp.endDate, exp.isCurrent)}</p>
                           {(tenure || exp.isCurrent) && (
-                            <p className="mt-1 text-xs font-semibold text-[#1f2329] flex sm:justify-end items-center gap-2">
+                            <p className="mt-1 text-xs font-semibold text-[#1f2329] flex tpl-sm:justify-end items-center gap-2">
                               {tenure && <span>{tenure}</span>}
                               {exp.isCurrent && (
                                 <span className="px-2 py-0.5 text-[10px] uppercase tracking-wider bg-[#1f2329] text-[#d6b98a]">Current</span>
@@ -256,7 +256,7 @@ export function TemplateExecutive({
                         </div>
                       </div>
                       {exp.description && (
-                        <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#454a55] whitespace-pre-line break-words">
+                        <p className="mt-4 text-sm tpl-sm:text-base leading-relaxed text-[#454a55] whitespace-pre-line break-words">
                           {exp.description}
                         </p>
                       )}
@@ -272,9 +272,9 @@ export function TemplateExecutive({
               <SectionTitle id="executive-engagements" kicker="Portfolio">
                 Selected Engagements
               </SectionTitle>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#e7e2d8] border border-[#e7e2d8]" {...motion.item()}>
+              <div className="grid grid-cols-1 tpl-md:grid-cols-2 gap-px bg-[#e7e2d8] border border-[#e7e2d8]" {...motion.item()}>
                 {projects.map((project, index) => (
-                  <article key={project.id} className="bg-[#fbfaf7] p-6 flex flex-col min-w-0 md:last:odd:col-span-2">
+                  <article key={project.id} className="bg-[#fbfaf7] p-6 flex flex-col min-w-0 tpl-md:last:odd:col-span-2">
                     <p className="font-text-serif text-sm text-[#9a7742]">{String(index + 1).padStart(2, "0")}</p>
                     <h3 className="mt-2 font-text-serif text-xl font-semibold text-[#1f2329] break-words">
                       <ProjectTitleLink project={project} getProjectHref={getProjectHref} className={FOCUS} />
@@ -311,7 +311,7 @@ export function TemplateExecutive({
       </div>
 
       <footer className="border-t border-[#e7e2d8]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#7a8090] text-center">
+        <div className="max-w-6xl mx-auto px-4 tpl-sm:px-6 py-6 flex flex-col tpl-sm:flex-row items-center justify-between gap-2 text-xs text-[#7a8090] text-center">
           <span>
             © {year} {name}. All rights reserved.
           </span>
