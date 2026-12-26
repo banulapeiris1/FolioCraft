@@ -363,7 +363,7 @@ export default function CvUploadManager({
             <button
               type="button"
               onClick={handleReset}
-              className="px-4 py-2 rounded-xl text-xs font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#eae4fa] border border-[#dcd3f8] transition-colors cursor-pointer self-start sm:self-auto shrink-0"
+              className="px-4 py-2 pointer-coarse:min-h-11 rounded-xl text-xs font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#eae4fa] border border-[#dcd3f8] transition-colors cursor-pointer self-start sm:self-auto shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
             >
               Upload Another CV
             </button>

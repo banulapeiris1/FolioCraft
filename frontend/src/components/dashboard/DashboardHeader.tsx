@@ -27,7 +27,7 @@ export default function DashboardHeader({
     <section
       aria-labelledby="dashboard-heading"
       data-testid="dashboard-header"
-      className="bg-white rounded-3xl border border-[#eae6f5] shadow-xl shadow-[#6e56cf]/5 p-6 sm:p-8 relative overflow-hidden"
+      className="bg-white rounded-3xl border border-[#eae6f5] shadow-xl shadow-[#6e56cf]/5 p-4 sm:p-8 relative overflow-hidden"
     >
       {/* Static ambient glow (decorative, no animation) */}
       <div
@@ -62,7 +62,7 @@ export default function DashboardHeader({
           )}
         </div>
 
-        {children && <div className="mt-6 pt-6 border-t border-[#f1edf9]">{children}</div>}
+        {children && <div className="mt-5 pt-5 sm:mt-6 sm:pt-6 border-t border-[#f1edf9]">{children}</div>}
       </div>
     </section>
   );

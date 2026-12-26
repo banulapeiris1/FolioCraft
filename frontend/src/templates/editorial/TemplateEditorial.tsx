@@ -28,13 +28,13 @@ const motion = getTemplateMotion("editorial");
 
 function SectionOpener({ number, id, children }: { number: string; id: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-baseline gap-4 sm:gap-6 border-t-2 border-[#1c1917] pt-4 mb-8 sm:mb-12" {...motion.heading()}>
-      <span aria-hidden="true" className="font-display-serif text-sm sm:text-base italic text-[#8a2c0d]">
+    <div className="flex items-baseline gap-4 tpl-sm:gap-6 border-t-2 border-[#1c1917] pt-4 mb-8 tpl-sm:mb-12" {...motion.heading()}>
+      <span aria-hidden="true" className="font-display-serif text-sm tpl-sm:text-base italic text-[#8a2c0d]">
         {number}
       </span>
       <h2
         id={id}
-        className="font-display-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[#1c1917]"
+        className="font-display-serif text-3xl tpl-sm:text-4xl tpl-md:text-5xl font-medium tracking-tight text-[#1c1917]"
       >
         {children}
       </h2>
@@ -77,22 +77,22 @@ export function TemplateEditorial({
   return (
     <div
       data-testid="template-editorial"
-      className={`template-editorial @container min-h-screen bg-[#f6f1e7] text-[#1c1917] font-text-serif selection:bg-[#8a2c0d] selection:text-[#f6f1e7] overflow-x-clip ${className}`}
+      className={`template-editorial @container/template min-h-screen bg-[#f6f1e7] text-[#1c1917] font-text-serif selection:bg-[#8a2c0d] selection:text-[#f6f1e7] overflow-x-clip ${className}`}
     >
       {siteNav}
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+      <div className="max-w-6xl mx-auto px-4 tpl-sm:px-8">
         {/* Masthead */}
-        <header className="pt-8 sm:pt-12">
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-[#1c1917] py-2 text-[11px] sm:text-xs font-sans uppercase tracking-[0.2em]" {...heroItemProps(0)}>
+        <header className="pt-8 tpl-sm:pt-12">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-[#1c1917] py-2 text-[11px] tpl-sm:text-xs font-sans uppercase tracking-[0.2em]" {...heroItemProps(0)}>
             <span>Portfolio</span>
-            {data.location && <span className="hidden sm:inline break-words">{data.location}</span>}
+            {data.location && <span className="hidden tpl-sm:inline break-words">{data.location}</span>}
             <span>{year}</span>
           </div>
 
           {!siteNav && sections.length > 0 && (
             <nav aria-label="Editorial Portfolio Navigation" className="border-b border-[#1c1917] py-2.5">
-              <ul className="flex flex-wrap justify-center gap-x-6 sm:gap-x-10 gap-y-1 font-sans text-xs uppercase tracking-[0.18em]">
+              <ul className="flex flex-wrap justify-center gap-x-6 tpl-sm:gap-x-10 gap-y-1 font-sans text-xs uppercase tracking-[0.18em]">
                 {sections.map((section) => (
                   <li key={section.key}>
                     <a href={`#${section.key}`} className={`hover:text-[#8a2c0d] transition-colors rounded-sm ${FOCUS}`}>
@@ -104,23 +104,23 @@ export function TemplateEditorial({
             </nav>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 py-12 sm:py-16 md:py-20 items-end">
-            <div className={`min-w-0 ${data.profileImageUrl ? "md:col-span-8" : "md:col-span-12"}`}>
-              <h1 className="font-display-serif font-semibold tracking-tight leading-[0.92] text-5xl @2xl:text-7xl @5xl:text-8xl break-words" {...heroItemProps(1)}>
+          <div className="grid grid-cols-1 tpl-md:grid-cols-12 gap-8 tpl-md:gap-10 py-12 tpl-sm:py-16 tpl-md:py-20 items-end">
+            <div className={`min-w-0 ${data.profileImageUrl ? "tpl-md:col-span-8" : "tpl-md:col-span-12"}`}>
+              <h1 className="font-display-serif font-semibold tracking-tight leading-[0.92] text-5xl @2xl/template:text-7xl @5xl/template:text-8xl break-words" {...heroItemProps(1)}>
                 {name}
               </h1>
               {data.title && (
-                <p className="mt-6 font-display-serif italic text-xl sm:text-2xl md:text-3xl text-[#57534e] break-words" {...heroItemProps(2)}>
+                <p className="mt-6 font-display-serif italic text-xl tpl-sm:text-2xl tpl-md:text-3xl text-[#57534e] break-words" {...heroItemProps(2)}>
                   {data.title}
                 </p>
               )}
             </div>
             {data.profileImageUrl && (
-              <figure className="md:col-span-4 min-w-0" {...heroItemProps(2)}>
+              <figure className="tpl-md:col-span-4 min-w-0" {...heroItemProps(2)}>
                 <img
                   src={data.profileImageUrl}
                   alt={`${name}'s profile photo`}
-                  className="w-full max-w-xs md:max-w-none aspect-[4/5] object-cover grayscale contrast-110 border border-[#1c1917]"
+                  className="w-full max-w-xs tpl-md:max-w-none aspect-[4/5] object-cover grayscale contrast-110 border border-[#1c1917]"
                 />
                 <figcaption className="mt-2 font-sans text-[11px] uppercase tracking-[0.18em] text-[#57534e]">
                   Portrait — {name}
@@ -130,23 +130,23 @@ export function TemplateEditorial({
           </div>
         </header>
 
-        <Main id={siteNav ? undefined : "main-content"} className="pb-16 sm:pb-24 space-y-20 sm:space-y-28">
+        <Main id={siteNav ? undefined : "main-content"} className="pb-16 tpl-sm:pb-24 space-y-20 tpl-sm:space-y-28">
           {/* Introduction */}
           {about && (
             <section id="about" aria-labelledby="editorial-about-heading" className="scroll-mt-20" {...motion.section()}>
               <SectionOpener number={numberOf("about")} id="editorial-about-heading">
                 Introduction
               </SectionOpener>
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10" {...motion.item()}>
+              <div className="grid grid-cols-1 tpl-lg:grid-cols-12 gap-10" {...motion.item()}>
                 <p
                   data-testid="editorial-intro"
-                  className={`${pullQuote ? "lg:col-span-8" : "lg:col-span-12"} md:columns-2 gap-10 text-base sm:text-lg leading-relaxed whitespace-pre-line break-words first-letter:float-left first-letter:font-display-serif first-letter:text-7xl first-letter:leading-[0.8] first-letter:mr-3 first-letter:mt-1 first-letter:text-[#8a2c0d]`}
+                  className={`${pullQuote ? "tpl-lg:col-span-8" : "tpl-lg:col-span-12"} tpl-md:columns-2 gap-10 text-base tpl-sm:text-lg leading-relaxed whitespace-pre-line break-words first-letter:float-left first-letter:font-display-serif first-letter:text-7xl first-letter:leading-[0.8] first-letter:mr-3 first-letter:mt-1 first-letter:text-[#8a2c0d]`}
                 >
                   {about}
                 </p>
                 {pullQuote && (
-                  <blockquote className="lg:col-span-4 border-l-4 border-[#8a2c0d] pl-5 self-start">
-                    <p className="font-display-serif italic text-2xl sm:text-3xl leading-snug break-words">“{pullQuote}”</p>
+                  <blockquote className="tpl-lg:col-span-4 border-l-4 border-[#8a2c0d] pl-5 self-start">
+                    <p className="font-display-serif italic text-2xl tpl-sm:text-3xl leading-snug break-words">“{pullQuote}”</p>
                   </blockquote>
                 )}
               </div>
@@ -164,17 +164,17 @@ export function TemplateEditorial({
                   <li
                     key={project.id}
                     data-testid="editorial-work-item"
-                    className="grid grid-cols-12 gap-4 sm:gap-8 py-8 sm:py-10"
+                    className="grid grid-cols-12 gap-4 tpl-sm:gap-8 py-8 tpl-sm:py-10"
                     {...motion.item()}
                   >
                     <span
                       aria-hidden="true"
-                      className="col-span-2 sm:col-span-1 font-display-serif text-3xl sm:text-4xl text-[#8a2c0d] leading-none"
+                      className="col-span-2 tpl-sm:col-span-1 font-display-serif text-3xl tpl-sm:text-4xl text-[#8a2c0d] leading-none"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <article className={`col-span-10 min-w-0 ${project.imageUrl ? "sm:col-span-7" : "sm:col-span-11"}`}>
-                      <h3 className="font-display-serif text-2xl sm:text-3xl font-medium tracking-tight break-words">
+                    <article className={`col-span-10 min-w-0 ${project.imageUrl ? "tpl-sm:col-span-7" : "tpl-sm:col-span-11"}`}>
+                      <h3 className="font-display-serif text-2xl tpl-sm:text-3xl font-medium tracking-tight break-words">
                         <ProjectTitleLink project={project} getProjectHref={getProjectHref} className={FOCUS} />
                       </h3>
                       {project.description && (
@@ -205,7 +205,7 @@ export function TemplateEditorial({
                       </div>
                     </article>
                     {project.imageUrl && (
-                      <div className="col-span-12 sm:col-span-4 min-w-0">
+                      <div className="col-span-12 tpl-sm:col-span-4 min-w-0">
                         <img
                           src={project.imageUrl}
                           alt={`Screenshot of ${project.title}`}
@@ -228,12 +228,12 @@ export function TemplateEditorial({
               </SectionOpener>
               <div className="space-y-10">
                 {experiences.map((exp) => (
-                  <article key={exp.id} className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-8" {...motion.item()}>
-                    <p className="sm:col-span-3 font-sans text-xs uppercase tracking-[0.16em] text-[#57534e] pt-2">
+                  <article key={exp.id} className="grid grid-cols-1 tpl-sm:grid-cols-12 gap-2 tpl-sm:gap-8" {...motion.item()}>
+                    <p className="tpl-sm:col-span-3 font-sans text-xs uppercase tracking-[0.16em] text-[#57534e] pt-2">
                       {formatDateRange(exp.startDate, exp.endDate, exp.isCurrent)}
                     </p>
-                    <div className="sm:col-span-9 min-w-0">
-                      <h3 className="font-display-serif text-2xl sm:text-3xl font-medium break-words">
+                    <div className="tpl-sm:col-span-9 min-w-0">
+                      <h3 className="font-display-serif text-2xl tpl-sm:text-3xl font-medium break-words">
                         {exp.position || exp.company}
                       </h3>
                       {exp.position && exp.company && (
@@ -257,11 +257,11 @@ export function TemplateEditorial({
               <SectionOpener number={numberOf("skills")} id="editorial-skills-heading">
                 Expertise
               </SectionOpener>
-              <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+              <dl className="grid grid-cols-1 tpl-md:grid-cols-2 gap-x-12 gap-y-8">
                 {skillGroups.map(([category, skills], index) => (
                   <div key={category} className="min-w-0 border-t border-[#1c1917]/25 pt-4" {...motion.item(index, 2)}>
                     <dt className="font-sans text-xs uppercase tracking-[0.18em] text-[#8a2c0d]">{category}</dt>
-                    <dd className="mt-2 font-display-serif text-xl sm:text-2xl leading-snug break-words">
+                    <dd className="mt-2 font-display-serif text-xl tpl-sm:text-2xl leading-snug break-words">
                       {skills.map((skill) => skill.name).join(" / ")}
                     </dd>
                   </div>
@@ -280,9 +280,9 @@ export function TemplateEditorial({
 
       {/* Colophon / correspondence */}
       <footer className="bg-[#1c1917] text-[#f6f1e7]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
-          <div className="md:col-span-7 min-w-0">
-            <h2 className="font-display-serif text-3xl sm:text-4xl italic">Correspondence</h2>
+        <div className="max-w-6xl mx-auto px-4 tpl-sm:px-8 py-12 tpl-sm:py-16 grid grid-cols-1 tpl-md:grid-cols-12 gap-10">
+          <div className="tpl-md:col-span-7 min-w-0">
+            <h2 className="font-display-serif text-3xl tpl-sm:text-4xl italic">Correspondence</h2>
             <address className="not-italic mt-5 space-y-2 font-sans text-sm">
               {data.email && (
                 <p>
@@ -303,7 +303,7 @@ export function TemplateEditorial({
             </address>
           </div>
           {socials.length > 0 && (
-            <ul className="md:col-span-5 flex flex-wrap md:justify-end content-start gap-x-6 gap-y-2 font-sans text-xs uppercase tracking-[0.18em]">
+            <ul className="tpl-md:col-span-5 flex flex-wrap tpl-md:justify-end content-start gap-x-6 gap-y-2 font-sans text-xs uppercase tracking-[0.18em]">
               {socials.map((link) => (
                 <li key={link.platform}>
                   <ExternalLink href={link.href} className={`hover:text-[#f3b49c] transition-colors rounded-sm ${FOCUS}`}>
@@ -315,7 +315,7 @@ export function TemplateEditorial({
           )}
         </div>
         <div className="border-t border-[#f6f1e7]/15">
-          <div className="max-w-6xl mx-auto px-4 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.18em] text-[#f6f1e7]/60 text-center">
+          <div className="max-w-6xl mx-auto px-4 tpl-sm:px-8 py-5 flex flex-col tpl-sm:flex-row items-center justify-between gap-2 font-sans text-[11px] uppercase tracking-[0.18em] text-[#f6f1e7]/60 text-center">
             <span>
               © {year} {name}. All rights reserved.
             </span>

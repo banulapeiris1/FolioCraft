@@ -45,7 +45,7 @@ const MOCKUPS: Record<PortfolioTemplateId, React.ReactNode> = {
     <div className="h-full bg-[#f6f1e7] p-3 space-y-2">
       <div className="border-y border-[#1c1917] py-0.5 flex justify-between">{bar("h-1 w-8 bg-[#1c1917]")}{bar("h-1 w-5 bg-[#1c1917]")}</div>
       <p className="font-display-serif text-2xl leading-none font-semibold text-[#1c1917]">Alex Chen</p>
-      <p className="font-display-serif italic text-[10px] text-[#57534e]">Full-Stack Developer</p>
+      <p className="font-display-serif italic text-xs sm:text-[10px] text-[#57534e]">Full-Stack Developer</p>
       <div className="border-t-2 border-[#1c1917] pt-1.5 flex gap-2">
         <span className="font-display-serif text-lg leading-none text-[#8a2c0d]">A</span>
         <div className="flex-1 space-y-1">{["w-full", "w-5/6", "w-4/6"].map((w) => <span key={w} className={`block h-1 ${w} bg-[#1c1917]/30`} />)}</div>
@@ -66,7 +66,7 @@ const MOCKUPS: Record<PortfolioTemplateId, React.ReactNode> = {
       <div className="p-3 flex-1">
         <p className="font-grotesk text-[26px] leading-[0.85] font-bold uppercase tracking-tighter text-[#f2efe8]">Alex<br />Chen<span className="text-[#ff5b1f]">.</span></p>
       </div>
-      <div className="bg-[#ff5b1f] -rotate-2 scale-105 py-1 px-2 font-grotesk text-[9px] font-bold uppercase whitespace-nowrap overflow-hidden text-[#111111]">React ✦ Motion ✦ Branding ✦ Node ✦</div>
+      <div className="bg-[#ff5b1f] -rotate-2 scale-105 py-1 px-2 font-grotesk text-xs sm:text-[9px] font-bold uppercase whitespace-nowrap overflow-hidden text-[#111111]">React ✦ Motion ✦ Branding ✦ Node ✦</div>
       <div className="p-3 grid grid-cols-5 gap-2 items-center"><span className="col-span-3 h-9 bg-[#f2efe8]" /><span className="col-span-2 space-y-1">{bar("h-1.5 w-full bg-white/70")}{bar("h-1.5 w-2/3 bg-[#ff5b1f]")}</span></div>
     </div>
   ),
@@ -140,7 +140,7 @@ export default function TemplateShowcase() {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf9fd] border border-[#eae6f5] text-[#475569]"
               >
                 {category.label}
-                <span className="px-1.5 rounded-full bg-[#f3f0ff] text-[10px] text-[#6e56cf] tabular-nums">{count}</span>
+                <span className="px-1.5 rounded-full bg-[#f3f0ff] text-xs sm:text-[10px] text-[#6e56cf] tabular-nums">{count}</span>
               </li>
             );
           })}
@@ -161,7 +161,7 @@ export default function TemplateShowcase() {
                 }`}
               >
                 {meta.badge && (
-                  <span className="absolute -top-3 right-6 bg-[#6e56cf] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm inline-flex items-center gap-1">
+                  <span className="absolute -top-3 right-6 bg-[#6e56cf] text-white text-xs sm:text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm inline-flex items-center gap-1">
                     <SparklesIcon className="w-3 h-3" />
                     {meta.badge}
                   </span>
@@ -169,7 +169,7 @@ export default function TemplateShowcase() {
 
                 <div className="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-[#f1edf9]">
                   <h3 className="text-base font-bold text-[#0f172a]">{meta.name}</h3>
-                  <span className="text-[11px] font-medium text-[#6e56cf] bg-[#f3f0ff] px-2 py-0.5 rounded border border-[#dcd3f8] flex-shrink-0">
+                  <span className="text-xs sm:text-[11px] font-medium text-[#6e56cf] bg-[#f3f0ff] px-2 py-0.5 rounded border border-[#dcd3f8] flex-shrink-0">
                     {getTemplateCategoryLabel(meta.category)}
                   </span>
                 </div>

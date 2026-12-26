@@ -221,7 +221,7 @@ function TemplatePreviewContent({
   if (isAuthLoading || !isAuthenticated || !user) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#faf9fd]">
-        <div className="flex flex-col items-center gap-4 animate-pulse">
+        <div className="flex flex-col items-center gap-4 animate-pulse motion-reduce:animate-none">
           <FolioCraftLogo className="w-12 h-12 rounded-xl shadow-md" />
           <div className="text-center">
             <h2 className="text-sm font-semibold text-[#0f172a] tracking-tight">
@@ -248,14 +248,14 @@ function TemplatePreviewContent({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#faf9fd] selection:bg-[#f3f0ff] selection:text-[#6e56cf]">
-      {/* Sticky Top Control Toolbar */}
-      <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#eae6f5] shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      {/* Top bar: scrolls away with the page so the template's own sticky nav can take the top */}
+      <header className="relative z-10 w-full bg-white border-b border-[#eae6f5] shadow-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
           {/* Left Navigation and Template Info */}
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <Link
               href={galleryBackUrl}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#475569] bg-[#f8f7fd] hover:bg-[#ede9f8] hover:text-[#0f172a] border border-[#eae6f5] transition-colors min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] flex-shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#475569] bg-[#f8f7fd] hover:bg-[#ede9f8] hover:text-[#0f172a] border border-[#eae6f5] transition-colors min-h-[40px] pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] flex-shrink-0"
             >
               <ArrowLeftIcon className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Back to Templates</span>
@@ -270,7 +270,7 @@ function TemplatePreviewContent({
                   {templateDef.meta.name}
                 </h1>
                 {templateDef.meta.badge && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#f3f0ff] text-[#6e56cf] border border-[#dcd3f8] flex-shrink-0">
+                  <span className="hidden min-[400px]:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#f3f0ff] text-[#6e56cf] border border-[#dcd3f8] flex-shrink-0">
                     <SparklesIcon className="w-2.5 h-2.5" />
                     <span>{templateDef.meta.badge}</span>
                   </span>
@@ -288,89 +288,20 @@ function TemplatePreviewContent({
             </div>
           </div>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-2.5 flex-shrink-0">
-            <Link
-              href={editorBackUrl}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#64748b] hover:text-[#0f172a] hover:bg-[#f8f7fd] transition-colors min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
-            >
-              Back to Editor
-            </Link>
-
-            {isSelected ? (
-              <span
-                data-testid="selected-current-template-badge"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 shadow-xs min-h-[40px]"
-              >
-                <CheckCircleIcon className="w-4 h-4 text-emerald-600" />
-                <span>Current Template</span>
-              </span>
-            ) : (
-              <button
-                type="button"
-                data-testid="preview-use-template-button"
-                disabled={isSaving || !portfolio}
-                onClick={handleUseTemplate}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm shadow-[#6e56cf]/25 hover:shadow-md hover:shadow-[#6e56cf]/35 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-2"
-              >
-                {isSaving ? (
-                  <>
-                    <span className="w-3 h-3 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                    <span>Applying...</span>
-                  </>
-                ) : (
-                  <span>Use This Template</span>
-                )}
-              </button>
-            )}
-          </div>
+          {/* Right: secondary navigation (the primary action lives in the bottom bar) */}
+          <Link
+            href={editorBackUrl}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#64748b] hover:text-[#0f172a] hover:bg-[#f8f7fd] transition-colors min-h-[40px] pointer-coarse:min-h-11 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
+          >
+            Back to Editor
+          </Link>
         </div>
-
-        {/* Success Alert Banner inside Sticky Header */}
-        {saveSuccessMessage && (
-          <div className="bg-emerald-50 border-t border-b border-emerald-200 px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 text-emerald-900 font-medium">
-              <CheckCircleIcon className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-              <span>{saveSuccessMessage}</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <Link
-                href={editorBackUrl}
-                className="font-bold text-emerald-800 hover:text-emerald-950 underline"
-              >
-                Return to Editor &rarr;
-              </Link>
-              <button
-                type="button"
-                onClick={() => setSaveSuccessMessage(null)}
-                className="text-emerald-700 hover:text-emerald-900 font-semibold cursor-pointer"
-              >
-                Dismiss
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Error Alert Banner */}
-        {errorMessage && (
-          <div className="bg-rose-50 border-t border-b border-rose-200 px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-rose-900">
-            <div className="flex items-center gap-2 font-medium">
-              <AlertCircleIcon className="w-4 h-4 text-rose-600 flex-shrink-0" />
-              <span>{errorMessage}</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setErrorMessage(null)}
-              className="text-rose-700 hover:text-rose-900 font-semibold cursor-pointer"
-            >
-              Dismiss
-            </button>
-          </div>
-        )}
       </header>
 
       {/* Main Full-Width Live Preview Container */}
-      <main className="flex-1 w-full overflow-x-hidden">
+      {/* overflow-x-clip (not hidden): a scroll container here would stop the
+          template's own sticky navigation from sticking. */}
+      <main className="flex-1 w-full overflow-x-clip">
         {isLoadingData ? (
           <div className="flex flex-col items-center justify-center py-32">
             <div className="w-10 h-10 border-3 border-[#6e56cf]/20 border-t-[#6e56cf] rounded-full animate-spin mb-4" />
@@ -392,7 +323,7 @@ function TemplatePreviewContent({
             </p>
             <Link
               href="/portfolio/create"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 min-h-10 pointer-coarse:min-h-11 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-2"
             >
               Create Portfolio
             </Link>
@@ -410,6 +341,98 @@ function TemplatePreviewContent({
           </div>
         )}
       </main>
+
+      {/* Phase 15.6: the template's sticky nav owns the top of the screen (as on
+          the live site), so the primary action and its feedback stick to the
+          bottom instead. In the normal flow after <main>: nothing is covered
+          once the page is scrolled to the end. */}
+      {!isLoadingData && (
+        <div
+          data-testid="template-preview-action-bar"
+          className="sticky bottom-0 z-50 w-full bg-white/95 backdrop-blur-md border-t border-[#eae6f5] shadow-[0_-4px_16px_rgba(15,23,42,0.06)] pb-[env(safe-area-inset-bottom)]"
+        >
+          {saveSuccessMessage && (
+            <div
+              role="status"
+              className="bg-emerald-50 border-b border-emerald-200 px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs"
+            >
+              <div className="flex min-w-0 items-start gap-2 text-emerald-900 font-medium">
+                <CheckCircleIcon className="w-4 h-4 mt-px text-emerald-600 flex-shrink-0" />
+                <span className="break-words">{saveSuccessMessage}</span>
+              </div>
+              <div className="flex items-center gap-1 ml-auto">
+                <Link
+                  href={editorBackUrl}
+                  className="inline-flex items-center px-2 min-h-8 pointer-coarse:min-h-11 rounded-lg font-bold text-emerald-800 hover:text-emerald-950 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                >
+                  Return to Editor &rarr;
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setSaveSuccessMessage(null)}
+                  className="inline-flex items-center px-2 min-h-8 pointer-coarse:min-h-11 rounded-lg text-emerald-700 hover:text-emerald-900 font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          )}
+
+          {errorMessage && (
+            <div
+              role="alert"
+              className="bg-rose-50 border-b border-rose-200 px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-rose-900"
+            >
+              <div className="flex min-w-0 items-start gap-2 font-medium">
+                <AlertCircleIcon className="w-4 h-4 mt-px text-rose-600 flex-shrink-0" />
+                <span className="break-words">{errorMessage}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setErrorMessage(null)}
+                className="inline-flex items-center ml-auto px-2 min-h-8 pointer-coarse:min-h-11 rounded-lg text-rose-700 hover:text-rose-900 font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-700"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+            <p className="min-w-0 truncate text-xs text-[#64748b]">
+              <span className="hidden sm:inline">Previewing </span>
+              <span className="font-semibold text-[#0f172a]">{templateDef.meta.name}</span>
+              <span className="hidden md:inline"> with your portfolio content</span>
+            </p>
+
+            {isSelected ? (
+              <span
+                data-testid="selected-current-template-badge"
+                className="inline-flex flex-shrink-0 items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 shadow-xs min-h-[40px] pointer-coarse:min-h-11"
+              >
+                <CheckCircleIcon className="w-4 h-4 text-emerald-600" />
+                <span>Current Template</span>
+              </span>
+            ) : (
+              <button
+                type="button"
+                data-testid="preview-use-template-button"
+                disabled={isSaving || !portfolio}
+                onClick={handleUseTemplate}
+                className="inline-flex flex-shrink-0 items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm shadow-[#6e56cf]/25 hover:shadow-md hover:shadow-[#6e56cf]/35 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] motion-reduce:active:scale-100 min-h-[40px] pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf] focus-visible:ring-offset-2"
+              >
+                {isSaving ? (
+                  <>
+                    <span className="w-3 h-3 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                    <span>Applying...</span>
+                  </>
+                ) : (
+                  <span>Use This Template</span>
+                )}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

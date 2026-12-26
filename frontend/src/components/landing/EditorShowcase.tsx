@@ -48,7 +48,7 @@ export default function EditorShowcase() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs sm:text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                 <CheckIcon className="w-3 h-3" /> Auto-saved
               </span>
               <button
@@ -69,7 +69,7 @@ export default function EditorShowcase() {
                   <h3 className="text-xs font-bold uppercase tracking-wider text-[#0f172a]">
                     Portfolio Sections
                   </h3>
-                  <span className="text-[11px] text-[#6e56cf] font-medium">
+                  <span className="text-xs sm:text-[11px] text-[#6e56cf] font-medium">
                     5 of 5 Ready
                   </span>
                 </div>
@@ -101,43 +101,46 @@ export default function EditorShowcase() {
                 {/* Form Fields Simulation */}
                 <div className="space-y-3.5 bg-white p-4 rounded-xl border border-[#eae6f5] shadow-xs">
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider">
+                    <label className="block text-xs sm:text-[11px] font-semibold text-[#475569] uppercase tracking-wider">
                       Full Name
                     </label>
                     <input
                       type="text"
                       readOnly
+                      tabIndex={-1}
                       value="Alex Chen"
-                      className="mt-1 w-full px-3 py-1.5 text-xs font-medium text-[#0f172a] bg-[#faf9fd] border border-[#eae6f5] rounded-lg focus:outline-none cursor-default"
+                      className="mt-1 w-full px-3 py-1.5 text-xs font-medium text-[#0f172a] bg-[#faf9fd] border border-[#eae6f5] rounded-lg focus:outline-none cursor-default pointer-events-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider">
+                    <label className="block text-xs sm:text-[11px] font-semibold text-[#475569] uppercase tracking-wider">
                       Headline / Title
                     </label>
                     <input
                       type="text"
                       readOnly
+                      tabIndex={-1}
                       value="Full-Stack Developer"
-                      className="mt-1 w-full px-3 py-1.5 text-xs font-medium text-[#0f172a] bg-[#faf9fd] border border-[#eae6f5] rounded-lg focus:outline-none cursor-default"
+                      className="mt-1 w-full px-3 py-1.5 text-xs font-medium text-[#0f172a] bg-[#faf9fd] border border-[#eae6f5] rounded-lg focus:outline-none cursor-default pointer-events-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider">
+                    <label className="block text-xs sm:text-[11px] font-semibold text-[#475569] uppercase tracking-wider">
                       Bio Summary
                     </label>
                     <textarea
                       readOnly
+                      tabIndex={-1}
                       rows={2}
                       value="Building clean, accessible and reliable web experiences with React, TypeScript, and modern distributed architectures."
-                      className="mt-1 w-full px-3 py-1.5 text-xs text-[#334155] bg-[#faf9fd] border border-[#eae6f5] rounded-lg focus:outline-none resize-none cursor-default"
+                      className="mt-1 w-full px-3 py-1.5 text-xs text-[#334155] bg-[#faf9fd] border border-[#eae6f5] rounded-lg focus:outline-none resize-none cursor-default pointer-events-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider">
+                    <label className="block text-xs sm:text-[11px] font-semibold text-[#475569] uppercase tracking-wider">
                       Extracted Skills
                     </label>
                     <div className="flex flex-wrap gap-1.5 mt-1.5">
@@ -145,14 +148,14 @@ export default function EditorShowcase() {
                         (skill) => (
                           <span
                             key={skill}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#f3f0ff] text-[#6e56cf] border border-[#e3dcf7] text-[11px] font-medium"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#f3f0ff] text-[#6e56cf] border border-[#e3dcf7] text-xs sm:text-[11px] font-medium"
                           >
                             {skill}
                             <span className="text-[#6e56cf]/60">×</span>
                           </span>
                         )
                       )}
-                      <span className="px-2 py-0.5 rounded border border-dashed border-[#cbd5e1] text-[11px] text-[#64748b]">
+                      <span className="px-2 py-0.5 rounded border border-dashed border-[#cbd5e1] text-xs sm:text-[11px] text-[#64748b]">
                         + Add Skill
                       </span>
                     </div>
@@ -178,20 +181,20 @@ export default function EditorShowcase() {
             {/* RIGHT: Live Portfolio Preview (6-7 cols) */}
             <div className="lg:col-span-6 xl:col-span-7 bg-[#fdfcff] p-5 sm:p-8 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between pb-3 mb-5 border-b border-[#eae6f5]">
-                  <div className="flex items-center gap-2">
+                <div className="flex items-center justify-between gap-3 pb-3 mb-5 border-b border-[#eae6f5]">
+                  <div className="flex min-w-0 items-center gap-2">
                     <EyeIcon className="w-4 h-4 text-[#6e56cf]" />
                     <span className="text-xs font-bold uppercase tracking-wider text-[#0f172a]">
                       Interactive Live Preview
                     </span>
                   </div>
-                  <span className="text-xs font-mono text-[#64748b]">
+                  <span className="hidden sm:inline text-xs font-mono text-[#64748b] whitespace-nowrap">
                     Template: Modern Developer
                   </span>
                 </div>
 
                 {/* Rendered Developer Portfolio Preview Card */}
-                <div className="rounded-xl bg-white border border-[#eae6f5] p-6 shadow-sm space-y-6">
+                <div className="rounded-xl bg-white border border-[#eae6f5] p-4 sm:p-6 shadow-sm space-y-6">
                   {/* Bio Header */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3.5">
@@ -199,11 +202,11 @@ export default function EditorShowcase() {
                         AC
                       </div>
                       <div>
-                        <div className="flex items-center gap-2">
-                          <h4 className="text-lg font-bold text-[#0f172a]">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <h4 className="text-lg font-bold text-[#0f172a] whitespace-nowrap">
                             Alex Chen
                           </h4>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <span className="px-2 py-0.5 rounded-full text-xs sm:text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
                             Available for hire
                           </span>
                         </div>
@@ -228,7 +231,7 @@ export default function EditorShowcase() {
 
                   {/* Skills Grid */}
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#94a3b8]">
+                    <span className="text-xs sm:text-[10px] font-bold uppercase tracking-wider text-[#94a3b8]">
                       Core Technologies
                     </span>
                     <div className="flex flex-wrap gap-1.5 mt-2">
@@ -246,10 +249,10 @@ export default function EditorShowcase() {
                   {/* Projects Showcase */}
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#94a3b8]">
+                      <span className="text-xs sm:text-[10px] font-bold uppercase tracking-wider text-[#94a3b8]">
                         Featured Projects
                       </span>
-                      <span className="text-[11px] text-[#6e56cf] font-medium">
+                      <span className="text-xs sm:text-[11px] text-[#6e56cf] font-medium">
                         3 Projects
                       </span>
                     </div>
@@ -259,10 +262,10 @@ export default function EditorShowcase() {
                         <p className="text-xs font-bold text-[#0f172a]">
                           Portfolio Website
                         </p>
-                        <p className="text-[10px] text-[#64748b] mt-1 line-clamp-2">
+                        <p className="text-xs sm:text-[10px] text-[#64748b] mt-1 line-clamp-2">
                           High performance portfolio platform built with Next.js.
                         </p>
-                        <span className="inline-block mt-2 text-[9px] font-mono text-[#6e56cf]">
+                        <span className="inline-block mt-2 text-xs sm:text-[9px] font-mono text-[#6e56cf]">
                           Next.js • Tailwind
                         </span>
                       </div>
@@ -271,10 +274,10 @@ export default function EditorShowcase() {
                         <p className="text-xs font-bold text-[#0f172a]">
                           CareFirst
                         </p>
-                        <p className="text-[10px] text-[#64748b] mt-1 line-clamp-2">
+                        <p className="text-xs sm:text-[10px] text-[#64748b] mt-1 line-clamp-2">
                           Patient dashboard with real-time vitals sync.
                         </p>
-                        <span className="inline-block mt-2 text-[9px] font-mono text-[#6e56cf]">
+                        <span className="inline-block mt-2 text-xs sm:text-[9px] font-mono text-[#6e56cf]">
                           React • Node.js
                         </span>
                       </div>
@@ -283,10 +286,10 @@ export default function EditorShowcase() {
                         <p className="text-xs font-bold text-[#0f172a]">
                           Developer Dashboard
                         </p>
-                        <p className="text-[10px] text-[#64748b] mt-1 line-clamp-2">
+                        <p className="text-xs sm:text-[10px] text-[#64748b] mt-1 line-clamp-2">
                           Metrics & latency monitoring for services.
                         </p>
-                        <span className="inline-block mt-2 text-[9px] font-mono text-[#6e56cf]">
+                        <span className="inline-block mt-2 text-xs sm:text-[9px] font-mono text-[#6e56cf]">
                           TypeScript • Postgres
                         </span>
                       </div>

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import AuthBrandPanel from "./AuthBrandPanel";
 import { FolioCraftLogo } from "@/components/landing/icons";
+import { cx, FOCUS_RING, TOUCH_TARGET } from "@/components/ui/formControls";
 
 interface AuthLayoutProps {
   children: React.ReactNode;
@@ -11,23 +12,27 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
   return (
     <div className="min-h-screen flex flex-col bg-[#faf9fd] selection:bg-[#f3f0ff] selection:text-[#6e56cf]">
       {/* Mobile-only Top Bar */}
-      <div className="lg:hidden flex items-center justify-between px-6 py-4 border-b border-[#eae6f5] bg-white/80 backdrop-blur-md sticky top-0 z-30">
+      <div className="lg:hidden flex items-center justify-between gap-3 px-4 sm:px-6 py-2.5 border-b border-[#eae6f5] bg-white/80 backdrop-blur-md sticky top-0 z-30">
         <Link
           href="/"
-          className="flex items-center gap-2 group"
+          className={cx("flex min-w-0 items-center gap-2 group rounded-lg", TOUCH_TARGET, FOCUS_RING)}
           aria-label="FolioCraft Home"
         >
           <FolioCraftLogo className="w-7 h-7 rounded-lg shadow-xs" />
           <span className="text-lg font-bold tracking-tight text-[#0f172a]">
             Folio<span className="text-[#6e56cf]">Craft</span>
           </span>
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6e56cf] bg-[#f3f0ff] border border-[#dcd3f8] px-1.5 py-0.2 rounded-full">
+          <span className="hidden min-[380px]:inline text-[10px] font-semibold uppercase tracking-wider text-[#6e56cf] bg-[#f3f0ff] border border-[#dcd3f8] px-1.5 py-px rounded-full">
             v1.0
           </span>
         </Link>
         <Link
           href="/"
-          className="text-xs font-semibold text-[#6e56cf] hover:text-[#5d46be] transition-colors"
+          className={cx(
+            "shrink-0 inline-flex items-center px-2 -mr-2 rounded-lg text-xs font-semibold text-[#6e56cf] hover:text-[#5d46be] transition-colors",
+            TOUCH_TARGET,
+            FOCUS_RING
+          )}
         >
           Back to home
         </Link>
@@ -41,12 +46,16 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
         </div>
 
         {/* Right Form Area (Desktop lg: 7 cols, xl: 7 cols) */}
-        <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-between p-6 sm:p-10 lg:p-12 xl:p-16 overflow-y-auto">
+        <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-between px-4 py-6 sm:p-10 lg:p-12 xl:p-16 overflow-y-auto">
           {/* Top Desktop Back Link */}
           <div className="hidden lg:flex justify-end mb-4">
             <Link
               href="/"
-              className="text-xs font-semibold text-[#64748b] hover:text-[#6e56cf] transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-[#f3f0ff]"
+              className={cx(
+                "text-xs font-semibold text-[#64748b] hover:text-[#6e56cf] transition-colors flex items-center gap-1.5 px-3 rounded-lg hover:bg-[#f3f0ff]",
+                TOUCH_TARGET,
+                FOCUS_RING
+              )}
             >
               <span>← Back to home</span>
             </Link>

@@ -83,7 +83,7 @@ export default function AudienceSection() {
                     <div className="w-10 h-10 rounded-xl bg-[#f8f7fd] border border-[#eae6f5] text-[#6e56cf] flex items-center justify-center group-hover:bg-[#f3f0ff] group-hover:border-[#dcd3f8] transition-colors">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#94a3b8]">
+                    <span className="text-xs sm:text-[10px] font-semibold uppercase tracking-wider text-[#94a3b8]">
                       {item.tag}
                     </span>
                   </div>

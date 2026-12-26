@@ -1,5 +1,8 @@
 "use client";
 
+import ModalShell from "@/components/ui/ModalShell";
+import { buttonClass, inputClass, selectClass } from "@/components/ui/formControls";
+
 import React, { useState, useEffect, useMemo } from "react";
 import type {
   Confidence,
@@ -34,6 +37,9 @@ import {
   ExternalLinkIcon,
   FileTextIcon,
 } from "@/components/portfolio/PortfolioIcons";
+
+/** Shared CV review field style: 16px text on phones, 44px touch targets. */
+const CV_FIELD_CLASS = inputClass({ className: "bg-white" });
 
 export interface CvParsedPreviewProps {
   data: StructuredCvData;
@@ -938,7 +944,7 @@ export default function CvParsedPreview({
                   <button
                     type="button"
                     onClick={() => setLeftTab("pdf")}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    className={`px-3 py-1 pointer-coarse:min-h-11 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                       leftTab === "pdf"
                         ? "bg-white text-[#6e56cf] shadow-2xs"
                         : "text-[#64748b] hover:text-[#0f172a]"
@@ -949,7 +955,7 @@ export default function CvParsedPreview({
                   <button
                     type="button"
                     onClick={() => setLeftTab("raw")}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    className={`px-3 py-1 pointer-coarse:min-h-11 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                       leftTab === "raw"
                         ? "bg-white text-[#6e56cf] shadow-2xs"
                         : "text-[#64748b] hover:text-[#0f172a]"
@@ -965,7 +971,7 @@ export default function CvParsedPreview({
                   href={pdfObjectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#6e56cf] hover:underline"
+                  className="inline-flex items-center gap-1 pointer-coarse:min-h-11 text-xs sm:text-[11px] font-semibold text-[#6e56cf] hover:underline"
                 >
                   <span>Open Popout</span>
                   <ExternalLinkIcon className="w-3 h-3" />
@@ -1047,7 +1053,7 @@ export default function CvParsedPreview({
               <button
                 type="button"
                 onClick={handleOpenProfileEdit}
-                className="px-3 py-1.5 rounded-xl text-xs font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#eae4fa] border border-[#dcd3f8] transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 pointer-coarse:min-h-11 rounded-xl text-xs font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#eae4fa] border border-[#dcd3f8] transition-colors flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
               >
                 <PencilIcon className="w-3.5 h-3.5" />
                 <span>Edit Profile</span>
@@ -1179,7 +1185,7 @@ export default function CvParsedPreview({
                 <button
                   type="button"
                   onClick={handleOpenAddExperience}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 pointer-coarse:min-h-11 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
                 >
                   <PlusIcon className="w-3.5 h-3.5" />
                   <span>Add Role</span>
@@ -1215,16 +1221,18 @@ export default function CvParsedPreview({
                         <button
                           type="button"
                           onClick={() => handleOpenEditExperience(idx)}
-                          className="p-1.5 rounded-lg text-[#64748b] hover:text-[#6e56cf] hover:bg-[#f3f0ff] transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg inline-flex items-center justify-center pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-[#64748b] hover:text-[#6e56cf] hover:bg-[#f3f0ff] transition-colors cursor-pointer"
                           title="Edit this role"
+                          aria-label="Edit this role"
                         >
                           <PencilIcon className="w-3.5 h-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteExperience(idx)}
-                          className="p-1.5 rounded-lg text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg inline-flex items-center justify-center pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                           title="Delete this role"
+                          aria-label="Delete this role"
                         >
                           <Trash2Icon className="w-3.5 h-3.5" />
                         </button>
@@ -1274,7 +1282,7 @@ export default function CvParsedPreview({
                 <button
                   type="button"
                   onClick={handleOpenAddProject}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 pointer-coarse:min-h-11 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
                 >
                   <PlusIcon className="w-3.5 h-3.5" />
                   <span>Add Project</span>
@@ -1289,8 +1297,8 @@ export default function CvParsedPreview({
                     key={idx}
                     className="p-4 rounded-2xl bg-[#faf9fd] border border-[#f0ecf9] hover:border-[#e2dcfa] transition-all"
                   >
-                    <div className="flex items-start justify-between gap-3 mb-2">
-                      <div className="flex-1">
+                    <div className="flex flex-col @md:flex-row @md:items-start @md:justify-between gap-2 mb-2">
+                      <div className="min-w-0 @md:flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
                           <h4 className="text-sm font-bold text-[#0f172a]">
                             {proj.title}
@@ -1310,7 +1318,7 @@ export default function CvParsedPreview({
                               href={proj.githubUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[#0f172a] hover:text-[#6e56cf] font-medium"
+                              className="inline-flex items-center gap-1 min-h-6 pointer-coarse:min-h-11 min-w-0 text-[#0f172a] hover:text-[#6e56cf] font-medium"
                             >
                               <GithubIcon className="w-3.5 h-3.5" />
                               <span className="truncate max-w-[200px]">{proj.githubUrl}</span>
@@ -1321,7 +1329,7 @@ export default function CvParsedPreview({
                               href={proj.liveUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[#6e56cf] hover:underline font-medium"
+                              className="inline-flex items-center gap-1 min-h-6 pointer-coarse:min-h-11 min-w-0 text-[#6e56cf] hover:underline font-medium"
                             >
                               <ExternalLinkIcon className="w-3.5 h-3.5" />
                               <span className="truncate max-w-[200px]">{proj.liveUrl}</span>
@@ -1330,11 +1338,11 @@ export default function CvParsedPreview({
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1 shrink-0">
+                      <div className="flex flex-wrap items-center justify-end gap-1 shrink-0 self-end @md:self-auto">
                         <button
                           type="button"
                           onClick={() => handleMoveProjectToExtracurricular(idx)}
-                          className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#e8e2fb] transition-colors cursor-pointer mr-1"
+                          className="px-2.5 py-1 min-h-6 pointer-coarse:min-h-11 rounded-lg text-xs sm:text-[11px] font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#e8e2fb] transition-colors cursor-pointer mr-1"
                           title="Move this item to Extracurricular Activities"
                         >
                           Move to Activities
@@ -1342,16 +1350,18 @@ export default function CvParsedPreview({
                         <button
                           type="button"
                           onClick={() => handleOpenEditProject(idx)}
-                          className="p-1.5 rounded-lg text-[#64748b] hover:text-[#6e56cf] hover:bg-[#f3f0ff] transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg inline-flex items-center justify-center pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-[#64748b] hover:text-[#6e56cf] hover:bg-[#f3f0ff] transition-colors cursor-pointer"
                           title="Edit project"
+                          aria-label="Edit project"
                         >
                           <PencilIcon className="w-3.5 h-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteProject(idx)}
-                          className="p-1.5 rounded-lg text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg inline-flex items-center justify-center pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                           title="Delete project"
+                          aria-label="Delete project"
                         >
                           <Trash2Icon className="w-3.5 h-3.5" />
                         </button>
@@ -1417,7 +1427,7 @@ export default function CvParsedPreview({
               <select
                 value={activeSkillCategory}
                 onChange={(e) => setActiveSkillCategory(e.target.value)}
-                className="w-full sm:w-44 px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs font-semibold text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
+                className={selectClass({ className: "sm:w-44 bg-white font-semibold" })}
               >
                 {skillCategoryMeta.map((cat) => (
                   <option key={cat.key} value={cat.key}>
@@ -1436,14 +1446,14 @@ export default function CvParsedPreview({
                     handleAddSkillToCategory(activeSkillCategory as keyof CategorizedSkills);
                   }
                 }}
-                className="flex-1 w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
+                className="flex-1 w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-base sm:text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf] min-h-11 sm:min-h-10 pointer-coarse:min-h-11"
               />
               <button
                 type="button"
                 onClick={() =>
                   handleAddSkillToCategory(activeSkillCategory as keyof CategorizedSkills)
                 }
-                className="w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center justify-center gap-1 cursor-pointer shrink-0"
+                className="w-full sm:w-auto px-4 py-2 pointer-coarse:min-h-11 rounded-xl text-xs font-bold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center justify-center gap-1 cursor-pointer shrink-0"
               >
                 <PlusIcon className="w-3.5 h-3.5" />
                 <span>Add</span>
@@ -1476,7 +1486,7 @@ export default function CvParsedPreview({
                             <button
                               type="button"
                               onClick={() => handleRemoveSkill(key, skill.name)}
-                              className="text-[#94a3b8] hover:text-rose-600 transition-colors cursor-pointer"
+                              className="inline-flex items-center justify-center min-w-6 min-h-6 -my-1 -mr-1.5 rounded-md text-[#64748b] hover:text-rose-600 transition-colors cursor-pointer pointer-coarse:min-w-10 pointer-coarse:min-h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
                               title={`Remove ${skill.name}`}
                             >
                               <XIcon className="w-3.5 h-3.5" />
@@ -1521,7 +1531,7 @@ export default function CvParsedPreview({
                 <button
                   type="button"
                   onClick={handleOpenAddAchievement}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 pointer-coarse:min-h-11 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
                 >
                   <PlusIcon className="w-3.5 h-3.5" />
                   <span>Add Achievement</span>
@@ -1536,8 +1546,8 @@ export default function CvParsedPreview({
                     key={idx}
                     className="p-4 rounded-2xl bg-[#faf9fd] border border-[#f0ecf9] hover:border-[#e2dcfa] transition-all"
                   >
-                    <div className="flex items-start justify-between gap-2 mb-1.5">
-                      <div>
+                    <div className="flex flex-col @md:flex-row @md:items-start @md:justify-between gap-2 mb-1.5">
+                      <div className="min-w-0 @md:flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
                           <h4 className="text-sm font-bold text-[#0f172a]">
                             {ach.title}
@@ -1556,20 +1566,22 @@ export default function CvParsedPreview({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1 shrink-0">
+                      <div className="flex flex-wrap items-center justify-end gap-1 shrink-0 self-end @md:self-auto">
                         <button
                           type="button"
                           onClick={() => handleOpenEditAchievement(idx)}
-                          className="p-1.5 rounded-lg text-[#64748b] hover:text-[#6e56cf] hover:bg-[#f3f0ff] transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg inline-flex items-center justify-center pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-[#64748b] hover:text-[#6e56cf] hover:bg-[#f3f0ff] transition-colors cursor-pointer"
                           title="Edit achievement"
+                          aria-label="Edit achievement"
                         >
                           <PencilIcon className="w-3.5 h-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteAchievement(idx)}
-                          className="p-1.5 rounded-lg text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg inline-flex items-center justify-center pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                           title="Delete achievement"
+                          aria-label="Delete achievement"
                         >
                           <Trash2Icon className="w-3.5 h-3.5" />
                         </button>
@@ -1619,7 +1631,7 @@ export default function CvParsedPreview({
                 <button
                   type="button"
                   onClick={handleOpenAddLeadership}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 pointer-coarse:min-h-11 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
                 >
                   <PlusIcon className="w-3.5 h-3.5" />
                   <span>Add Leadership</span>
@@ -1634,8 +1646,8 @@ export default function CvParsedPreview({
                     key={idx}
                     className="p-4 rounded-2xl bg-[#faf9fd] border border-[#f0ecf9] hover:border-[#e2dcfa] transition-all"
                   >
-                    <div className="flex items-start justify-between gap-2 mb-1.5">
-                      <div>
+                    <div className="flex flex-col @md:flex-row @md:items-start @md:justify-between gap-2 mb-1.5">
+                      <div className="min-w-0 @md:flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
                           <h4 className="text-sm font-bold text-[#0f172a]">
                             {ldr.role}
@@ -1654,20 +1666,22 @@ export default function CvParsedPreview({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1 shrink-0">
+                      <div className="flex flex-wrap items-center justify-end gap-1 shrink-0 self-end @md:self-auto">
                         <button
                           type="button"
                           onClick={() => handleOpenEditLeadership(idx)}
-                          className="p-1.5 rounded-lg text-[#64748b] hover:text-[#6e56cf] hover:bg-[#f3f0ff] transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg inline-flex items-center justify-center pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-[#64748b] hover:text-[#6e56cf] hover:bg-[#f3f0ff] transition-colors cursor-pointer"
                           title="Edit leadership entry"
+                          aria-label="Edit leadership entry"
                         >
                           <PencilIcon className="w-3.5 h-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteLeadership(idx)}
-                          className="p-1.5 rounded-lg text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg inline-flex items-center justify-center pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                           title="Delete leadership entry"
+                          aria-label="Delete leadership entry"
                         >
                           <Trash2Icon className="w-3.5 h-3.5" />
                         </button>
@@ -1717,7 +1731,7 @@ export default function CvParsedPreview({
                 <button
                   type="button"
                   onClick={handleOpenAddExtracurricular}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 pointer-coarse:min-h-11 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
                 >
                   <PlusIcon className="w-3.5 h-3.5" />
                   <span>Add Activity</span>
@@ -1733,8 +1747,8 @@ export default function CvParsedPreview({
                     key={idx}
                     className="p-4 rounded-2xl bg-[#faf9fd] border border-[#f0ecf9] hover:border-[#e2dcfa] transition-all"
                   >
-                    <div className="flex items-start justify-between gap-2 mb-1.5">
-                      <div>
+                    <div className="flex flex-col @md:flex-row @md:items-start @md:justify-between gap-2 mb-1.5">
+                      <div className="min-w-0 @md:flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
                           <h4 className="text-sm font-bold text-[#0f172a]">
                             {act.activity}
@@ -1763,11 +1777,11 @@ export default function CvParsedPreview({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1 shrink-0">
+                      <div className="flex flex-wrap items-center justify-end gap-1 shrink-0 self-end @md:self-auto">
                         <button
                           type="button"
                           onClick={() => handleMoveExtracurricularToProject(idx)}
-                          className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#e8e2fb] transition-colors cursor-pointer mr-1"
+                          className="px-2.5 py-1 min-h-6 pointer-coarse:min-h-11 rounded-lg text-xs sm:text-[11px] font-semibold text-[#6e56cf] bg-[#f3f0ff] hover:bg-[#e8e2fb] transition-colors cursor-pointer mr-1"
                           title="Move this item to Projects"
                         >
                           Move to Projects
@@ -1775,16 +1789,18 @@ export default function CvParsedPreview({
                         <button
                           type="button"
                           onClick={() => handleOpenEditExtracurricular(idx)}
-                          className="p-1.5 rounded-lg text-[#64748b] hover:text-[#6e56cf] hover:bg-[#f3f0ff] transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg inline-flex items-center justify-center pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-[#64748b] hover:text-[#6e56cf] hover:bg-[#f3f0ff] transition-colors cursor-pointer"
                           title="Edit activity"
+                          aria-label="Edit activity"
                         >
                           <PencilIcon className="w-3.5 h-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteExtracurricular(idx)}
-                          className="p-1.5 rounded-lg text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg inline-flex items-center justify-center pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                           title="Delete activity"
+                          aria-label="Delete activity"
                         >
                           <Trash2Icon className="w-3.5 h-3.5" />
                         </button>
@@ -1834,7 +1850,7 @@ export default function CvParsedPreview({
                 <button
                   type="button"
                   onClick={handleOpenAddEducation}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 pointer-coarse:min-h-11 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] transition-colors flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6e56cf]"
                 >
                   <PlusIcon className="w-3.5 h-3.5" />
                   <span>Add Education</span>
@@ -1849,8 +1865,8 @@ export default function CvParsedPreview({
                     key={idx}
                     className="p-4 rounded-2xl bg-[#faf9fd] border border-[#f0ecf9] hover:border-[#e2dcfa] transition-all"
                   >
-                    <div className="flex items-start justify-between gap-2 mb-1.5">
-                      <div>
+                    <div className="flex flex-col @md:flex-row @md:items-start @md:justify-between gap-2 mb-1.5">
+                      <div className="min-w-0 @md:flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
                           <h4 className="text-sm font-bold text-[#0f172a]">
                             {edu.degree || edu.field || "Degree"}
@@ -1875,20 +1891,22 @@ export default function CvParsedPreview({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1 shrink-0">
+                      <div className="flex flex-wrap items-center justify-end gap-1 shrink-0 self-end @md:self-auto">
                         <button
                           type="button"
                           onClick={() => handleOpenEditEducation(idx)}
-                          className="p-1.5 rounded-lg text-[#64748b] hover:text-[#6e56cf] hover:bg-[#f3f0ff] transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg inline-flex items-center justify-center pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-[#64748b] hover:text-[#6e56cf] hover:bg-[#f3f0ff] transition-colors cursor-pointer"
                           title="Edit education"
+                          aria-label="Edit education"
                         >
                           <PencilIcon className="w-3.5 h-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteEducation(idx)}
-                          className="p-1.5 rounded-lg text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg inline-flex items-center justify-center pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                           title="Delete education"
+                          aria-label="Delete education"
                         >
                           <Trash2Icon className="w-3.5 h-3.5" />
                         </button>
@@ -1918,276 +1936,163 @@ export default function CvParsedPreview({
 
       {/* A. Profile Edit Modal */}
       {editingProfile && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-3xl border border-[#eae6f5] shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="p-5 border-b border-[#eae6f5] flex items-center justify-between bg-[#faf9fd]">
-              <h3 className="text-base font-bold text-[#0f172a]">
-                Edit Profile Information
-              </h3>
+        <ModalShell
+          isOpen
+          onClose={() => setEditingProfile(false)}
+          title={<>Edit Profile Information</>}
+          size="md"
+          bodyClassName="space-y-3.5 text-xs"
+          footerClassName="bg-[#faf9fd]"
+          footer={
+            <>
               <button
                 type="button"
                 onClick={() => setEditingProfile(false)}
-                className="p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1edf9]"
-              >
-                <XIcon className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 overflow-y-auto space-y-3.5 text-xs">
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  value={profileForm.fullName || ""}
-                  onChange={(e) =>
-                    setProfileForm({ ...profileForm, fullName: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    value={profileForm.email || ""}
-                    onChange={(e) =>
-                      setProfileForm({ ...profileForm, email: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    Phone
-                  </label>
-                  <input
-                    type="text"
-                    value={profileForm.phone || ""}
-                    onChange={(e) =>
-                      setProfileForm({ ...profileForm, phone: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Location
-                </label>
-                <input
-                  type="text"
-                  value={profileForm.location || ""}
-                  onChange={(e) =>
-                    setProfileForm({ ...profileForm, location: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Website / Portfolio
-                </label>
-                <input
-                  type="text"
-                  value={profileForm.website || ""}
-                  onChange={(e) =>
-                    setProfileForm({ ...profileForm, website: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    LinkedIn
-                  </label>
-                  <input
-                    type="text"
-                    value={profileForm.linkedin || ""}
-                    onChange={(e) =>
-                      setProfileForm({ ...profileForm, linkedin: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    GitHub
-                  </label>
-                  <input
-                    type="text"
-                    value={profileForm.github || ""}
-                    onChange={(e) =>
-                      setProfileForm({ ...profileForm, github: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Professional Summary
-                </label>
-                <textarea
-                  rows={4}
-                  value={profileForm.summary || ""}
-                  onChange={(e) =>
-                    setProfileForm({ ...profileForm, summary: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-            </div>
-
-            <div className="p-4 border-t border-[#eae6f5] bg-[#faf9fd] flex items-center justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setEditingProfile(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-[#64748b] hover:text-[#0f172a] hover:bg-white"
+                className={buttonClass({ variant: "ghost", size: "md", className: "w-full sm:w-auto" })}
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleSaveProfile}
-                className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm shadow-[#6e56cf]/25"
+                className={buttonClass({ variant: "primary", size: "md", className: "w-full sm:w-auto" })}
               >
                 Save Profile
               </button>
-            </div>
+            </>
+          }
+        >
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Full Name
+            </span>
+            <input
+              type="text"
+              value={profileForm.fullName || ""}
+              onChange={(e) =>
+                setProfileForm({ ...profileForm, fullName: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                Email
+              </span>
+              <input
+                type="email"
+                value={profileForm.email || ""}
+                onChange={(e) =>
+                  setProfileForm({ ...profileForm, email: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                Phone
+              </span>
+              <input
+                type="text"
+                value={profileForm.phone || ""}
+                onChange={(e) =>
+                  setProfileForm({ ...profileForm, phone: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
           </div>
-        </div>
+
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Location
+            </span>
+            <input
+              type="text"
+              value={profileForm.location || ""}
+              onChange={(e) =>
+                setProfileForm({ ...profileForm, location: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Website / Portfolio
+            </span>
+            <input
+              type="text"
+              value={profileForm.website || ""}
+              onChange={(e) =>
+                setProfileForm({ ...profileForm, website: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                LinkedIn
+              </span>
+              <input
+                type="text"
+                value={profileForm.linkedin || ""}
+                onChange={(e) =>
+                  setProfileForm({ ...profileForm, linkedin: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                GitHub
+              </span>
+              <input
+                type="text"
+                value={profileForm.github || ""}
+                onChange={(e) =>
+                  setProfileForm({ ...profileForm, github: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
+          </div>
+
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Professional Summary
+            </span>
+            <textarea
+              rows={4}
+              value={profileForm.summary || ""}
+              onChange={(e) =>
+                setProfileForm({ ...profileForm, summary: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+        </ModalShell>
       )}
 
       {/* B. Experience Edit / Add Modal */}
       {experienceModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-3xl border border-[#eae6f5] shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="p-5 border-b border-[#eae6f5] flex items-center justify-between bg-[#faf9fd]">
-              <h3 className="text-base font-bold text-[#0f172a]">
-                {editingExperienceIndex !== null ? "Edit Work Experience" : "Add Work Experience"}
-              </h3>
+        <ModalShell
+          isOpen
+          onClose={() => setExperienceModalOpen(false)}
+          title={<>{editingExperienceIndex !== null ? "Edit Work Experience" : "Add Work Experience"}</>}
+          size="md"
+          bodyClassName="space-y-3.5 text-xs"
+          footerClassName="bg-[#faf9fd]"
+          footer={
+            <>
               <button
                 type="button"
                 onClick={() => setExperienceModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1edf9]"
-              >
-                <XIcon className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 overflow-y-auto space-y-3.5 text-xs">
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Job Title / Position *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Senior Software Engineer"
-                  value={experienceForm.position}
-                  onChange={(e) =>
-                    setExperienceForm({ ...experienceForm, position: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Company / Organization *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Acme Corporation"
-                  value={experienceForm.company}
-                  onChange={(e) =>
-                    setExperienceForm({ ...experienceForm, company: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    Start Date
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="YYYY-MM-DD or Month YYYY"
-                    value={experienceForm.startDate || ""}
-                    onChange={(e) =>
-                      setExperienceForm({ ...experienceForm, startDate: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    End Date
-                  </label>
-                  <input
-                    type="text"
-                    disabled={experienceForm.isCurrent}
-                    placeholder={experienceForm.isCurrent ? "Present" : "YYYY-MM-DD"}
-                    value={experienceForm.endDate || ""}
-                    onChange={(e) =>
-                      setExperienceForm({ ...experienceForm, endDate: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf] disabled:bg-slate-100 disabled:text-slate-400"
-                  />
-                </div>
-              </div>
-
-              <label className="flex items-center gap-2 cursor-pointer font-semibold text-xs text-[#0f172a]">
-                <input
-                  type="checkbox"
-                  checked={experienceForm.isCurrent}
-                  onChange={(e) =>
-                    setExperienceForm({
-                      ...experienceForm,
-                      isCurrent: e.target.checked,
-                      endDate: e.target.checked ? "" : experienceForm.endDate,
-                    })
-                  }
-                  className="w-4 h-4 rounded text-[#6e56cf] focus:ring-[#6e56cf]"
-                />
-                <span>Currently working in this role</span>
-              </label>
-
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Role Description &amp; Responsibilities
-                </label>
-                <textarea
-                  rows={4}
-                  placeholder="Key accomplishments and duties..."
-                  value={experienceForm.description || ""}
-                  onChange={(e) =>
-                    setExperienceForm({ ...experienceForm, description: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-            </div>
-
-            <div className="p-4 border-t border-[#eae6f5] bg-[#faf9fd] flex items-center justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setExperienceModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-[#64748b] hover:text-[#0f172a] hover:bg-white"
+                className={buttonClass({ variant: "ghost", size: "md", className: "w-full sm:w-auto" })}
               >
                 Cancel
               </button>
@@ -2195,116 +2100,125 @@ export default function CvParsedPreview({
                 type="button"
                 onClick={handleSaveExperience}
                 disabled={!experienceForm.company.trim() || !experienceForm.position.trim()}
-                className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm shadow-[#6e56cf]/25 disabled:opacity-50"
+                className={buttonClass({ variant: "primary", size: "md", className: "w-full sm:w-auto" })}
               >
                 Save Role
               </button>
-            </div>
+            </>
+          }
+        >
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Job Title / Position *
+            </span>
+            <input
+              type="text"
+              required
+              placeholder="e.g. Senior Software Engineer"
+              value={experienceForm.position}
+              onChange={(e) =>
+                setExperienceForm({ ...experienceForm, position: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Company / Organization *
+            </span>
+            <input
+              type="text"
+              required
+              placeholder="e.g. Acme Corporation"
+              value={experienceForm.company}
+              onChange={(e) =>
+                setExperienceForm({ ...experienceForm, company: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                Start Date
+              </span>
+              <input
+                type="text"
+                placeholder="YYYY-MM-DD or Month YYYY"
+                value={experienceForm.startDate || ""}
+                onChange={(e) =>
+                  setExperienceForm({ ...experienceForm, startDate: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                End Date
+              </span>
+              <input
+                type="text"
+                disabled={experienceForm.isCurrent}
+                placeholder={experienceForm.isCurrent ? "Present" : "YYYY-MM-DD"}
+                value={experienceForm.endDate || ""}
+                onChange={(e) =>
+                  setExperienceForm({ ...experienceForm, endDate: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
           </div>
-        </div>
+
+          <label className="flex items-center gap-2 cursor-pointer font-semibold text-xs text-[#0f172a]">
+            <input
+              type="checkbox"
+              checked={experienceForm.isCurrent}
+              onChange={(e) =>
+                setExperienceForm({
+                  ...experienceForm,
+                  isCurrent: e.target.checked,
+                  endDate: e.target.checked ? "" : experienceForm.endDate,
+                })
+              }
+              className="w-4 h-4 rounded text-[#6e56cf] focus:ring-[#6e56cf]"
+            />
+            <span>Currently working in this role</span>
+          </label>
+
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Role Description &amp; Responsibilities
+            </span>
+            <textarea
+              rows={4}
+              placeholder="Key accomplishments and duties..."
+              value={experienceForm.description || ""}
+              onChange={(e) =>
+                setExperienceForm({ ...experienceForm, description: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+        </ModalShell>
       )}
 
       {/* C. Project Edit / Add Modal */}
       {projectModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-3xl border border-[#eae6f5] shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="p-5 border-b border-[#eae6f5] flex items-center justify-between bg-[#faf9fd]">
-              <h3 className="text-base font-bold text-[#0f172a]">
-                {editingProjectIndex !== null ? "Edit Project" : "Add Project"}
-              </h3>
+        <ModalShell
+          isOpen
+          onClose={() => setProjectModalOpen(false)}
+          title={<>{editingProjectIndex !== null ? "Edit Project" : "Add Project"}</>}
+          size="md"
+          bodyClassName="space-y-3.5 text-xs"
+          footerClassName="bg-[#faf9fd]"
+          footer={
+            <>
               <button
                 type="button"
                 onClick={() => setProjectModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1edf9]"
-              >
-                <XIcon className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 overflow-y-auto space-y-3.5 text-xs">
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Project Title *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. FolioCraft"
-                  value={projectForm.title}
-                  onChange={(e) =>
-                    setProjectForm({ ...projectForm, title: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Technologies (comma-separated)
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. React, Next.js, Node.js, PostgreSQL"
-                  value={projectForm.technologiesStr}
-                  onChange={(e) =>
-                    setProjectForm({ ...projectForm, technologiesStr: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    GitHub URL
-                  </label>
-                  <input
-                    type="url"
-                    placeholder="https://github.com/..."
-                    value={projectForm.githubUrl}
-                    onChange={(e) =>
-                      setProjectForm({ ...projectForm, githubUrl: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    Live Demo URL
-                  </label>
-                  <input
-                    type="url"
-                    placeholder="https://example.com"
-                    value={projectForm.liveUrl}
-                    onChange={(e) =>
-                      setProjectForm({ ...projectForm, liveUrl: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Project Description
-                </label>
-                <textarea
-                  rows={4}
-                  placeholder="Key features, problems solved, architectural decisions..."
-                  value={projectForm.description}
-                  onChange={(e) =>
-                    setProjectForm({ ...projectForm, description: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-            </div>
-
-            <div className="p-4 border-t border-[#eae6f5] bg-[#faf9fd] flex items-center justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setProjectModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-[#64748b] hover:text-[#0f172a] hover:bg-white"
+                className={buttonClass({ variant: "ghost", size: "md", className: "w-full sm:w-auto" })}
               >
                 Cancel
               </button>
@@ -2312,132 +2226,107 @@ export default function CvParsedPreview({
                 type="button"
                 onClick={handleSaveProject}
                 disabled={!projectForm.title.trim()}
-                className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm shadow-[#6e56cf]/25 disabled:opacity-50"
+                className={buttonClass({ variant: "primary", size: "md", className: "w-full sm:w-auto" })}
               >
                 Save Project
               </button>
-            </div>
+            </>
+          }
+        >
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Project Title *
+            </span>
+            <input
+              type="text"
+              required
+              placeholder="e.g. FolioCraft"
+              value={projectForm.title}
+              onChange={(e) =>
+                setProjectForm({ ...projectForm, title: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Technologies (comma-separated)
+            </span>
+            <input
+              type="text"
+              placeholder="e.g. React, Next.js, Node.js, PostgreSQL"
+              value={projectForm.technologiesStr}
+              onChange={(e) =>
+                setProjectForm({ ...projectForm, technologiesStr: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                GitHub URL
+              </span>
+              <input
+                type="url"
+                placeholder="https://github.com/..."
+                value={projectForm.githubUrl}
+                onChange={(e) =>
+                  setProjectForm({ ...projectForm, githubUrl: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                Live Demo URL
+              </span>
+              <input
+                type="url"
+                placeholder="https://example.com"
+                value={projectForm.liveUrl}
+                onChange={(e) =>
+                  setProjectForm({ ...projectForm, liveUrl: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
           </div>
-        </div>
+
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Project Description
+            </span>
+            <textarea
+              rows={4}
+              placeholder="Key features, problems solved, architectural decisions..."
+              value={projectForm.description}
+              onChange={(e) =>
+                setProjectForm({ ...projectForm, description: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+        </ModalShell>
       )}
 
       {/* D. Education Edit / Add Modal */}
       {educationModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-3xl border border-[#eae6f5] shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="p-5 border-b border-[#eae6f5] flex items-center justify-between bg-[#faf9fd]">
-              <h3 className="text-base font-bold text-[#0f172a]">
-                {editingEducationIndex !== null ? "Edit Education" : "Add Education"}
-              </h3>
+        <ModalShell
+          isOpen
+          onClose={() => setEducationModalOpen(false)}
+          title={<>{editingEducationIndex !== null ? "Edit Education" : "Add Education"}</>}
+          size="md"
+          bodyClassName="space-y-3.5 text-xs"
+          footerClassName="bg-[#faf9fd]"
+          footer={
+            <>
               <button
                 type="button"
                 onClick={() => setEducationModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1edf9]"
-              >
-                <XIcon className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 overflow-y-auto space-y-3.5 text-xs">
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Institution / University *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Stanford University"
-                  value={educationForm.institution}
-                  onChange={(e) =>
-                    setEducationForm({ ...educationForm, institution: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    Degree
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. B.Sc. in Computer Science"
-                    value={educationForm.degree || ""}
-                    onChange={(e) =>
-                      setEducationForm({ ...educationForm, degree: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    Field of Study
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Software Engineering"
-                    value={educationForm.field || ""}
-                    onChange={(e) =>
-                      setEducationForm({ ...educationForm, field: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    Start Date / Year
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 2020"
-                    value={educationForm.startDate || ""}
-                    onChange={(e) =>
-                      setEducationForm({ ...educationForm, startDate: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    End Date / Graduation
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 2024"
-                    value={educationForm.endDate || ""}
-                    onChange={(e) =>
-                      setEducationForm({ ...educationForm, endDate: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Description / Honors
-                </label>
-                <textarea
-                  rows={3}
-                  placeholder="Academic achievements, GPA, thesis topics..."
-                  value={educationForm.description || ""}
-                  onChange={(e) =>
-                    setEducationForm({ ...educationForm, description: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-            </div>
-
-            <div className="p-4 border-t border-[#eae6f5] bg-[#faf9fd] flex items-center justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setEducationModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-[#64748b] hover:text-[#0f172a] hover:bg-white"
+                className={buttonClass({ variant: "ghost", size: "md", className: "w-full sm:w-auto" })}
               >
                 Cancel
               </button>
@@ -2445,101 +2334,123 @@ export default function CvParsedPreview({
                 type="button"
                 onClick={handleSaveEducation}
                 disabled={!educationForm.institution.trim()}
-                className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm shadow-[#6e56cf]/25 disabled:opacity-50"
+                className={buttonClass({ variant: "primary", size: "md", className: "w-full sm:w-auto" })}
               >
                 Save Education
               </button>
-            </div>
+            </>
+          }
+        >
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Institution / University *
+            </span>
+            <input
+              type="text"
+              required
+              placeholder="e.g. Stanford University"
+              value={educationForm.institution}
+              onChange={(e) =>
+                setEducationForm({ ...educationForm, institution: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                Degree
+              </span>
+              <input
+                type="text"
+                placeholder="e.g. B.Sc. in Computer Science"
+                value={educationForm.degree || ""}
+                onChange={(e) =>
+                  setEducationForm({ ...educationForm, degree: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                Field of Study
+              </span>
+              <input
+                type="text"
+                placeholder="e.g. Software Engineering"
+                value={educationForm.field || ""}
+                onChange={(e) =>
+                  setEducationForm({ ...educationForm, field: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
           </div>
-        </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                Start Date / Year
+              </span>
+              <input
+                type="text"
+                placeholder="e.g. 2020"
+                value={educationForm.startDate || ""}
+                onChange={(e) =>
+                  setEducationForm({ ...educationForm, startDate: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                End Date / Graduation
+              </span>
+              <input
+                type="text"
+                placeholder="e.g. 2024"
+                value={educationForm.endDate || ""}
+                onChange={(e) =>
+                  setEducationForm({ ...educationForm, endDate: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
+          </div>
+
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Description / Honors
+            </span>
+            <textarea
+              rows={3}
+              placeholder="Academic achievements, GPA, thesis topics..."
+              value={educationForm.description || ""}
+              onChange={(e) =>
+                setEducationForm({ ...educationForm, description: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+        </ModalShell>
       )}
 
       {/* E. Achievement Edit / Add Modal */}
       {achievementModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-3xl border border-[#eae6f5] shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="p-5 border-b border-[#eae6f5] flex items-center justify-between bg-[#faf9fd]">
-              <h3 className="text-base font-bold text-[#0f172a]">
-                {editingAchievementIndex !== null ? "Edit Achievement" : "Add Achievement"}
-              </h3>
+        <ModalShell
+          isOpen
+          onClose={() => setAchievementModalOpen(false)}
+          title={<>{editingAchievementIndex !== null ? "Edit Achievement" : "Add Achievement"}</>}
+          size="md"
+          bodyClassName="space-y-3.5 text-xs"
+          footerClassName="bg-[#faf9fd]"
+          footer={
+            <>
               <button
                 type="button"
                 onClick={() => setAchievementModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1edf9]"
-              >
-                <XIcon className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 overflow-y-auto space-y-3.5 text-xs">
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Achievement Title *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. 1st Place - HackX 2024"
-                  value={achievementForm.title}
-                  onChange={(e) =>
-                    setAchievementForm({ ...achievementForm, title: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    Issuer / Organization
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. IEEE Student Branch"
-                    value={achievementForm.issuer || ""}
-                    onChange={(e) =>
-                      setAchievementForm({ ...achievementForm, issuer: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    Date / Year
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. October 2024"
-                    value={achievementForm.date || ""}
-                    onChange={(e) =>
-                      setAchievementForm({ ...achievementForm, date: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Description
-                </label>
-                <textarea
-                  rows={3}
-                  placeholder="Details of the achievement, ranking, or project..."
-                  value={achievementForm.description || ""}
-                  onChange={(e) =>
-                    setAchievementForm({ ...achievementForm, description: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-            </div>
-
-            <div className="p-4 border-t border-[#eae6f5] bg-[#faf9fd] flex items-center justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setAchievementModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-[#64748b] hover:text-[#0f172a] hover:bg-white"
+                className={buttonClass({ variant: "ghost", size: "md", className: "w-full sm:w-auto" })}
               >
                 Cancel
               </button>
@@ -2547,116 +2458,92 @@ export default function CvParsedPreview({
                 type="button"
                 onClick={handleSaveAchievement}
                 disabled={!achievementForm.title.trim()}
-                className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm shadow-[#6e56cf]/25 disabled:opacity-50"
+                className={buttonClass({ variant: "primary", size: "md", className: "w-full sm:w-auto" })}
               >
                 Save Achievement
               </button>
-            </div>
+            </>
+          }
+        >
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Achievement Title *
+            </span>
+            <input
+              type="text"
+              required
+              placeholder="e.g. 1st Place - HackX 2024"
+              value={achievementForm.title}
+              onChange={(e) =>
+                setAchievementForm({ ...achievementForm, title: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                Issuer / Organization
+              </span>
+              <input
+                type="text"
+                placeholder="e.g. IEEE Student Branch"
+                value={achievementForm.issuer || ""}
+                onChange={(e) =>
+                  setAchievementForm({ ...achievementForm, issuer: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                Date / Year
+              </span>
+              <input
+                type="text"
+                placeholder="e.g. October 2024"
+                value={achievementForm.date || ""}
+                onChange={(e) =>
+                  setAchievementForm({ ...achievementForm, date: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
           </div>
-        </div>
+
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Description
+            </span>
+            <textarea
+              rows={3}
+              placeholder="Details of the achievement, ranking, or project..."
+              value={achievementForm.description || ""}
+              onChange={(e) =>
+                setAchievementForm({ ...achievementForm, description: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+        </ModalShell>
       )}
 
       {/* F. Leadership Edit / Add Modal */}
       {leadershipModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-3xl border border-[#eae6f5] shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="p-5 border-b border-[#eae6f5] flex items-center justify-between bg-[#faf9fd]">
-              <h3 className="text-base font-bold text-[#0f172a]">
-                {editingLeadershipIndex !== null ? "Edit Leadership Entry" : "Add Leadership Entry"}
-              </h3>
+        <ModalShell
+          isOpen
+          onClose={() => setLeadershipModalOpen(false)}
+          title={<>{editingLeadershipIndex !== null ? "Edit Leadership Entry" : "Add Leadership Entry"}</>}
+          size="md"
+          bodyClassName="space-y-3.5 text-xs"
+          footerClassName="bg-[#faf9fd]"
+          footer={
+            <>
               <button
                 type="button"
                 onClick={() => setLeadershipModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1edf9]"
-              >
-                <XIcon className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 overflow-y-auto space-y-3.5 text-xs">
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Leadership Role *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Vice President, Peer Mentor"
-                  value={leadershipForm.role}
-                  onChange={(e) =>
-                    setLeadershipForm({ ...leadershipForm, role: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Organization / Society
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Computing Society"
-                  value={leadershipForm.organization || ""}
-                  onChange={(e) =>
-                    setLeadershipForm({ ...leadershipForm, organization: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    Start Date
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 2023"
-                    value={leadershipForm.startDate || ""}
-                    onChange={(e) =>
-                      setLeadershipForm({ ...leadershipForm, startDate: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    End Date
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 2024 or Present"
-                    value={leadershipForm.endDate || ""}
-                    onChange={(e) =>
-                      setLeadershipForm({ ...leadershipForm, endDate: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Description
-                </label>
-                <textarea
-                  rows={3}
-                  placeholder="Activities organized, teams directed, workshops conducted..."
-                  value={leadershipForm.description || ""}
-                  onChange={(e) =>
-                    setLeadershipForm({ ...leadershipForm, description: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-            </div>
-
-            <div className="p-4 border-t border-[#eae6f5] bg-[#faf9fd] flex items-center justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setLeadershipModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-[#64748b] hover:text-[#0f172a] hover:bg-white"
+                className={buttonClass({ variant: "ghost", size: "md", className: "w-full sm:w-auto" })}
               >
                 Cancel
               </button>
@@ -2664,152 +2551,107 @@ export default function CvParsedPreview({
                 type="button"
                 onClick={handleSaveLeadership}
                 disabled={!leadershipForm.role.trim()}
-                className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm shadow-[#6e56cf]/25 disabled:opacity-50"
+                className={buttonClass({ variant: "primary", size: "md", className: "w-full sm:w-auto" })}
               >
                 Save Entry
               </button>
-            </div>
+            </>
+          }
+        >
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Leadership Role *
+            </span>
+            <input
+              type="text"
+              required
+              placeholder="e.g. Vice President, Peer Mentor"
+              value={leadershipForm.role}
+              onChange={(e) =>
+                setLeadershipForm({ ...leadershipForm, role: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Organization / Society
+            </span>
+            <input
+              type="text"
+              placeholder="e.g. Computing Society"
+              value={leadershipForm.organization || ""}
+              onChange={(e) =>
+                setLeadershipForm({ ...leadershipForm, organization: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                Start Date
+              </span>
+              <input
+                type="text"
+                placeholder="e.g. 2023"
+                value={leadershipForm.startDate || ""}
+                onChange={(e) =>
+                  setLeadershipForm({ ...leadershipForm, startDate: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                End Date
+              </span>
+              <input
+                type="text"
+                placeholder="e.g. 2024 or Present"
+                value={leadershipForm.endDate || ""}
+                onChange={(e) =>
+                  setLeadershipForm({ ...leadershipForm, endDate: e.target.value })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
           </div>
-        </div>
+
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Description
+            </span>
+            <textarea
+              rows={3}
+              placeholder="Activities organized, teams directed, workshops conducted..."
+              value={leadershipForm.description || ""}
+              onChange={(e) =>
+                setLeadershipForm({ ...leadershipForm, description: e.target.value })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+        </ModalShell>
       )}
 
       {/* G. Extracurricular Edit / Add Modal */}
       {extracurricularModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-3xl border border-[#eae6f5] shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="p-5 border-b border-[#eae6f5] flex items-center justify-between bg-[#faf9fd]">
-              <h3 className="text-base font-bold text-[#0f172a]">
-                {editingExtracurricularIndex !== null
-                  ? "Edit Extracurricular Activity"
-                  : "Add Extracurricular Activity"}
-              </h3>
+        <ModalShell
+          isOpen
+          onClose={() => setExtracurricularModalOpen(false)}
+          title={<>{editingExtracurricularIndex !== null ? "Edit Extracurricular Activity" : "Add Extracurricular Activity"}</>}
+          size="md"
+          bodyClassName="space-y-3.5 text-xs"
+          footerClassName="bg-[#faf9fd]"
+          footer={
+            <>
               <button
                 type="button"
                 onClick={() => setExtracurricularModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1edf9]"
-              >
-                <XIcon className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 overflow-y-auto space-y-3.5 text-xs">
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Activity Name *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. University Cricket Team, IEEE Student Branch"
-                  value={extracurricularForm.activity}
-                  onChange={(e) =>
-                    setExtracurricularForm({
-                      ...extracurricularForm,
-                      activity: e.target.value,
-                    })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    Role / Position
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Vice Captain, Active Member"
-                    value={extracurricularForm.role || ""}
-                    onChange={(e) =>
-                      setExtracurricularForm({
-                        ...extracurricularForm,
-                        role: e.target.value,
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    Organization / Club
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. University Sports Council"
-                    value={extracurricularForm.organization || ""}
-                    onChange={(e) =>
-                      setExtracurricularForm({
-                        ...extracurricularForm,
-                        organization: e.target.value,
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    Start Date
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 2022"
-                    value={extracurricularForm.startDate || ""}
-                    onChange={(e) =>
-                      setExtracurricularForm({
-                        ...extracurricularForm,
-                        startDate: e.target.value,
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-[#0f172a] block mb-1">
-                    End Date
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 2024 or Present"
-                    value={extracurricularForm.endDate || ""}
-                    onChange={(e) =>
-                      setExtracurricularForm({
-                        ...extracurricularForm,
-                        endDate: e.target.value,
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="font-bold text-[#0f172a] block mb-1">
-                  Description
-                </label>
-                <textarea
-                  rows={3}
-                  placeholder="Details of the activity, event organizing, competitions..."
-                  value={extracurricularForm.description || ""}
-                  onChange={(e) =>
-                    setExtracurricularForm({
-                      ...extracurricularForm,
-                      description: e.target.value,
-                    })
-                  }
-                  className="w-full px-3 py-2 rounded-xl border border-[#eae6f5] bg-white text-xs text-[#0f172a] focus:outline-none focus:border-[#6e56cf]"
-                />
-              </div>
-            </div>
-
-            <div className="p-4 border-t border-[#eae6f5] bg-[#faf9fd] flex items-center justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setExtracurricularModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-[#64748b] hover:text-[#0f172a] hover:bg-white"
+                className={buttonClass({ variant: "ghost", size: "md", className: "w-full sm:w-auto" })}
               >
                 Cancel
               </button>
@@ -2817,13 +2659,124 @@ export default function CvParsedPreview({
                 type="button"
                 onClick={handleSaveExtracurricular}
                 disabled={!extracurricularForm.activity.trim()}
-                className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#6e56cf] hover:bg-[#5d46be] shadow-sm shadow-[#6e56cf]/25 disabled:opacity-50"
+                className={buttonClass({ variant: "primary", size: "md", className: "w-full sm:w-auto" })}
               >
                 Save Activity
               </button>
-            </div>
+            </>
+          }
+        >
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Activity Name *
+            </span>
+            <input
+              type="text"
+              required
+              placeholder="e.g. University Cricket Team, IEEE Student Branch"
+              value={extracurricularForm.activity}
+              onChange={(e) =>
+                setExtracurricularForm({
+                  ...extracurricularForm,
+                  activity: e.target.value,
+                })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                Role / Position
+              </span>
+              <input
+                type="text"
+                placeholder="e.g. Vice Captain, Active Member"
+                value={extracurricularForm.role || ""}
+                onChange={(e) =>
+                  setExtracurricularForm({
+                    ...extracurricularForm,
+                    role: e.target.value,
+                  })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                Organization / Club
+              </span>
+              <input
+                type="text"
+                placeholder="e.g. University Sports Council"
+                value={extracurricularForm.organization || ""}
+                onChange={(e) =>
+                  setExtracurricularForm({
+                    ...extracurricularForm,
+                    organization: e.target.value,
+                  })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
           </div>
-        </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                Start Date
+              </span>
+              <input
+                type="text"
+                placeholder="e.g. 2022"
+                value={extracurricularForm.startDate || ""}
+                onChange={(e) =>
+                  setExtracurricularForm({
+                    ...extracurricularForm,
+                    startDate: e.target.value,
+                  })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
+            <label className="block">
+              <span className="font-bold text-[#0f172a] block mb-1">
+                End Date
+              </span>
+              <input
+                type="text"
+                placeholder="e.g. 2024 or Present"
+                value={extracurricularForm.endDate || ""}
+                onChange={(e) =>
+                  setExtracurricularForm({
+                    ...extracurricularForm,
+                    endDate: e.target.value,
+                  })
+                }
+                className={CV_FIELD_CLASS}
+              />
+            </label>
+          </div>
+
+          <label className="block">
+            <span className="font-bold text-[#0f172a] block mb-1">
+              Description
+            </span>
+            <textarea
+              rows={3}
+              placeholder="Details of the activity, event organizing, competitions..."
+              value={extracurricularForm.description || ""}
+              onChange={(e) =>
+                setExtracurricularForm({
+                  ...extracurricularForm,
+                  description: e.target.value,
+                })
+              }
+              className={CV_FIELD_CLASS}
+            />
+          </label>
+        </ModalShell>
       )}
     </div>
   );

@@ -46,12 +46,12 @@ function CvSection({
       id={id}
       aria-labelledby={`${id}-heading`}
       data-testid={testId}
-      className="grid grid-cols-1 sm:grid-cols-[10rem_minmax(0,1fr)] md:grid-cols-[12rem_minmax(0,1fr)] gap-2 sm:gap-8 py-8 border-t border-[#e6e1d8] scroll-mt-20"
+      className="grid grid-cols-1 tpl-sm:grid-cols-[10rem_minmax(0,1fr)] tpl-md:grid-cols-[12rem_minmax(0,1fr)] gap-2 tpl-sm:gap-8 py-8 border-t border-[#e6e1d8] scroll-mt-20"
       {...motion.section()}
     >
       <h2
         id={`${id}-heading`}
-        className="text-sm font-semibold uppercase tracking-[0.14em] text-[#7a1f2b] sm:pt-0.5"
+        className="text-sm font-semibold uppercase tracking-[0.14em] text-[#7a1f2b] tpl-sm:pt-0.5"
       >
         {label}
       </h2>
@@ -106,12 +106,12 @@ export function TemplateAcademic({
   return (
     <div
       data-testid="template-academic"
-      className={`template-academic min-h-screen bg-[#fdfcf9] text-[#2a2522] font-text-serif selection:bg-[#7a1f2b]/15 overflow-x-clip ${className}`}
+      className={`template-academic @container/template min-h-screen bg-[#fdfcf9] text-[#2a2522] font-text-serif selection:bg-[#7a1f2b]/15 overflow-x-clip ${className}`}
     >
       {siteNav ??
         (anchors.length > 0 && (
           <nav aria-label="Academic Portfolio Navigation" className="border-b border-[#e6e1d8]">
-            <ul className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm">
+            <ul className="max-w-4xl mx-auto px-4 tpl-sm:px-6 py-3 flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm">
               {anchors.map((anchor) => (
                 <li key={anchor.href}>
                   <a href={anchor.href} className={`text-[#5c534d] hover:text-[#7a1f2b] rounded-sm ${FOCUS}`}>
@@ -123,19 +123,19 @@ export function TemplateAcademic({
           </nav>
         ))}
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div className="max-w-4xl mx-auto px-4 tpl-sm:px-6 py-12 tpl-sm:py-16">
         {/* CV header */}
         <header className="text-center pb-8">
           {data.profileImageUrl && (
             <img
               src={data.profileImageUrl}
               alt={`${name}'s profile photo`}
-              className="mx-auto mb-6 w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border border-[#e6e1d8]"
+              className="mx-auto mb-6 w-24 h-24 tpl-sm:w-28 tpl-sm:h-28 rounded-full object-cover border border-[#e6e1d8]"
               {...heroItemProps(0)}
             />
           )}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#1d1917] break-words" {...heroItemProps(1)}>{name}</h1>
-          {data.title && <p className="mt-2 text-lg sm:text-xl italic text-[#5c534d] break-words" {...heroItemProps(2)}>{data.title}</p>}
+          <h1 className="text-3xl tpl-sm:text-4xl tpl-md:text-5xl font-semibold tracking-tight text-[#1d1917] break-words" {...heroItemProps(1)}>{name}</h1>
+          {data.title && <p className="mt-2 text-lg tpl-sm:text-xl italic text-[#5c534d] break-words" {...heroItemProps(2)}>{data.title}</p>}
           {contactItems.length > 0 && (
             <address
               data-testid="academic-contact-line"
@@ -156,7 +156,7 @@ export function TemplateAcademic({
         <Main id={siteNav ? undefined : "main-content"}>
           {data.about && (
             <CvSection id="profile" label="Profile">
-              <p className="text-base sm:text-[17px] leading-relaxed whitespace-pre-line break-words sm:text-justify hyphens-auto">
+              <p className="text-base tpl-sm:text-[17px] leading-relaxed whitespace-pre-line break-words tpl-sm:text-justify hyphens-auto">
                 {data.about}
               </p>
             </CvSection>
@@ -166,7 +166,7 @@ export function TemplateAcademic({
             <CvSection id="expertise" label="Expertise" testId="academic-expertise">
               <dl className="space-y-2.5">
                 {skillGroups.map(([category, skills]) => (
-                  <div key={category} className="sm:flex sm:gap-2">
+                  <div key={category} className="tpl-sm:flex tpl-sm:gap-2">
                     <dt className="font-semibold flex-shrink-0">{category}:</dt>
                     <dd className="text-[#4a423d] break-words">{skills.map((skill) => skill.name).join(", ")}</dd>
                   </div>
@@ -180,7 +180,7 @@ export function TemplateAcademic({
               <ul className="space-y-6">
                 {experiences.map((exp) => (
                   <li key={exp.id} className="min-w-0">
-                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-6 gap-y-0.5">
+                    <div className="flex flex-col tpl-sm:flex-row tpl-sm:items-baseline tpl-sm:justify-between gap-x-6 gap-y-0.5">
                       <h3 className="text-lg font-semibold text-[#1d1917] break-words">{exp.position || exp.company}</h3>
                       <p className="text-sm text-[#5c534d] tabular-nums flex-shrink-0">
                         {formatDateRange(exp.startDate, exp.endDate, exp.isCurrent)}
@@ -235,7 +235,7 @@ export function TemplateAcademic({
           )}
         </Main>
 
-        <footer className="mt-4 pt-6 border-t border-[#e6e1d8] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#8a7f77] text-center">
+        <footer className="mt-4 pt-6 border-t border-[#e6e1d8] flex flex-col tpl-sm:flex-row items-center justify-between gap-2 text-xs text-[#8a7f77] text-center">
           <span>
             © {year} {name}. All rights reserved.
           </span>

@@ -23,7 +23,16 @@ const ACCENT_DOT: Record<Accent, string> = {
   neutral: "bg-[#cbd5e1]",
 };
 
-const GRID_CLASSES = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3";
+const GRID_CLASSES = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3";
+
+/**
+ * Phase 15.4: below sm each tile is a compact row (label left, value right)
+ * so the six statistics take ~3 short rows instead of a full phone screen;
+ * the hint stays available to screen readers. From sm the tiles return to
+ * the original stacked layout.
+ */
+export const STAT_TILE_CLASSES =
+  "rounded-2xl bg-[#fbfaff] border border-[#eae6f5] min-w-0 flex items-center justify-between gap-2 px-3 py-2.5 sm:block sm:px-4 sm:py-3.5";
 
 export function buildStatTiles(stats: DashboardStatsData): StatTile[] {
   const content = stats.content;
@@ -51,24 +60,24 @@ export default function DashboardStats({ stats }: DashboardStatsProps): React.JS
         <div
           key={tile.key}
           data-testid={`dashboard-stat-${tile.key}`}
-          className="rounded-2xl bg-[#fbfaff] border border-[#eae6f5] px-4 py-3.5 min-w-0"
+          className={STAT_TILE_CLASSES}
         >
-          <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+          <dt className="flex min-w-0 items-center gap-1.5 text-xs sm:text-[11px] font-semibold uppercase tracking-wide sm:tracking-wider text-[#64748b]">
             <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${ACCENT_DOT[tile.accent]}`} aria-hidden="true" />
             <span className="truncate">{tile.label}</span>
           </dt>
-          <dd className="mt-1.5">
+          <dd className="shrink-0 sm:mt-1.5">
             {tile.value === null ? (
-              <span className="text-2xl font-bold text-[#64748b]" title="Not available">
+              <span className="text-xl sm:text-2xl font-bold text-[#64748b]" title="Not available">
                 <span aria-hidden="true">—</span>
                 <span className="sr-only">Not available</span>
               </span>
             ) : (
-              <span className="text-2xl font-bold tracking-tight text-[#0f172a] tabular-nums">
+              <span className="text-xl sm:text-2xl font-bold tracking-tight text-[#0f172a] tabular-nums">
                 {tile.value}
               </span>
             )}
-            <span className="block text-[11px] text-[#64748b] mt-0.5 truncate">{tile.hint}</span>
+            <span className="sr-only sm:not-sr-only sm:block text-[11px] text-[#64748b] sm:mt-0.5 sm:truncate">{tile.hint}</span>
           </dd>
         </div>
       ))}
@@ -83,11 +92,11 @@ export function DashboardStatsSkeleton(): React.JSX.Element {
       {Array.from({ length: 6 }, (_, i) => (
         <div
           key={i}
-          className="rounded-2xl bg-[#fbfaff] border border-[#eae6f5] px-4 py-3.5 animate-pulse motion-reduce:animate-none"
+          className={`${STAT_TILE_CLASSES} animate-pulse motion-reduce:animate-none`}
         >
           <div className="h-3 bg-slate-200 rounded w-16" />
-          <div className="h-6 bg-slate-200 rounded w-8 mt-2.5" />
-          <div className="h-2.5 bg-slate-100 rounded w-20 mt-2" />
+          <div className="h-6 bg-slate-200 rounded w-8 sm:mt-2.5" />
+          <div className="hidden sm:block h-2.5 bg-slate-100 rounded w-20 mt-2" />
         </div>
       ))}
     </div>

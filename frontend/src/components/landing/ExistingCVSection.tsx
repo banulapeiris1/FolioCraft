@@ -95,10 +95,10 @@ export default function ExistingCVSection() {
 
           {/* Right Column: Realistic Extraction & Review Status Card */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl bg-white border border-[#eae6f5] p-6 sm:p-7 shadow-lg shadow-[#6e56cf]/5">
+            <div className="rounded-2xl bg-white border border-[#eae6f5] p-4 sm:p-7 shadow-lg shadow-[#6e56cf]/5">
               {/* Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-[#f1edf9]">
-                <div>
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-4 border-b border-[#f1edf9]">
+                <div className="min-w-0">
                   <h3 className="text-sm font-bold text-[#0f172a]">
                     CV Extraction &amp; Review Status
                   </h3>
@@ -107,7 +107,7 @@ export default function ExistingCVSection() {
                   </p>
                 </div>
                 <div className="text-right">
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#6e56cf]">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#6e56cf] whitespace-nowrap">
                     <RefreshCwIcon className="w-3.5 h-3.5" /> Ready for Review
                   </span>
                 </div>
@@ -118,15 +118,15 @@ export default function ExistingCVSection() {
                 {detectionStatusItems.map((item) => (
                   <div
                     key={item.category}
-                    className="p-3.5 rounded-xl bg-[#faf9fd] border border-[#eae6f5] flex items-center justify-between gap-4 transition-all hover:border-[#cfc6eb]"
+                    className="p-3.5 rounded-xl bg-[#faf9fd] border border-[#eae6f5] flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 transition-all hover:border-[#cfc6eb]"
                   >
-                    <div className="space-y-0.5">
-                      <div className="flex items-center gap-2">
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <span className="text-xs font-bold text-[#0f172a]">
                           {item.category}
                         </span>
                         <span
-                          className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${item.badgeColor}`}
+                          className={`text-xs sm:text-[10px] font-semibold px-2 py-0.5 rounded border whitespace-nowrap ${item.badgeColor}`}
                         >
                           {item.status}
                         </span>
@@ -134,8 +134,8 @@ export default function ExistingCVSection() {
                       <p className="text-xs text-[#64748b]">{item.detail}</p>
                     </div>
 
-                    <div className="text-right shrink-0">
-                      <span className="text-[11px] font-medium text-[#6e56cf] bg-white border border-[#eae6f5] px-2.5 py-1 rounded-md shadow-2xs">
+                    <div className="sm:text-right shrink-0">
+                      <span className="whitespace-nowrap text-xs sm:text-[11px] font-medium text-[#6e56cf] bg-white border border-[#eae6f5] px-2.5 py-1 rounded-md shadow-2xs">
                         {item.state}
                       </span>
                     </div>
@@ -144,11 +144,11 @@ export default function ExistingCVSection() {
               </div>
 
               {/* Bottom Notification Callout */}
-              <div className="mt-5 pt-4 border-t border-[#f1edf9] flex items-center justify-between text-xs">
+              <div className="mt-5 pt-4 border-t border-[#f1edf9] flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs">
                 <span className="text-[#64748b]">
                   Step 2 of 5: Review before publishing
                 </span>
-                <span className="font-semibold text-[#6e56cf] cursor-default">
+                <span className="font-semibold text-[#6e56cf] cursor-default whitespace-nowrap">
                   Continue to Editor →
                 </span>
               </div>

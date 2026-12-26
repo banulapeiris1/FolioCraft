@@ -1,5 +1,9 @@
 import React from "react";
 import { FolioCraftLogo, GithubIcon } from "./icons";
+import { cx, FOCUS_RING, TOUCH_TARGET } from "@/components/ui/formControls";
+
+/** 44px tall tap area on phones/touch; same text size and colour as before. */
+const FOOTER_LINK_CLASS = cx("inline-flex items-center gap-1 px-1 rounded-md hover:text-[#0f172a] transition-colors", TOUCH_TARGET, FOCUS_RING);
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -22,16 +26,16 @@ export default function Footer() {
         </div>
 
         {/* Right: Navigation & Legal Links */}
-        <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-[#64748b]">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs font-medium text-[#64748b]">
           <a
             href="#documentation"
-            className="hover:text-[#0f172a] transition-colors"
+            className={FOOTER_LINK_CLASS}
           >
             Documentation
           </a>
           <a
             href="#templates"
-            className="hover:text-[#0f172a] transition-colors"
+            className={FOOTER_LINK_CLASS}
           >
             Templates
           </a>
@@ -39,20 +43,20 @@ export default function Footer() {
             href="https://github.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-[#0f172a] transition-colors"
+            className={FOOTER_LINK_CLASS}
           >
             <GithubIcon className="w-3.5 h-3.5" />
             <span>GitHub</span>
           </a>
           <a
             href="#privacy"
-            className="hover:text-[#0f172a] transition-colors"
+            className={FOOTER_LINK_CLASS}
           >
             Privacy
           </a>
           <a
             href="#terms"
-            className="hover:text-[#0f172a] transition-colors"
+            className={FOOTER_LINK_CLASS}
           >
             Terms
           </a>

@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import AuthLayout from "@/components/auth/AuthLayout";
+import { AUTH_SUBMIT_CLASS, AUTH_TEXT_LINK_CLASS } from "@/components/auth/authStyles";
+import { cx } from "@/components/ui/formControls";
 import AuthCard from "@/components/auth/AuthCard";
 import AuthInput from "@/components/auth/AuthInput";
 import { MailIcon, KeyIcon, ArrowLeftIcon, CheckIcon } from "@/components/auth/AuthIcons";
@@ -70,7 +72,7 @@ export default function ForgotPasswordPage() {
                 setSubmitted(false);
                 setEmail("");
               }}
-              className="text-xs font-semibold text-[#6e56cf] hover:text-[#5d46be] hover:underline"
+              className={cx(AUTH_TEXT_LINK_CLASS, "text-[#6e56cf] hover:text-[#5d46be] hover:underline cursor-pointer")}
             >
               Send to a different email
             </button>
@@ -78,7 +80,7 @@ export default function ForgotPasswordPage() {
             <div className="pt-2 border-t border-[#eae6f5]">
               <Link
                 href="/login"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748b] hover:text-[#0f172a] transition-colors"
+                className={cx(AUTH_TEXT_LINK_CLASS, "text-[#64748b] hover:text-[#0f172a]")}
               >
                 <ArrowLeftIcon className="w-3.5 h-3.5" />
                 <span>Back to login</span>
@@ -107,7 +109,7 @@ export default function ForgotPasswordPage() {
             {/* Primary CTA */}
             <button
               type="submit"
-              className="w-full mt-2 py-2.5 px-4 rounded-xl bg-[#6e56cf] hover:bg-[#5d46be] text-white text-sm font-semibold shadow-md shadow-[#6e56cf]/20 hover:shadow-lg hover:shadow-[#6e56cf]/30 active:scale-[0.99] transition-all focus:outline-none focus:ring-2 focus:ring-[#6e56cf]/50 cursor-pointer"
+              className={AUTH_SUBMIT_CLASS}
             >
               Send reset link
             </button>
@@ -116,7 +118,7 @@ export default function ForgotPasswordPage() {
             <div className="mt-6 text-center">
               <Link
                 href="/login"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748b] hover:text-[#6e56cf] transition-colors"
+                className={cx(AUTH_TEXT_LINK_CLASS, "text-[#64748b] hover:text-[#6e56cf]")}
               >
                 <ArrowLeftIcon className="w-3.5 h-3.5" />
                 <span>Back to login</span>

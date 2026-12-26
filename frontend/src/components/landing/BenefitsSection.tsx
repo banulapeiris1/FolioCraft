@@ -98,7 +98,7 @@ export default function BenefitsSection() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-3 border-t border-[#f1edf9] flex items-center gap-1.5 text-[11px] font-medium text-[#64748b]">
+                <div className="mt-6 pt-3 border-t border-[#f1edf9] flex items-center gap-1.5 text-xs sm:text-[11px] font-medium text-[#64748b]">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   <span>Developer Advantage</span>
                 </div>
