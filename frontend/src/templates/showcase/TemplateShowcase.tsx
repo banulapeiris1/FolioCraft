@@ -102,11 +102,11 @@ export function TemplateShowcase({
   return (
     <div
       data-testid="template-showcase"
-      className={`template-showcase min-h-screen bg-[#f6f8fa] text-slate-800 font-sans selection:bg-indigo-200 selection:text-indigo-950 overflow-x-clip ${className}`}
+      className={`template-showcase @container/template min-h-screen bg-[#f6f8fa] text-slate-800 font-sans selection:bg-indigo-200 selection:text-indigo-950 overflow-x-clip ${className}`}
     >
       {siteNav ?? (
         <nav aria-label="Project Showcase Navigation" className="bg-white border-b border-slate-200">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto px-4 tpl-sm:px-6">
             <p className="pt-4 font-mono text-sm text-slate-500 truncate">
               <span className="text-indigo-600">{handle}</span> / <span className="font-semibold text-slate-900">portfolio</span>
             </p>
@@ -131,19 +131,19 @@ export function TemplateShowcase({
         </nav>
       )}
 
-      <Main id={siteNav ? undefined : "main-content"} className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 sm:space-y-16">
+      <Main id={siteNav ? undefined : "main-content"} className="max-w-6xl mx-auto px-4 tpl-sm:px-6 py-8 tpl-sm:py-12 space-y-12 tpl-sm:space-y-16">
         {/* Owner strip */}
-        <header id="overview" className="flex flex-col sm:flex-row sm:items-center gap-5 scroll-mt-20">
+        <header id="overview" className="flex flex-col tpl-sm:flex-row tpl-sm:items-center gap-5 scroll-mt-20">
           {data.profileImageUrl ? (
-            <img src={data.profileImageUrl} alt={`${name}'s profile photo`} className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border border-slate-200 flex-shrink-0" {...heroItemProps(0)} />
+            <img src={data.profileImageUrl} alt={`${name}'s profile photo`} className="w-16 h-16 tpl-sm:w-20 tpl-sm:h-20 rounded-full object-cover border border-slate-200 flex-shrink-0" {...heroItemProps(0)} />
           ) : (
-            <span aria-hidden="true" className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-indigo-600 text-white font-mono text-xl font-bold flex items-center justify-center flex-shrink-0" {...heroItemProps(0)}>
+            <span aria-hidden="true" className="w-16 h-16 tpl-sm:w-20 tpl-sm:h-20 rounded-full bg-indigo-600 text-white font-mono text-xl font-bold flex items-center justify-center flex-shrink-0" {...heroItemProps(0)}>
               {getInitials(data.name)}
             </span>
           )}
           <div className="min-w-0 flex-1">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 break-words" {...heroItemProps(1)}>{name}</h1>
-            {data.title && <p className="mt-1 text-base sm:text-lg text-slate-600 break-words" {...heroItemProps(2)}>{data.title}</p>}
+            <h1 className="text-2xl tpl-sm:text-3xl font-bold tracking-tight text-slate-900 break-words" {...heroItemProps(1)}>{name}</h1>
+            {data.title && <p className="mt-1 text-base tpl-sm:text-lg text-slate-600 break-words" {...heroItemProps(2)}>{data.title}</p>}
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500" {...heroItemProps(3)}>
               {data.location && (
                 <span className="inline-flex items-center gap-1.5">
@@ -177,22 +177,22 @@ export function TemplateShowcase({
             <h2 id="showcase-spotlight" className="mb-4 font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600" {...motion.heading()}>
               ★ Featured project
             </h2>
-            <article className="grid grid-cols-1 lg:grid-cols-5 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm" {...motion.item()} {...motion.card()}>
-              <div className="lg:col-span-3 aspect-video lg:aspect-auto lg:min-h-[340px] bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 relative overflow-hidden">
+            <article className="grid grid-cols-1 tpl-lg:grid-cols-5 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm" {...motion.item()} {...motion.card()}>
+              <div className="tpl-lg:col-span-3 aspect-video tpl-lg:aspect-auto tpl-lg:min-h-[340px] bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 relative overflow-hidden">
                 {spotlight.imageUrl ? (
                   <img src={spotlight.imageUrl} alt={`Screenshot of ${spotlight.title}`} className="absolute inset-0 w-full h-full object-cover" {...motion.media()} />
                 ) : (
-                  <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center font-mono text-6xl sm:text-7xl font-bold text-white/90">
+                  <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center font-mono text-6xl tpl-sm:text-7xl font-bold text-white/90">
                     {getInitials(spotlight.title)}
                   </span>
                 )}
               </div>
-              <div className="lg:col-span-2 p-6 sm:p-8 flex flex-col min-w-0">
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 break-words">
+              <div className="tpl-lg:col-span-2 p-6 tpl-sm:p-8 flex flex-col min-w-0">
+                <h3 className="text-2xl tpl-sm:text-3xl font-bold tracking-tight text-slate-900 break-words">
                   <ProjectTitleLink project={spotlight} getProjectHref={getProjectHref} className={FOCUS} />
                 </h3>
                 {spotlight.description && (
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600 whitespace-pre-line break-words line-clamp-6">{spotlight.description}</p>
+                  <p className="mt-3 text-sm tpl-sm:text-base leading-relaxed text-slate-600 whitespace-pre-line break-words line-clamp-6">{spotlight.description}</p>
                 )}
                 <div className="mt-5">
                   <TechDots technologies={spotlight.technologies} label={`Technologies used in ${spotlight.title}`} />
@@ -218,7 +218,7 @@ export function TemplateShowcase({
             <h2 id="showcase-gallery" className="mb-4 text-lg font-bold text-slate-900" {...motion.heading()}>
               More projects <span className="font-mono text-sm font-normal text-slate-400">({gallery.length})</span>
             </h2>
-            <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <ul className="grid grid-cols-1 tpl-md:grid-cols-2 tpl-xl:grid-cols-3 gap-4">
               {gallery.map((project, index) => (
                 <li key={project.id} data-testid="showcase-repo-card" className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col min-w-0 hover:border-indigo-300 transition-colors" {...motion.item(index, 3)} {...motion.card()}>
                   <div className="flex items-start gap-2.5">
@@ -249,16 +249,16 @@ export function TemplateShowcase({
           </section>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 tpl-lg:grid-cols-3 gap-8">
           {/* README */}
           {(data.about || skillGroups.length > 0) && (
-            <section aria-labelledby="showcase-readme" data-testid="showcase-readme" className="lg:col-span-2 bg-white border border-slate-200 rounded-xl overflow-hidden min-w-0" {...revealProps()}>
+            <section aria-labelledby="showcase-readme" data-testid="showcase-readme" className="tpl-lg:col-span-2 bg-white border border-slate-200 rounded-xl overflow-hidden min-w-0" {...revealProps()}>
               <h2 id="showcase-readme" className="flex items-center gap-2 px-5 py-3 border-b border-slate-200 bg-slate-50 font-mono text-sm font-semibold text-slate-700">
                 <FileTextIcon className="w-4 h-4 text-slate-400" />
                 README.md
               </h2>
-              <div className="p-5 sm:p-6 space-y-6">
-                {data.about && <p className="text-sm sm:text-base leading-relaxed text-slate-700 whitespace-pre-line break-words">{data.about}</p>}
+              <div className="p-5 tpl-sm:p-6 space-y-6">
+                {data.about && <p className="text-sm tpl-sm:text-base leading-relaxed text-slate-700 whitespace-pre-line break-words">{data.about}</p>}
                 {skillGroups.map(([category, skills]) => (
                   <div key={category}>
                     <h3 className="font-mono text-sm font-bold text-slate-900">
@@ -347,7 +347,7 @@ export function TemplateShowcase({
       </Main>
 
       <footer className="border-t border-slate-200 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center">
+        <div className="max-w-6xl mx-auto px-4 tpl-sm:px-6 py-6 flex flex-col tpl-sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center">
           <span>
             © {year} {name}. All rights reserved.
           </span>

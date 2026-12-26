@@ -4,7 +4,7 @@ process.env.NEXT_PUBLIC_API_URL = "http://localhost:5000";
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -391,20 +391,24 @@ test("Phase 15.2: template container-query variants", async (t) => {
     }
   });
 
-  await t.test("4. Templates not yet migrated in Phase 15.7 keep their viewport classes", () => {
-    // Phase 15.7 migrates one template at a time; migrated templates have their
-    // own container-query tests (modern: templates/modern/modernContainerQueries.test.ts,
-    // minimal: templates/minimal/minimalContainerQueries.test.ts,
-    // professional: templates/professional/professionalContainerQueries.test.ts,
-    // academic: templates/academic/academicContainerQueries.test.ts,
-    // bento: templates/bento/bentoContainerQueries.test.ts,
-    // studio: templates/studio/studioContainerQueries.test.ts,
-    // executive: templates/executive/executiveContainerQueries.test.ts,
-    // editorial: templates/editorial/editorialContainerQueries.test.ts).
+  await t.test("4. Every template lays out by its own width (Phase 15.7 complete)", () => {
+    // Each template has its own container-query tests in
+    // templates/<id>/<id>ContainerQueries.test.ts. This guard keeps any of them
+    // from drifting back to viewport breakpoints. The shared secondary pages in
+    // templates/site/ are page chrome and intentionally stay viewport-based.
     const dir = path.join(process.cwd(), "src", "templates");
-    for (const id of ["showcase"]) {
-      const file = path.join(dir, id, `Template${id[0]!.toUpperCase()}${id.slice(1)}.tsx`);
-      assert.ok(!/tpl-(sm|md|lg|xl):/.test(readFileSync(file, "utf8")), id);
+    const ids = readdirSync(dir, { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .map((e) => e.name)
+      .filter((id) => existsSync(path.join(dir, id, `Template${id[0]!.toUpperCase()}${id.slice(1)}.tsx`)));
+    assert.deepEqual(ids.sort(), ["academic", "bento", "editorial", "executive", "minimal", "modern", "professional", "showcase", "studio"]);
+    for (const id of ids) {
+      const source = readFileSync(path.join(dir, id, `Template${id[0]!.toUpperCase()}${id.slice(1)}.tsx`), "utf8");
+      // Class strings only, including `${cond ? "a" : "b"}` branches inside template literals.
+      const classes = [...source.matchAll(/className=(?:"([^"]*)"|\{`([^`]*)`\})/g)].flatMap((m) => (m[1] ?? m[2] ?? "").split(/[\s"'`{}$?]+/));
+      assert.ok(classes.includes(["@container", "template"].join("/")), `${id}: named template container root`);
+      assert.deepEqual(classes.filter((c) => /^(sm|md|lg|xl|2xl):/.test(c)), [], `${id}: viewport variants`);
+      assert.ok(!/(?<![\w/-])(sm|md|lg|xl|2xl):[a-z[]/.test(source.replace(/\/\/.*$|\/\*[\s\S]*?\*\//gm, "")), `${id}: viewport variant anywhere in the source`);
     }
   });
 });
